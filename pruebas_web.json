@@ -1,0 +1,979 @@
+{
+ "fecha": "2026-12-01T10:53:04.329Z",
+ "total": 108,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "un seno de 997 Hz a escala completa en un canal mide −3,01 LUFS",
+   "titulo_en": "A full-scale 997 Hz sine in one channel reads −3.01 LUFS",
+   "referencia": "ITU-R BS.1770-4, §2.1 (calibración: seno de 997 Hz a 0 dBFS en un canal = −3,01 LKFS) y EBU Tech 3341 || ITU-R BS.1770-4, §2.1 (calibration: 997 Hz sine at 0 dBFS in one channel = −3.01 LKFS) and EBU Tech 3341",
+   "es": "Es la calibración que da la norma: con un seno de 997 Hz a amplitud 1 en el canal izquierdo (y silencio en el derecho) la sonoridad integrada es −3,01 LUFS. En los dos canales a la vez sube 3 dB (≈ 0 LUFS), y a −20 dBFS de amplitud baja 20 dB. Se acepta ±0,1 LU, la tolerancia de EBU Tech 3341. Lo mide el MedidorSonoridad de C++ a través de motor.medirSonoridad, que es lo que usa el criterio «sonoridad».",
+   "en": "This is the standard's calibration: a 997 Hz sine at amplitude 1 in the left channel (silence on the right) has an integrated loudness of −3.01 LUFS. In both channels it rises by 3 dB (≈ 0 LUFS), and at −20 dBFS amplitude it drops by 20 dB. ±0.1 LU is accepted, the EBU Tech 3341 tolerance. It is measured by the C++ MedidorSonoridad through motor.medirSonoridad, which is what the “sonoridad” criterion uses.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "la compuerta relativa ignora los silencios largos",
+   "titulo_en": "The relative gate ignores long silences",
+   "referencia": "ITU-R BS.1770-4, §2.8: compuerta absoluta −70 LUFS y relativa −10 LU || ITU-R BS.1770-4, §2.8: absolute gate −70 LUFS and relative gate −10 LU",
+   "es": "Una canción con 5 s de música a −20 LUFS y 5 s de silencio no mide 3 dB menos: los bloques silenciosos quedan bajo la compuerta. Solo cuentan, además de los bloques de música, los bloques de 400 ms que cruzan el final, que están sobre la compuerta relativa: la norma da ≈ −20,13 LUFS (±0,1). Sin ningún bloque sobre la compuerta, el resultado es −∞.",
+   "en": "A song with 5 s of music at −20 LUFS and 5 s of silence does not read 3 dB less: the silent blocks fall under the gate. Besides the music blocks, only the 400 ms blocks crossing the end count, as they are above the relative gate: the standard gives ≈ −20.13 LUFS (±0.1). With no block above the gate, the result is −∞.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "pico de muestra en dBFS",
+   "titulo_en": "Sample peak in dBFS",
+   "referencia": "dBFS = 20·log10(|x| máximo) || dBFS = 20·log10(max |x|)",
+   "es": "Un seno de amplitud 0,5 tiene pico −6,02 dBFS; si una sola muestra llega a 1,0, el pico es 0 dBFS. medirSonoridad devuelve las dos medidas juntas, que es lo que reciben los criterios «sonoridad» y «pico_max».",
+   "en": "A sine of amplitude 0.5 peaks at −6.02 dBFS; if a single sample reaches 1.0, the peak is 0 dBFS. medirSonoridad returns both measurements together, which is what the “sonoridad” and “pico_max” criteria receive.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "YIN encuentra la frecuencia de un seno y de una voz con armónicos",
+   "titulo_en": "YIN finds the frequency of a sine and of a harmonic voice",
+   "referencia": "de Cheveigné y Kawahara (2002), «YIN, a fundamental frequency estimator for speech and music» || de Cheveigné & Kawahara (2002), “YIN, a fundamental frequency estimator for speech and music”",
+   "es": "Un seno de 220 Hz (La3) debe medirse a menos de 1 Hz. Una señal con fundamental de 196 Hz (Sol3) y armónicos más fuertes que la fundamental —como una voz— debe dar 196 Hz y no el doble: el error de octava es el típico de los detectores de altura. El silencio no tiene altura. Es la aguja que ve el estudiante mientras canta en «tararear».",
+   "en": "A 220 Hz sine (A3) must be measured within 1 Hz. A signal with a 196 Hz fundamental (G3) and harmonics stronger than the fundamental — like a voice — must give 196 Hz, not double: the octave error is the typical pitch-detector failure. Silence has no pitch. It is the needle the student sees while singing in “hum”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "una melodía cantada (simulada) se vuelve las notas correctas",
+   "titulo_en": "A sung melody (simulated) becomes the right notes",
+   "referencia": "notas MIDI = 69 + 12·log2(f/440); a 120 bpm un pulso = 0,5 s || MIDI note = 69 + 12·log2(f/440); at 120 bpm one beat = 0.5 s",
+   "es": "Cuatro notas de 0,5 s (Do4, Re4, Mi4, Sol4) con silencios cortos entre ellas, a 120 bpm, deben dar 4 notas MIDI 60, 62, 64 y 67, cada una de casi un pulso, empezando cerca de los pulsos 0, 1,2, 2,4 y 3,6. Es el criterio «notas_detectadas» de la semana 13 visto desde el motor (tararearAMidi de C++).",
+   "en": "Four 0.5 s notes (C4, D4, E4, G4) with short gaps between them, at 120 bpm, must give 4 MIDI notes 60, 62, 64 and 67, each almost one beat long, starting near beats 0, 1.2, 2.4 and 3.6. It is week 13's “notas_detectadas” criterion seen from the engine (C++ tararearAMidi).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "la melodía tarareada de la semana 13: 8 notas y el Mi bajo corregido a la escala",
+   "titulo_en": "Week 13's hummed melody: 8 notes and the flat E snapped to the scale",
+   "referencia": "public/muestras/melodia_tarareada.wav: Do Re Mi Sol Mi Re Do Do a 90 bpm, con el primer Mi cantado bajo (63,35); ejercicios u13-e1 (8 notas) y u13-e2 (corregir a Do mayor) || public/muestras/melodia_tarareada.wav: C D E G E D C C at 90 bpm, with the first E sung flat (63.35); exercises u13-e1 (8 notes) and u13-e2 (snap to C major)",
+   "es": "El archivo de la unidad 13 pasado por «tararear a MIDI» a 90 bpm debe dar exactamente 8 notas (u13-e1). La tercera sale Mi♭ (63) porque se cantó baja a propósito; con «corregir a la escala» de Do mayor queda Mi (64) y toda la melodía cae en la escala (u13-e2).",
+   "en": "The unit 13 file run through “hum to MIDI” at 90 bpm must give exactly 8 notes (u13-e1). The third comes out E♭ (63) because it was sung flat on purpose; with “snap to scale” in C major it becomes E (64) and the whole melody falls in the scale (u13-e2).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "cortes del sampler en los golpes de un bucle",
+   "titulo_en": "Sampler cuts on the hits of a loop",
+   "referencia": "detección de ataques del Sampler de C++ (energía de la derivada en tramos de 256 muestras, 1 ms antes del ataque) || C++ Sampler onset detection (derivative energy over 256-sample frames, 1 ms before the attack)",
+   "es": "Un bucle con cuatro golpes en 0, 0,25, 0,5 y 0,75 de su duración debe cortarse exactamente ahí (±1 %) al pedir 4 trozos «en los golpes»: así cada pad toca un golpe completo, que es lo que hace el chop de un productor.",
+   "en": "A loop with four hits at 0, 0.25, 0.5 and 0.75 of its length must be cut exactly there (±1 %) when asking for 4 slices “on the hits”: each pad then plays one complete hit, which is what a producer's chop does.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "batería a MIDI: el bucle de 95 bpm de la semana 13",
+   "titulo_en": "Drums to MIDI: week 13's 95 bpm loop",
+   "referencia": "el bucle de ejemplo de la unidad 13: bombo en los pasos 0, 8 y 10; caja en 4 y 12; hi-hat en corcheas || the unit 13 example loop: kick on steps 0, 8 and 10; snare on 4 and 12; hi-hat on eighths",
+   "es": "El archivo loop_bateria_95.wav (sintetizado por la plataforma con ese patrón exacto) pasado por «batería a MIDI» (bateriaAMidi de C++) a 95 bpm debe dar el bombo en 0, 8 y 10, la caja en 4 y 12, y hi-hat en los contratiempos 2, 6 y 14. Es lo que corrige el ejercicio u13-e4 (caja en 4 y 12 y al menos 3 piezas).",
+   "en": "The loop_bateria_95.wav file (synthesised by the platform with that exact pattern) run through “drums to MIDI” (C++ bateriaAMidi) at 95 bpm must give the kick on 0, 8 and 10, the snare on 4 and 12, and hi-hat on the off-beats 2, 6 and 14. This is what exercise u13-e4 grades (snare on 4 and 12 and at least 3 pieces).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/analisis.test.ts",
+   "titulo_es": "acordes de un audio: la progresión de piano de la semana 13",
+   "titulo_en": "Chords from audio: week 13's piano progression",
+   "referencia": "cromagrama de picos de la FFT comparado con plantillas de tríadas mayores y menores con armónicos (acordeDeAudio de C++) || chromagram of FFT peaks matched against major and minor triad templates with harmonics (C++ acordeDeAudio)",
+   "es": "El archivo progresion_piano.wav (Am, F, C, G, un acorde por compás a 90 bpm, sintetizado con armónicos de piano) analizado cada 4 pulsos debe dar exactamente Am, F, C, G. Es el ejercicio u13-e5: sacar los acordes de una canción.",
+   "en": "The progresion_piano.wav file (Am, F, C, G, one chord per bar at 90 bpm, synthesised with piano harmonics) analysed every 4 beats must give exactly Am, F, C, G. It is exercise u13-e5: getting the chords of a song.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada criterio del catálogo tiene pruebas explicadas",
+   "titulo_en": "Every catalogue criterion has explained tests",
+   "referencia": "CRITERIOS de tipos.ts frente a los archivos pruebas/criterios_*.test.ts || CRITERIOS in tipos.ts versus the pruebas/criterios_*.test.ts files",
+   "es": "Busca en los archivos de prueba de los criterios cada una de las 27 claves del catálogo (escrita como c: \"clave\"). Si alguien agrega un criterio nuevo sin su prueba explicada, esta prueba falla y lo dice.",
+   "en": "Looks in the criteria test files for each of the 27 catalogue keys (written as c: \"key\"). If someone adds a new criterion without its explained test, this test fails and says so.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/cobertura.test.ts",
+   "titulo_es": "cada criterio responde aunque el trabajo esté vacío",
+   "titulo_en": "Every criterion answers even with empty work",
+   "referencia": "evaluar() de src/verificacion/criterios.ts con un estado vacío || evaluar() in src/verificacion/criterios.ts with an empty state",
+   "es": "Si el estudiante pulsa «Comprobar» sin haber hecho nada, cada criterio debe responder ✘ (no romper la página) con una explicación en español y en inglés de lo que falta.",
+   "en": "If the student presses “Check” without doing anything, every criterion must answer ✘ (not break the page) with an explanation in Spanish and English of what is missing.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "16 unidades, semanas 1 a 16, sin repetir",
+   "titulo_en": "16 units, weeks 1 to 16, no repeats",
+   "referencia": "temario aceptado (02_Diseno_del_curso/Temario_Produccion_MIDI.md): 16 semanas || accepted syllabus (02_Diseno_del_curso/Temario_Produccion_MIDI.md): 16 weeks",
+   "es": "El curso tiene exactamente 16 unidades, una por semana del 1 al 16, con identificadores u01 … u16 únicos. La ruta, la página de cada semana y el progreso guardado dependen de eso.",
+   "en": "The course has exactly 16 units, one per week from 1 to 16, with unique identifiers u01 … u16. The path, each week's page and saved progress depend on it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "cada unidad tiene explicación, práctica, ejercicios y producto",
+   "titulo_en": "Every unit has explanation, practice, exercises and product",
+   "referencia": "contrato tipos.ts: explicación de 5–10 pasos, 4–8 ejercicios || tipos.ts contract: 5–10 step explanation, 4–8 exercises",
+   "es": "Cada semana sigue el orden de estudio de la plataforma: una explicación animada de 5 a 10 pasos, una práctica guiada con su herramienta, de 4 a 8 ejercicios corregidos al instante y un producto con al menos un criterio.",
+   "en": "Every week follows the platform's study order: an animated explanation of 5 to 10 steps, a guided practice with its tool, 4 to 8 instantly graded exercises and a product with at least one criterion.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "los identificadores de los ejercicios son únicos",
+   "titulo_en": "Exercise identifiers are unique",
+   "referencia": "formato «u03-e2» || “u03-e2” format",
+   "es": "El progreso de cada estudiante (qué ejercicios aprobó y su trabajo guardado) se guarda con el identificador del ejercicio: dos ejercicios con el mismo identificador se pisarían.",
+   "en": "Each student's progress (passed exercises and saved work) is stored under the exercise identifier: two exercises with the same identifier would overwrite each other.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "ningún texto está vacío ni sin traducir",
+   "titulo_en": "No text is empty or untranslated",
+   "referencia": "requisito del curso: español e inglés completos || course requirement: full Spanish and English",
+   "es": "Recorre cada objeto {es, en} de las 16 unidades (títulos, narraciones, enunciados, pruebas explicadas, pistas, opciones, vocabulario…) y exige que las dos versiones existan y no estén vacías. Con el botón ES/EN, toda la plataforma debe cambiar de idioma.",
+   "en": "Walks every {es, en} object in the 16 units (titles, narrations, prompts, explained tests, hints, options, vocabulary…) and requires both versions to exist and be non-empty. With the ES/EN button, the whole platform must switch language.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "cada ejercicio trae su prueba explicada y una pista",
+   "titulo_en": "Every exercise has its explained test and a hint",
+   "referencia": "pedido del profesor: cada prueba con qué comprueba, contra qué y por qué || teacher's request: every test with what it checks, against what and why",
+   "es": "Al pulsar «Comprobar» el estudiante ve, junto a cada ✔/✘, qué revisa la plataforma, contra qué referencia y por qué importa para producir; si se atasca, una pista. Los tres campos de la prueba y la pista deben estar en los dos idiomas.",
+   "en": "When pressing “Check” the student sees, next to each ✔/✘, what the platform checks, against what reference and why it matters for producing; if stuck, a hint. The three test fields and the hint must exist in both languages.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "cada criterio existe en el catálogo y tiene datos válidos",
+   "titulo_en": "Every criterion exists in the catalogue and has valid data",
+   "referencia": "CRITERIOS de tipos.ts y su verificador en src/verificacion/criterios.ts || CRITERIOS in tipos.ts and its checker in src/verificacion/criterios.ts",
+   "es": "Cada criterio de ejercicios y productos usa una clave del catálogo (que tiene su función de corrección y su explicación en «Cómo se verifica»), con datos coherentes: piezas de batería y pasos válidos (base 0), acordes que se pueden leer, rangos con mínimo ≤ máximo, y en las preguntas, opciones con el índice correcto (base 0) dentro de la lista.",
+   "en": "Every criterion in exercises and products uses a catalogue key (with its grading function and its explanation in “How it is verified”), with coherent data: valid drum pieces and steps (0-based), readable chords, ranges with min ≤ max, and in questions, options with the correct index (0-based) inside the list.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "herramientas, parámetros, presets y muestras existen",
+   "titulo_en": "Tools, parameters, presets and samples exist",
+   "referencia": "las 14 herramientas, el catálogo src/herramientas/parametros.ts, los presets y kits de src/herramientas/sinte/presets.ts y los archivos de public/muestras || the 14 tools, the src/herramientas/parametros.ts catalogue, the presets and kits in src/herramientas/sinte/presets.ts and the files in public/muestras",
+   "es": "Cada ejercicio abre una de las 14 herramientas; cada parámetro de su estado inicial y de sus criterios (param_rango, param_cambiado, automatizacion) es un control que esa herramienta tiene (o un canal de mezcla en un proyecto); cada preset y kit existe; y cada muestra nombrada está en public/muestras. Si no, el ejercicio abriría sin el control que pide mover.",
+   "en": "Every exercise opens one of the 14 tools; every parameter in its initial state and criteria (param_rango, param_cambiado, automatizacion) is a control that tool has (or a mixing channel in a project); every preset and kit exists; and every named sample is in public/muestras. Otherwise the exercise would open without the control it asks to move.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "los rangos pedidos se pueden alcanzar con los controles",
+   "titulo_en": "Requested ranges can be reached with the controls",
+   "referencia": "rango (mínimo, máximo) y valores posibles de cada control en src/herramientas/parametros.ts || range (min, max) and possible values of each control in src/herramientas/parametros.ts",
+   "es": "Un «param_rango» que pide, por ejemplo, gate ≤ 40 % o tiempo de eco = 0,75 pulsos solo es justo si la perilla o el menú de esa herramienta llega a ese valor. Para cada criterio se comprueba que el rango pedido se cruza con el rango del control (y, en los controles con lista de valores, que alguno de la lista cae dentro).",
+   "en": "A “param_rango” asking, for example, gate ≤ 40 % or echo time = 0.75 beats is only fair if that tool's knob or menu reaches that value. For each criterion it checks that the requested range overlaps the control's range (and, for controls with a value list, that one of the listed values falls inside).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "las escenas de las explicaciones son de tipos que la plataforma dibuja",
+   "titulo_en": "Explanation scenes are of types the platform draws",
+   "referencia": "tipo Escena de tipos.ts y el dibujante de cada escena en src/ui/escenas || Escena type in tipos.ts and each scene's renderer in src/ui/escenas",
+   "es": "Cada paso de cada explicación tiene una escena de los nueve tipos que la explicación animada sabe dibujar (teclado, piano roll, batería, comparar, perillas, flujo, forma, onda, tarjetas), con datos dibujables: notas MIDI entre 0 y 127 con duración positiva, piezas de batería conocidas, perillas de una herramienta que existe y con parámetros que esa herramienta tiene, secciones con compases positivos.",
+   "en": "Every step of every explanation has a scene of the nine types the animated explanation can draw (keyboard, piano roll, drums, compare, knobs, flow, form, wave, cards), with drawable data: MIDI notes between 0 and 127 with positive duration, known drum pieces, knobs of an existing tool with parameters that tool has, sections with positive bar counts.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo_es": "cada herramienta tiene catálogo de parámetros",
+   "titulo_en": "Every tool has a parameter catalogue",
+   "referencia": "las 14 herramientas del temario || the syllabus's 14 tools",
+   "es": "Las 14 herramientas del temario (estudio, caja de ritmos, arpegiador, acordes, melodías, bajos, modo escala, sinte, sampler, groove, tararear, efectos, clips y mezcla) tienen su lista de controles con nombre en los dos idiomas, rango y valor inicial, que es lo que leen las perillas y la corrección.",
+   "en": "The syllabus's 14 tools (studio, drum machine, arpeggiator, chords, melodies, bass, scale mode, synth, sampler, groove, hum, effects, clips and mix) have their list of controls with names in both languages, range and initial value, which is what the knobs and grading read.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "progresion: en orden, con sinónimos del cifrado y repeticiones",
+   "titulo_en": "progresion: in order, with chord-symbol synonyms and repeats",
+   "referencia": "cifrado americano: Am = Amin = A-; A♯ = B♭ (enarmonía) || chord symbols: Am = Amin = A-; A♯ = B♭ (enharmonic)",
+   "es": "Se pide Am–F–C–G. Cumple escrita igual, escrita «Amin, F, C, G» o repetida dos veces (8 acordes que siguen el ciclo). No cumple en otro orden (Am–C–F–G) ni incompleta (Am–F–C). B♭ y A♯ se aceptan como el mismo acorde, porque suenan igual.",
+   "en": "Am–F–C–G is required. It passes written the same, written “Amin, F, C, G” or repeated twice (8 chords following the cycle). It fails in another order (Am–C–F–G) or incomplete (Am–F–C). B♭ and A♯ are accepted as the same chord, since they sound the same.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "progresion: reconoce los acordes tocados como notas (también invertidos)",
+   "titulo_en": "progresion: recognises chords played as notes (also inverted)",
+   "referencia": "identificación de tríadas por sus clases de altura: La-Do-Mi = Am en cualquier inversión || triad identification by pitch classes: A-C-E = Am in any inversion",
+   "es": "En el estudio los acordes pueden quedar como notas del piano roll. Los bloques La-Do-Mi, Fa-La-Do (en primera inversión: La-Do-Fa), Do-Mi-Sol y Sol-Si-Re se reconocen como Am–F–C–G aunque una inversión cambie la nota más grave. Un rasgueo (notas separadas unos milisegundos) cuenta como un solo acorde.",
+   "en": "In the studio, chords may end up as piano-roll notes. The blocks A-C-E, F-A-C (first inversion: A-C-F), C-E-G and G-B-D are recognised as Am–F–C–G even if an inversion changes the lowest note. A strum (notes a few milliseconds apart) counts as one chord.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "acordes_en_tonalidad: los acordes diatónicos de La menor",
+   "titulo_en": "acordes_en_tonalidad: the diatonic chords of A minor",
+   "referencia": "tríadas sobre La menor natural: Am, B°, C, Dm, Em, F, G || triads on A natural minor: Am, B°, C, Dm, Em, F, G",
+   "es": "Am, F, C, G, Dm y Em están formados solo con notas de La menor y cumplen. E mayor (Mi-Sol♯-Si) tiene Sol♯, que no está en La menor natural: no cumple, aunque se use mucho (pertenece a La menor armónica, y con esa escala sí cumple).",
+   "en": "Am, F, C, G, Dm and Em are made only of A minor notes and pass. E major (E-G♯-B) has G♯, which is not in A natural minor: it fails, although widely used (it belongs to A harmonic minor, and with that scale it passes).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "arpegio: modo, octavas y división medidos en las notas",
+   "titulo_en": "arpegio: mode, octaves and rate measured on the notes",
+   "referencia": "definición de los modos de un arpegiador (arriba, abajo, arriba y abajo, aleatorio) y división = tiempo entre notas || definition of arpeggiator modes (up, down, up & down, random) and rate = time between notes",
+   "es": "Un Am arpegiado hacia arriba en 2 octavas (La3 a Mi5) con semicorcheas (0,25 pulsos) cumple «arriba, 2 octavas, 1/16», no cumple «abajo» ni «1/8», y no cumple «1 octava». El mismo arpegio al revés se reconoce como «abajo». Se usa cuando el arpegio quedó como notas (por ejemplo, grabado en el estudio).",
+   "en": "An Am arpeggiated upward over 2 octaves (A3 to E5) in sixteenths (0.25 beats) passes “up, 2 octaves, 1/16”, fails “down” and “1/8”, and fails “1 octave”. The same arpeggio reversed is recognised as “down”. It is used when the arpeggio ended up as notes (for example, recorded in the studio).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "arpegio: en el arpegiador se leen sus controles",
+   "titulo_en": "arpegio: in the arpeggiator its controls are read",
+   "referencia": "parámetros del arpegiador: modo (0 arriba, 1 abajo, 2 arriba y abajo, 3 aleatorio, 4 como se tocó), octavas, división en pulsos || arpeggiator parameters: mode (0 up, 1 down, 2 up & down, 3 random, 4 as played), octaves, rate in beats",
+   "es": "Con la herramienta arpegiador, la corrección lee los controles que eligió el estudiante: modo 2 = arriba y abajo, 3 octavas, división 0,125 (fusas). Así no depende de cómo cayó el arpegio aleatorio en un compás en particular.",
+   "en": "With the arpeggiator tool, grading reads the controls the student chose: mode 2 = up & down, 3 octaves, rate 0.125 (32nds). This way it doesn't depend on how a random arpeggio happened to fall in a given bar.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "modoDeNotas: arriba y abajo frente a aleatorio",
+   "titulo_en": "modoDeNotas: up & down versus random",
+   "referencia": "dirección de cada paso y periodicidad de la secuencia || direction of each step and periodicity of the sequence",
+   "es": "Do-Mi-Sol-Mi repetido es periódico y sube y baja: «arriba y abajo». Una secuencia sin periodo y con saltos en las dos direcciones (Sol, Do, Mi, Do, Sol, Mi, Mi, Sol…) es «aleatorio». Distinguirlos permite corregir el modo de un arpegio grabado.",
+   "en": "C-E-G-E repeated is periodic and goes up and down: “up & down”. A sequence without period and with leaps both ways (G, C, E, C, G, E, E, G…) is “random”. Telling them apart lets grading check the mode of a recorded arpeggio.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "bajo_sigue_acordes: raíz o quinta en los tiempos 1 y 3",
+   "titulo_en": "bajo_sigue_acordes: root or fifth on beats 1 and 3",
+   "referencia": "regla de producción: el bajo marca la raíz (o la quinta) del acorde en los tiempos fuertes || production rule: the bass marks the chord's root (or fifth) on strong beats",
+   "es": "Con Am–F (un compás cada uno), un bajo La en el tiempo 1 y Mi (quinta) en el 3, luego Fa y Do, toca raíz o quinta en los 4 tiempos fuertes: cumple. Un bajo que toca Si y Re (notas de paso) en los tiempos fuertes no cumple con el mínimo de 75 %. Las notas de paso fuera de los tiempos fuertes no cuentan.",
+   "en": "With Am–F (one bar each), a bass on A at beat 1 and E (fifth) at beat 3, then F and C, plays root or fifth on all 4 strong beats: it passes. A bass playing B and D (passing notes) on strong beats fails the 75 % minimum. Passing notes off the strong beats don't count.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_armonia.test.ts",
+   "titulo_es": "bajo_sigue_acordes: en un proyecto, busca la pista de bajo y la de acordes",
+   "titulo_en": "bajo_sigue_acordes: in a project, finds the bass track and the chord track",
+   "referencia": "pista con la herramienta «bajos» y pista con la herramienta «acordes» || track with the “bajos” tool and track with the “acordes” tool",
+   "es": "En el producto de la semana 8 (bajo + batería + acordes) el trabajo es un proyecto de varias pistas. La corrección toma las notas de la pista de bajo y la línea de acordes de la pista de acordes (su cifrado, o las notas que forman acordes), y aplica la misma regla.",
+   "en": "In week 8's product (bass + drums + chords) the work is a multi-track project. Grading takes the notes of the bass track and the chord line of the chord track (its symbols, or the notes forming chords), and applies the same rule.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: pop",
+   "titulo_en": "genero_bateria: pop",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de pop (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a pop?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical pop pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like pop?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: rock",
+   "titulo_en": "genero_bateria: rock",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de rock (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a rock?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical rock pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like rock?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: house",
+   "titulo_en": "genero_bateria: house",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de house (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a house?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical house pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like house?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: reggaeton",
+   "titulo_en": "genero_bateria: reggaeton",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de reggaeton (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a reggaeton?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical reggaeton pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like reggaeton?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: trap",
+   "titulo_en": "genero_bateria: trap",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de trap (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a trap?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical trap pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like trap?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: cumbia",
+   "titulo_en": "genero_bateria: cumbia",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de cumbia (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a cumbia?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical cumbia pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like cumbia?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: salsa",
+   "titulo_en": "genero_bateria: salsa",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de salsa (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a salsa?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical salsa pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like salsa?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: hiphop",
+   "titulo_en": "genero_bateria: hiphop",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de hiphop (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a hiphop?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical hiphop pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like hiphop?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: synthwave",
+   "titulo_en": "genero_bateria: synthwave",
+   "referencia": "patrones por pasos de manual (16 semicorcheas; backbeat 2 y 4, four-on-the-floor, dembow 3-6-11-14, medio tiempo, clave 3-2) || textbook step patterns (16 sixteenths; backbeat on 2 and 4, four-on-the-floor, dembow 3-6-11-14, half-time, 3-2 clave)",
+   "es": "El patrón típico de synthwave (el de la tabla de referencia de esta prueba) debe tener todos los rasgos del género, y un patrón de otro estilo al que le falta el rasgo principal no debe pasar. Así «¿esto suena a synthwave?» se corrige por lo que define al género y no por coincidencia exacta con un único patrón: el estudiante puede variar y seguir siendo correcto.",
+   "en": "The typical synthwave pattern (from this test's reference table) must have every feature of the genre, and a pattern of another style missing the main feature must fail. This way “does this sound like synthwave?” is graded by what defines the genre, not by matching one exact pattern: the student can vary it and still be right.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: variaciones propias siguen siendo del género",
+   "titulo_en": "genero_bateria: the student's own variations still belong to the genre",
+   "referencia": "rasgos del género, no un patrón único || genre features, not a single pattern",
+   "es": "Un reggaetón con un bombo extra en el paso 15, palmas en lugar de caja y hi-hat en semicorcheas sigue teniendo bombo en las negras y dembow: debe aceptarse. Un trap con hi-hats escasos pero con redobles (rolls) también es trap. La clave de salsa escrita en dos compases (0, 6, 12 | 20, 24) también se reconoce.",
+   "en": "A reggaeton with an extra kick on step 15, clap instead of snare and sixteenth hi-hats still has kick on the beats and dembow: it must pass. A trap with sparse hi-hats but with rolls is still trap. A salsa clave written over two bars (0, 6, 12 | 20, 24) is recognised too.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "genero_bateria: sin patrón no hay género",
+   "titulo_en": "genero_bateria: no pattern, no genre",
+   "referencia": "estado vacío || empty state",
+   "es": "Si el estudiante no programó nada, la corrección no puede reconocer ningún género y lo dice con un mensaje claro en vez de fallar en silencio.",
+   "en": "If the student programmed nothing, grading cannot recognise any genre and says so with a clear message instead of failing silently.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "patron_pieza: los pasos pedidos (y solo esos si es exacto)",
+   "titulo_en": "patron_pieza: the requested steps (and only those when exact)",
+   "referencia": "pasos numerados desde 0 en los datos (el paso 0 es el tiempo 1); en pantalla se muestran desde 1 || steps numbered from 0 in the data (step 0 is beat 1); shown from 1 on screen",
+   "es": "Se pide el bombo en 0, 4, 8 y 12 (four-on-the-floor). Un patrón con esos pasos cumple; con un golpe extra en el 14 cumple si no es exacto y no cumple si es exacto; sin el paso 8 no cumple. El mensaje muestra los pasos desde 1, como en una caja de ritmos.",
+   "en": "The kick is required on 0, 4, 8 and 12 (four-on-the-floor). A pattern with those steps passes; with an extra hit on 14 it passes if not exact and fails if exact; without step 8 it fails. The message shows steps from 1, as on a drum machine.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "patron_pieza: también lee un patrón escrito como notas del mapa General MIDI",
+   "titulo_en": "patron_pieza: also reads a pattern written as General MIDI notes",
+   "referencia": "mapa de batería General MIDI: 36 bombo, 38 caja, 42 hi-hat cerrado || General MIDI drum map: 36 kick, 38 snare, 42 closed hi-hat",
+   "es": "En el estudio la batería puede quedar como notas en el piano roll (36 = bombo). Notas 36 en los pulsos 0, 1, 2 y 3 equivalen a los pasos 0, 4, 8 y 12, y deben corregirse igual que el patrón por pasos.",
+   "en": "In the studio, drums may end up as piano-roll notes (36 = kick). Notes 36 on beats 0, 1, 2 and 3 equal steps 0, 4, 8 and 12, and must be graded the same as the step pattern.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_bateria.test.ts",
+   "titulo_es": "piezas_minimas: cuenta las piezas que suenan",
+   "titulo_en": "piezas_minimas: counts the pieces that play",
+   "referencia": "conteo de piezas con al menos un paso || count of pieces with at least one step",
+   "es": "Un patrón con bombo, caja y hi-hat usa 3 piezas: cumple un mínimo de 3 y no uno de 4. Una pieza con la lista de pasos vacía no cuenta.",
+   "en": "A pattern with kick, snare and hi-hat uses 3 pieces: it passes a minimum of 3 and fails a minimum of 4. A piece with an empty step list does not count.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "notas_en_escala: acepta La menor y rechaza un Fa♯",
+   "titulo_en": "notas_en_escala: accepts A minor and rejects an F♯",
+   "referencia": "definición de la escala menor natural (T S T T S T T) || definition of the natural minor scale (W H W W H W W)",
+   "es": "Un clip con las siete notas de La menor cumple «todas las notas en La menor»; si se cambia el Fa por Fa♯ (que no está en la escala) ya no cumple, pero sí cumple si se pide como mínimo el 80 % (6 de 7 notas = 86 %). Importa porque el modo escala y los generadores prometen que ninguna nota se sale: la corrección debe distinguir una sola nota fuera.",
+   "en": "A clip with the seven notes of A minor passes “all notes in A minor”; changing the F to F♯ (not in the scale) makes it fail, but it passes when only 80 % is required (6 of 7 notes = 86 %). It matters because scale mode and the generators promise no note falls outside: grading must spot a single wrong note.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "notas_en_escala: la pentatónica menor no tiene Si ni Fa",
+   "titulo_en": "notas_en_escala: the minor pentatonic has no B or F",
+   "referencia": "pentatónica menor = 1 ♭3 4 5 ♭7 (La Do Re Mi Sol) || minor pentatonic = 1 ♭3 4 5 ♭7 (A C D E G)",
+   "es": "La pentatónica menor de La tiene solo cinco notas: La, Do, Re, Mi y Sol. El mismo clip de La menor (que tiene Si y Fa) no cumple en pentatónica; un clip con solo esas cinco notas, en varias octavas, sí. Comprueba que la corrección usa la escala pedida y no una parecida.",
+   "en": "A minor pentatonic has only five notes: A, C, D, E and G. The same A minor clip (with B and F) fails in pentatonic; a clip with only those five notes, across octaves, passes. It checks that grading uses the requested scale, not a similar one.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "rango: todas las notas dentro del registro",
+   "titulo_en": "rango: all notes inside the register",
+   "referencia": "números MIDI: Do4 = 60, Do5 = 72 || MIDI numbers: C4 = 60, C5 = 72",
+   "es": "Con el registro Do4–Do5 (60–72), un clip de 60 a 72 cumple, y basta una nota en 74 (Re5) para que no cumpla. Así se corrige, por ejemplo, que un bajo no suba a la zona de la melodía.",
+   "en": "With the C4–C5 register (60–72), a clip from 60 to 72 passes, and a single note at 74 (D5) makes it fail. This grades, for example, that a bassline doesn't climb into the melody's range.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "cantidad_notas: dentro de los límites, incluidos los extremos",
+   "titulo_en": "cantidad_notas: within limits, ends included",
+   "referencia": "conteo directo || direct count",
+   "es": "Con un mínimo de 4 y un máximo de 8, un clip de 4 notas y uno de 8 cumplen (los extremos cuentan); uno de 3 y uno de 9 no. Si solo se da el mínimo, no hay tope.",
+   "en": "With a minimum of 4 and a maximum of 8, clips of 4 and 8 notes pass (ends count); clips of 3 and 9 do not. With only a minimum, there is no cap.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "cuantizado: inicios en semicorcheas, con tolerancia",
+   "titulo_en": "cuantizado: starts on sixteenths, with tolerance",
+   "referencia": "rejilla de semicorcheas = múltiplos de 0,25 pulsos; tolerancia por defecto 0,02 pulsos (10 ms a 120 bpm) || sixteenth grid = multiples of 0.25 beats; default tolerance 0.02 beats (10 ms at 120 bpm)",
+   "es": "Notas en 0, 0,25, 1,5 y 2,75 caen en la rejilla de semicorcheas. Una nota adelantada 0,01 pulsos se acepta (está dentro de la tolerancia: ningún oído la distingue), pero una a 0,1 pulsos no. Es lo que hace «cuantizar» en una DAW.",
+   "en": "Notes at 0, 0.25, 1.5 and 2.75 fall on the sixteenth grid. A note 0.01 beats early is accepted (inside the tolerance: no ear tells it apart), but one 0.1 beats off is not. This is what “quantize” does in a DAW.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "no_cuantizado: un clip humanizado se separa de la rejilla",
+   "titulo_en": "no_cuantizado: a humanised clip moves off the grid",
+   "referencia": "desvío medio absoluto respecto de la semicorchea más cercana || mean absolute offset from the nearest sixteenth",
+   "es": "Un clip perfectamente cuantizado tiene desvío medio 0 y no cumple «suena humano» con un mínimo de 0,01 pulsos. El mismo clip con desvíos de ±0,02 pulsos (como un baterista real, unos 10 ms a 120 bpm) sí cumple. Comprueba la semana 4: la diferencia entre «robot» y «con groove».",
+   "en": "A perfectly quantised clip has a mean offset of 0 and fails “sounds human” with a 0.01-beat minimum. The same clip with ±0.02-beat offsets (like a real drummer, about 10 ms at 120 bpm) passes. It checks week 4: the difference between “robot” and “with groove”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "swing: se mide en las semicorcheas de contratiempo",
+   "titulo_en": "swing: measured on the off-beat sixteenths",
+   "referencia": "swing % = posición de la segunda semicorchea dentro de su par × 100 (50 recto, 66,7 tresillo; convención MPC/Ableton) || swing % = position of the second sixteenth inside its pair × 100 (50 straight, 66.7 triplet; MPC/Ableton convention)",
+   "es": "En un par de semicorcheas (0,5 pulsos), la segunda en 0,25 es swing 50 % (recto) y en 0,333 es 66,7 % (tresillo). Un clip recto no cumple «swing 60–70 %»; el mismo clip con las semicorcheas de contratiempo en 0,333 sí. Si no hay notas en contratiempo se usa el control de swing de la herramienta (o el del patrón).",
+   "en": "In a pair of sixteenths (0.5 beats), the second at 0.25 is 50 % swing (straight) and at 0.333 is 66.7 % (triplet). A straight clip fails “swing 60–70 %”; the same clip with off-beat sixteenths at 0.333 passes. With no off-beat notes, the tool's swing control (or the pattern's) is used.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "velocidades_variadas: desviación típica de las velocidades",
+   "titulo_en": "velocidades_variadas: standard deviation of velocities",
+   "referencia": "desviación típica poblacional σ = √(media de (v − media)²) || population standard deviation σ = √(mean of (v − mean)²)",
+   "es": "Todas las notas con velocidad 0,8 tienen σ = 0 y no cumplen un mínimo de 0,05. Velocidades 0,6 y 1,0 alternadas tienen σ = 0,2 exactamente y cumplen. Un clip que suena «plano» es el que tiene todas las velocidades iguales.",
+   "en": "All notes at velocity 0.8 have σ = 0 and fail a 0.05 minimum. Alternating velocities 0.6 and 1.0 have σ = 0.2 exactly and pass. A clip that sounds “flat” is one with all velocities equal.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "duracion: compases del estado o de las notas",
+   "titulo_en": "duracion: bars from the state or from the notes",
+   "referencia": "1 compás de 4/4 = 4 pulsos || one 4/4 bar = 4 beats",
+   "es": "Si el estado dice «compases: 4», el clip dura 4 compases aunque la última nota termine antes (el silencio final también es parte del bucle). Sin ese dato, se cuentan los compases que ocupan las notas: una nota que termina en el pulso 7,5 da 2 compases.",
+   "en": "If the state says “bars: 4”, the clip lasts 4 bars even if the last note ends earlier (the closing rest is part of the loop). Without it, the bars covered by the notes are counted: a note ending at beat 7.5 gives 2 bars.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "motivo_repetido: el gancho se reconoce aunque esté transportado",
+   "titulo_en": "motivo_repetido: the hook is recognised even when transposed",
+   "referencia": "motivo = 3 notas con los mismos intervalos y el mismo ritmo (secuencia melódica) || motif = 3 notes with the same intervals and rhythm (melodic sequence)",
+   "es": "El motivo Mi–Sol–La (+3, +2 semitonos, en corcheas) repetido en cada compás aparece 4 veces en 4 compases, también si en un compás se transporta (Re–Fa–Sol tiene los mismos intervalos). Una melodía sin repetición (escala que sube) no tiene ningún motivo repetido 2 veces. Es el «gancho reconocible» de la semana 7.",
+   "en": "The motif E–G–A (+3, +2 semitones, in eighths) repeated each bar appears 4 times in 4 bars, also when one bar is transposed (D–F–G has the same intervals). A melody without repetition (a rising scale) has no motif repeated twice. This is week 7's “recognisable hook”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "notas_detectadas: cuenta lo que salió de tararear",
+   "titulo_en": "notas_detectadas: counts what came out of humming",
+   "referencia": "conteo de las notas del clip resultante || count of the notes of the resulting clip",
+   "es": "Tararear a MIDI deja notas en el clip: con 5 notas detectadas se cumple un mínimo de 5 y no uno de 6. Sin grabar nada no hay notas y no se cumple.",
+   "en": "Hum-to-MIDI leaves notes in the clip: with 5 detected notes a minimum of 5 passes and a minimum of 6 does not. Without recording there are no notes and it fails.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_notas.test.ts",
+   "titulo_es": "cada resultado explica lo medido en los dos idiomas",
+   "titulo_en": "Every result explains what was measured in both languages",
+   "referencia": "requisito de la plataforma: español e inglés completos || platform requirement: full Spanish and English",
+   "es": "El detalle que ve el estudiante junto a ✔/✘ debe existir en español y en inglés y mencionar el valor medido: aquí, que el 86 % de las notas están en la escala y cuál nota quedó fuera (Fa♯4 / F♯4).",
+   "en": "The detail the student sees next to ✔/✘ must exist in Spanish and English and mention the measured value: here, that 86 % of the notes are in the scale and which note fell outside (Fa♯4 / F♯4).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "param_rango: el control quedó dentro del rango",
+   "titulo_en": "param_rango: the control ended inside the range",
+   "referencia": "valor del parámetro en EstadoHerramienta.params (nombres de src/herramientas/parametros.ts) || parameter value in EstadoHerramienta.params (names from src/herramientas/parametros.ts)",
+   "es": "Se pide el corte del filtro entre 300 y 1200 Hz (un bajo oscuro). Con corte 800 cumple; con 5000 no. Si el estudiante no tocó el control, se usa su valor por defecto (4000 Hz en el sinte), que tampoco cumple. En un proyecto, «2.volumen_db» señala la pista 3.",
+   "en": "The filter cutoff is required between 300 and 1200 Hz (a dark bass). With cutoff 800 it passes; with 5000 it fails. If the student never touched the control, its default (4000 Hz in the synth) is used, which also fails. In a project, “2.volumen_db” points at track 3.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "param_cambiado: respecto del estado inicial del ejercicio",
+   "titulo_en": "param_cambiado: relative to the exercise's initial state",
+   "referencia": "|valor final − valor inicial| ≥ diferencia mínima || |final value − initial value| ≥ minimum difference",
+   "es": "El ejercicio empieza con resonancia 0,2 y pide moverla al menos 0,3. Subirla a 0,6 (cambio 0,4) cumple; dejarla en 0,35 (cambio 0,15) no. Bajarla también cuenta: lo que importa es cuánto se movió, no hacia dónde. Si el estado inicial no dice nada del parámetro, se compara con su valor por defecto (la macro de brillo empieza en 0,5).",
+   "en": "The exercise starts with resonance 0.2 and asks to move it at least 0.3. Raising it to 0.6 (change 0.4) passes; leaving it at 0.35 (change 0.15) fails. Lowering it counts too: what matters is how far it moved, not which way. If the initial state says nothing about the parameter, its default is used (the brightness macro starts at 0.5).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "automatizacion: puntos y recorrido de la curva",
+   "titulo_en": "automatizacion: points and travel of the curve",
+   "referencia": "curva de automatización = lista de puntos (pulso, valor); recorrido = valor máximo − mínimo || automation curve = list of (beat, value) points; travel = max − min value",
+   "es": "Un barrido del filtro de 200 a 8000 Hz con 4 puntos cumple «al menos 3 puntos y 5000 Hz de recorrido». Con solo 2 puntos no cumple (no es una curva, es una rampa mínima), y una curva casi plana (de 1000 a 1500 Hz) tampoco cumple el recorrido. Es la transición automatizada de la semana 12.",
+   "en": "A filter sweep from 200 to 8000 Hz with 4 points passes “at least 3 points and 5000 Hz of travel”. With only 2 points it fails (it's not a curve, just a minimal ramp), and an almost flat curve (1000 to 1500 Hz) fails the travel. It is week 12's automated transition.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "sonoridad: el valor integrado dentro del rango",
+   "titulo_en": "sonoridad: the integrated value inside the range",
+   "referencia": "ITU-R BS.1770-4; rangos de entrega habituales: −14 LUFS en streaming || ITU-R BS.1770-4; usual delivery ranges: −14 LUFS for streaming",
+   "es": "La corrección compara la sonoridad integrada que midió el motor con el rango pedido: −14,2 LUFS cumple «−16 a −12», −20 LUFS no (demasiado bajo para publicar) y −9 tampoco (demasiado alto). Si el proyecto no se pudo calcular, no cumple y lo explica. La medición en sí se prueba en analisis.test.ts.",
+   "en": "Grading compares the integrated loudness measured by the engine with the required range: −14.2 LUFS passes “−16 to −12”, −20 LUFS fails (too quiet to release) and −9 fails too (too loud). If the project could not be rendered, it fails and says why. The measurement itself is tested in analisis.test.ts.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "pico_max: el pico no pasa del límite",
+   "titulo_en": "pico_max: the peak stays under the limit",
+   "referencia": "pico de muestra en dBFS (0 dBFS = escala completa); límite habitual de entrega −1 dBFS || sample peak in dBFS (0 dBFS = full scale); usual delivery limit −1 dBFS",
+   "es": "Con límite −1 dBFS, un pico de −1,5 dBFS cumple y uno de −0,2 dBFS no (se arriesga a recortar al convertirse a MP3 o AAC).",
+   "en": "With a −1 dBFS limit, a −1.5 dBFS peak passes and a −0.2 dBFS peak fails (it risks clipping when converted to MP3 or AAC).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "pistas_minimas: solo cuentan las pistas con contenido",
+   "titulo_en": "pistas_minimas: only tracks with content count",
+   "referencia": "pista con notas, pasos de batería, cifrado o género || track with notes, drum steps, chord symbols or genre",
+   "es": "Un proyecto con batería, acordes, bajo y una pista vacía tiene 3 pistas con contenido: cumple un mínimo de 3 y no uno de 4. Agregar pistas vacías no sirve para pasar.",
+   "en": "A project with drums, chords, bass and an empty track has 3 tracks with content: it passes a minimum of 3 and fails a minimum of 4. Adding empty tracks doesn't help pass.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "secciones: en orden, en español o inglés, con número o tilde",
+   "titulo_en": "secciones: in order, in Spanish or English, with number or accent",
+   "referencia": "estructura de canción: intro, verso, precoro, coro, puente, drop, break, outro || song structure: intro, verse, pre-chorus, chorus, bridge, drop, break, outro",
+   "es": "Una canción con «Intro, Verso 1, Coro, Verso 2, Coro, Drop» tiene intro, verso, coro y drop en ese orden (las otras secciones en medio no molestan). «Chorus» y «coro», «Introducción» e «intro» se reconocen como la misma sección. Si falta el drop, no cumple y dice cuál falta; si se piden coro e intro en ese orden y la canción empieza por la intro, no cumple; si se piden dos coros, hacen falta dos.",
+   "en": "A song with “Intro, Verse 1, Chorus, Verse 2, Chorus, Drop” has intro, verse, chorus and drop in that order (other sections in between don't matter). “Chorus” and “coro”, “Introducción” and “intro” are recognised as the same section. If the drop is missing, it fails and says which one; if chorus then intro is required and the song starts with the intro, it fails; if two choruses are required, two are needed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/criterios_proyecto.test.ts",
+   "titulo_es": "trozos_minimos, escenas_lanzadas y opcion",
+   "titulo_en": "trozos_minimos, escenas_lanzadas and opcion",
+   "referencia": "EstadoHerramienta.trozos (cortes del sampler), params.escenas_lanzadas (escenas distintas lanzadas en el lanzador de clips) y el índice de la opción elegida, desde 0 || EstadoHerramienta.trozos (sampler cuts), params.escenas_lanzadas (distinct scenes launched in the clip launcher) and the chosen option index, from 0",
+   "es": "Una muestra con cortes en 0, 0,25, 0,5 y 0,75 tiene 4 trozos (cumple «al menos 4», no «al menos 8»); si solo se sabe el número de trozos (params.trozos, el control del sampler), se usa ese número, y una muestra sin cortar es 1 trozo. Haber lanzado 3 escenas distintas cumple «al menos 3». En una pregunta, elegir la opción 2 cuando la correcta es la 2 cumple, elegir la 0 no, y no elegir nada tampoco.",
+   "en": "A sample cut at 0, 0.25, 0.5 and 0.75 has 4 slices (passes “at least 4”, not “at least 8”); if only the number of slices is known (params.trozos, the sampler control), that number is used, and an uncut sample is 1 slice. Having launched 3 distinct scenes passes “at least 3”. In a question, choosing option 2 when 2 is correct passes, choosing 0 fails, and choosing nothing fails too.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/equivalencia.test.ts",
+   "titulo_es": "la misma semilla da exactamente las mismas notas",
+   "titulo_en": "The same seed gives exactly the same notes",
+   "referencia": "ejecutable nativo nucleo/bin/pm (`pm gen <función> <json>`) frente a public/nucleo.wasm; PCG32 de base.hpp || native executable nucleo/bin/pm (`pm gen <function> <json>`) versus public/nucleo.wasm; PCG32 in base.hpp",
+   "es": "28 llamadas a los generadores y efectos del núcleo (melodías con 5 semillas, acordes con enlace suave y rasgueo, los 7 estilos de bajo, los 9 patrones de género, arpegio aleatorio en tresillos, humanizar, eco, rasgueo, redobles y cuantizar con swing) se hacen en el navegador (WebAssembly) y en la terminal (C++ nativo). El JSON que devuelven debe ser idéntico carácter por carácter: así una melodía hecha con los dados en la web es la misma que hace el plugin con la misma semilla.",
+   "en": "28 calls to the core's generators and effects (melodies with 5 seeds, smooth-voiced strummed chords, the 7 bass styles, the 9 genre patterns, a random triplet arpeggio, humanize, echo, strum, ratchets and swung quantize) are made in the browser (WebAssembly) and in the terminal (native C++). The returned JSON must be identical character by character: a dice-rolled melody on the web is the same one the plugin makes with the same seed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/equivalencia.test.ts",
+   "titulo_es": "el render de un proyecto es el mismo en WebAssembly y en `pm render`",
+   "titulo_en": "A project renders the same in WebAssembly and in `pm render`",
+   "referencia": "`pm render proyecto.json --crudo` (C++ nativo) frente al motor del núcleo en WebAssembly; sonoridad ITU-R BS.1770-4 || `pm render project.json --crudo` (native C++) versus the core engine in WebAssembly; ITU-R BS.1770-4 loudness",
+   "es": "Un proyecto de cuatro pistas (batería con swing y probabilidad, piano, pad con reverb y delay, y el bucle de batería en el sampler) se calcula en WebAssembly y con el ejecutable nativo. Deben coincidir en largo, en cada muestra (diferencia menor que 0,0001: solo pueden variar los últimos decimales de funciones como seno o exponencial entre las dos bibliotecas matemáticas) y en la sonoridad integrada (±0,01 LU). Así lo que se oye en la web es lo que exporta `pm render` para los videos. Resultado: diferencia máxima 2.4e-7, -13.72 LUFS en los dos.",
+   "en": "A four-track project (drums with swing and probability, piano, pad with reverb and delay, and the drum loop in the sampler) is computed in WebAssembly and with the native executable. They must match in length, in every sample (difference below 0.0001: only the last digits of functions like sine or exponential can differ between the two maths libraries) and in integrated loudness (±0.01 LU). So what is heard on the web is what `pm render` exports for the videos. Result: largest difference 2.4e-7, -13.72 LUFS in both.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "cada patrón de género tiene los rasgos de su género",
+   "titulo_en": "Every genre pattern has its genre's features",
+   "referencia": "criterio «genero_bateria» (src/verificacion/generos.ts) y la tabla de rasgos de CONVENCIONES_UNIDADES.md || “genero_bateria” criterion (src/verificacion/generos.ts) and the feature table in CONVENCIONES_UNIDADES.md",
+   "es": "El botón de cada género de la caja de ritmos (pop, reggaetón, trap, house, rock, cumbia, salsa, hip hop, synthwave) carga un patrón; ese patrón debe pasar la corrección de su propio género. Si no, un estudiante que solo carga el preset recibiría ✘, y eso sería un error de la plataforma, no suyo.",
+   "en": "Each genre button of the drum machine (pop, reggaeton, trap, house, rock, cumbia, salsa, hip hop, synthwave) loads a pattern; that pattern must pass its own genre's grading. Otherwise a student who just loads the preset would get ✘, which would be the platform's mistake, not theirs.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "el fill reemplaza el último tiempo y pone platillo en el compás siguiente",
+   "titulo_en": "The fill replaces the last beat and puts a crash on the next bar",
+   "referencia": "pm::agregarRelleno: fill en el último tiempo del compás (pasos 12 a 15 en un compás de 16) y platillo con bombo en el 1 siguiente || pm::agregarRelleno: fill on the bar's last beat (steps 12 to 15 in a 16-step bar) and crash with kick on the next 1",
+   "es": "En un patrón pop de 2 compases, el fill de toms en el compás 2 (índice 1) llena los pasos 28 a 31 con tom agudo y tom grave (justo lo que pide el ejercicio u03-e7: tom agudo en 28 y tom grave en 30), deja el compás 1 intacto y pone platillo y bombo en el paso 0 (el 1 del compás siguiente, en bucle).",
+   "en": "In a 2-bar pop pattern, the tom fill in bar 2 (index 1) fills steps 28 to 31 with high and low tom (exactly what exercise u03-e7 asks: high tom on 28 and low tom on 30), leaves bar 1 untouched and puts crash and kick on step 0 (the 1 of the next bar, looping).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "el bajo sigue los acordes en los estilos del contenido",
+   "titulo_en": "The bassline follows the chords in the content's styles",
+   "referencia": "criterio «bajo_sigue_acordes» con mínimo del 80 %, como en los ejercicios u08-e1 a u08-e5 || “bajo_sigue_acordes” criterion with an 80 % minimum, as in exercises u08-e1 to u08-e5",
+   "es": "Para Am–F–C–G, los estilos raíz, octavas, caminante, 808, cumbia y reggaetón del generador de bajos (los que usa la semana 8) deben tocar la raíz o la quinta en al menos el 80 % de los tiempos fuertes, y quedar en el registro del bajo (octava 2: raíces entre Do2 y Si2). El estilo contratiempo (house) no toca en los tiempos fuertes a propósito, así que no se le exige.",
+   "en": "For Am–F–C–G, the root, octaves, walking, 808, cumbia and reggaeton styles of the bassline generator (the ones week 8 uses) must play the root or fifth on at least 80 % of the strong beats, and stay in the bass register (octave 2: roots between C2 and B2). The off-beat (house) style deliberately avoids the strong beats, so it is not required.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "los acordes generados se reconocen como la progresión pedida",
+   "titulo_en": "Generated chords are recognised as the requested progression",
+   "referencia": "criterio «progresion» sobre las notas || “progresion” criterion on the notes",
+   "es": "El generador de acordes convierte Am–F–C–G en notas con cualquier inversión, voicing (cerrado, abierto, enlace suave), ritmo (bloque, negras, corcheas, síncopa pop, guitarra) o rasgueo. Al leer esas notas, la corrección debe volver a encontrar Am–F–C–G: lo que suena y lo que se corrige son lo mismo.",
+   "en": "The chord generator turns Am–F–C–G into notes with any inversion, voicing (closed, open, smooth), rhythm (block, quarters, eighths, pop syncopation, guitar) or strum. Reading those notes, grading must find Am–F–C–G again: what is heard and what is graded are the same.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "enlace suave y séptimas",
+   "titulo_en": "Smooth voicing and sevenths",
+   "referencia": "CONVENCIONES_UNIDADES.md: enlace suave de C–G–Am–F = (60 64 67) (59 62 67) (57 60 64) (57 60 65); registro Mi3–Do5 (52–72) del ejercicio u05-e4 || CONVENCIONES_UNIDADES.md: smooth voicing of C–G–Am–F = (60 64 67) (59 62 67) (57 60 64) (57 60 65); E3–C5 register (52–72) of exercise u05-e4",
+   "es": "Con «enlace suave» (voicing 2) en la octava 4, C–G–Am–F queda entre Mi3 y Do5 (52–72) y ninguna voz se mueve más de 4 semitonos de un acorde al siguiente. Con «séptimas» en Do mayor, G se vuelve G7 (su séptima, Fa, está en la escala) y C se vuelve Cmaj7.",
+   "en": "With “smooth voicing” (voicing 2) in octave 4, C–G–Am–F stays between E3 and C5 (52–72) and no voice moves more than 4 semitones from one chord to the next. With “sevenths” in C major, G becomes G7 (its seventh, F, is in the scale) and C becomes Cmaj7.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "el arpegiador produce el modo, las octavas y la división pedidos",
+   "titulo_en": "The arpeggiator produces the requested mode, octaves and rate",
+   "referencia": "criterio «arpegio» medido en las notas (sin leer los controles); modos de pm::ModoArpegio || “arpegio” criterion measured on the notes (without reading the controls); modes of pm::ModoArpegio",
+   "es": "Con Am–F–C–G, el arpegio arriba en 2 octavas a semicorcheas se reconoce como «arriba, 2 octavas, 1/16» solo con mirar las notas; «abajo» y «arriba y abajo» en 3 octavas también, y el gate del 40 % deja notas de 0,1 pulsos. En modo «tocado» con pasos dibujados (1, silencio, 3, 2…), suena exactamente ese dibujo.",
+   "en": "With Am–F–C–G, the upward 2-octave sixteenth arpeggio is recognised as “up, 2 octaves, 1/16” just by looking at the notes; “down” and “up & down” over 3 octaves too, and a 40 % gate leaves 0.1-beat notes. In “as played” mode with drawn steps (1, rest, 3, 2…), exactly that drawing plays.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "la melodía queda en la escala y el registro, y la misma semilla da lo mismo",
+   "titulo_en": "The melody stays in scale and register, and the same seed gives the same result",
+   "referencia": "criterios «notas_en_escala» y «rango»; determinismo con semilla (contrato de PLAN.md) || “notas_en_escala” and “rango” criteria; seeded determinism (PLAN.md contract)",
+   "es": "Con 20 semillas distintas en La menor pentatónica, registro de La3 a Mi5 (57–76) y cualquier división, cada melodía tiene todas sus notas en la escala y en el registro, y termina en la tónica. Tirar los dados con la misma semilla repite exactamente la melodía (así se puede volver a una idea), y con otra semilla cambia.",
+   "en": "With 20 different seeds in A minor pentatonic, an A3 to E5 register (57–76) and any rate, every melody has all its notes in the scale and register, and ends on the tonic. Rolling the dice with the same seed repeats the melody exactly (so you can return to an idea), and another seed changes it.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "repetir motivo al máximo da un gancho; la densidad baja da pocas notas",
+   "titulo_en": "Maximum motif repetition gives a hook; low density gives few notes",
+   "referencia": "criterios «motivo_repetido» (u07-e4: 3 veces) y «cantidad_notas» (u07-e2: 16 o menos con densidad ≤ 0,4) || “motivo_repetido” (u07-e4: 3 times) and “cantidad_notas” (u07-e2: 16 or fewer with density ≤ 0.4) criteria",
+   "es": "Con «repetir motivo» en 1, el motivo del compás 1 suena en los cuatro compases: el gancho (un motivo de 3 notas que aparece 3 veces o más) se cumple siempre que el motivo tenga 3 notas. Con densidad 0,4 y figuras de corchea, muchas tiradas de dados dan 16 notas o menos en 4 compases (lo que pide u07-e2, que invita a tirar de nuevo hasta lograrlo): se exige en al menos 5 de 20 semillas, para que unas pocas tiradas basten.",
+   "en": "With “repeat motif” at 1, the bar-1 motif plays in all four bars: the hook (a 3-note motif appearing 3 or more times) passes whenever the motif has 3 notes. With density 0.4 and eighth-note figures, many dice rolls give 16 notes or fewer in 4 bars (what u07-e2 asks, which invites re-rolling until it works): required for at least 5 of 20 seeds, so a few rolls are enough.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "congelar: las notas congeladas se conservan al tirar los dados",
+   "titulo_en": "Freeze: frozen notes are kept when rolling the dice",
+   "referencia": "pm::regenerarMelodia («congelar lo que me gusta») || pm::regenerarMelodia (“freeze what I like”)",
+   "es": "Si el estudiante congela la primera y la última nota de una melodía, una melodía nueva (otra semilla) las conserva idénticas y no pone ninguna nota encima de ellas.",
+   "en": "If the student freezes the first and last notes of a melody, a new melody (another seed) keeps them identical and puts no note on top of them.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "cuantizar, swing y humanizar hacen lo que corrige la semana 4",
+   "titulo_en": "Quantize, swing and humanize do what week 4 grades",
+   "referencia": "pm::cuantizar (fuerza 0–100), pm::aplicarSwing, pm::humanizar; criterios «cuantizado», «swing», «no_cuantizado» y «velocidades_variadas» || pm::cuantizar (strength 0–100), pm::aplicarSwing, pm::humanizar; “cuantizado”, “swing”, “no_cuantizado” and “velocidades_variadas” criteria",
+   "es": "Un clip tocado algo fuera de tiempo, cuantizado al 100 % a semicorcheas, pasa «cuantizado». Cuantizar al 50 % deja la mitad del desvío. Con swing 66 % sus semicorcheas de contratiempo van al tresillo y pasa «swing 60–70 %». Humanizado (0,04 pulsos y 0,3 de fuerza) pasa «no cuantizado» (0,01) y «velocidades variadas» (0,05), como en u04-e3.",
+   "en": "A clip played a bit out of time, quantised 100 % to sixteenths, passes “cuantizado”. Quantising at 50 % leaves half the offset. With 66 % swing its off-beat sixteenths go to the triplet and it passes “swing 60–70 %”. Humanised (0.04 beats and 0.3 velocity) it passes “no_cuantizado” (0.01) and “velocidades_variadas” (0.05), as in u04-e3.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/generadores.test.ts",
+   "titulo_es": "efectos MIDI: eco, rasgueo, redobles y transposición",
+   "titulo_en": "MIDI effects: echo, strum, ratchets and transpose",
+   "referencia": "pm::EcoNotas (copias retrasadas con retroalimentación), pm::RasgueoMidi, redoble = una nota partida en golpes iguales, pm::transponerClip || pm::EcoNotas (delayed copies with feedback), pm::RasgueoMidi, ratchet = one note split into equal hits, pm::transponerClip",
+   "es": "Dos notas con 3 repeticiones de eco dan 8 notas y cada repetición es más suave que la anterior. El rasgueo de un acorde de 3 notas con 0,05 pulsos separa sus inicios en 0, 0,05 y 0,1, de grave a agudo. Redobles con probabilidad 1 y 3 golpes convierten 2 notas en 6. Transponer +12 sube todo una octava sin cambiar el ritmo.",
+   "en": "Two notes with 3 echo repeats give 8 notes, each repeat softer than the previous one. Strumming a 3-note chord with 0.05 beats spreads its starts at 0, 0.05 and 0.1, low to high. Ratchets with probability 1 and 3 hits turn 2 notes into 6. Transposing +12 raises everything an octave without changing the rhythm.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nota de 0 a 5 proporcional a los ejercicios, con un decimal",
+   "titulo_en": "0–5 grade proportional to exercises, one decimal",
+   "referencia": "PIAA VIII: «nota de 0 a 5 del tablero» (10 % del seguimiento); escala colombiana 0,0–5,0 || PIAA VIII: “0–5 grade from the dashboard” (10 % follow-up); Colombian 0.0–5.0 scale",
+   "es": "La nota es 5 × aprobados ÷ total, redondeada a un decimal: 0 de 110 da 0,0; 55 de 110 da 2,5; 110 de 110 da 5,0; 66 de 110 da 3,0 (la nota mínima aprobatoria). Más aprobados de los que existen no superan 5. Es la cifra que el tutor copia al calificador de Moodle.",
+   "en": "The grade is 5 × passed ÷ total, rounded to one decimal: 0 of 110 gives 0.0; 55 of 110 gives 2.5; 110 of 110 gives 5.0; 66 of 110 gives 3.0 (the minimum passing grade). More passes than exist never exceed 5. It is the figure the tutor copies into the Moodle gradebook.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el resumen cuenta los 110 ejercicios y los 16 productos por semana",
+   "titulo_en": "The summary counts the 110 exercises and 16 products by week",
+   "referencia": "las 16 unidades de src/contenido (110 ejercicios) || the 16 units in src/contenido (110 exercises)",
+   "es": "Con todos los ejercicios de la semana 3 y su producto aprobados, el informe dice 16 semanas, 110 ejercicios en total, los de la semana 3 aprobados y sin pendientes, el producto 3 aprobado y el resto pendiente. La nota sale del mismo conteo. Si el resumen se descuadrara, el tutor calificaría con cifras falsas.",
+   "en": "With all of week 3's exercises and its product passed, the report shows 16 weeks, 110 exercises in total, week 3's passed with none pending, product 3 passed and the rest pending. The grade comes from the same count. If the summary were off, the tutor would grade with false figures.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "la huella delata un informe cambiado a mano",
+   "titulo_en": "The fingerprint exposes a hand-edited report",
+   "referencia": "FNV-1a de 32 bits sobre el JSON con claves ordenadas || 32-bit FNV-1a over the key-sorted JSON",
+   "es": "Un informe recién descargado se lee como íntegro, aunque se guarde con otra sangría o con las claves en otro orden. Si alguien sube su nota o agrega un ejercicio aprobado en el archivo, la huella deja de coincidir y el tablero lo marca ⚠. No es una firma digital (se podría recalcular), pero evita que un archivo dañado o retocado pase sin aviso.",
+   "en": "A freshly downloaded report reads as intact, even if saved with other indentation or keys in another order. If someone raises their grade or adds a passed exercise in the file, the fingerprint stops matching and the dashboard flags it ⚠. It is not a digital signature (it could be recomputed), but it keeps a damaged or tampered file from slipping through unnoticed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rehace las cifras: una nota cambiada a mano no cuenta",
+   "titulo_en": "The dashboard recomputes the figures: a hand-edited grade doesn't count",
+   "referencia": "nota = 5 × aprobados ÷ 110 sobre aprobadosPorId (PIAA VIII) || grade = 5 × passed ÷ 110 over aprobadosPorId (PIAA VIII)",
+   "es": "Un informe con 99 ejercicios aprobados al que alguien le escribió nota 5 se muestra con su nota verdadera, 4,5, porque el tablero vuelve a contar los aprobados con las unidades del curso; la lectura sigue diciendo que el archivo no es íntegro. La «semana actual» del grupo es la última con algún ejercicio o producto aprobado, y hasta ahí se listan los productos pendientes.",
+   "en": "A report with 99 passed exercises where someone typed grade 5 shows its true grade, 4.5, because the dashboard recounts the passes against the course units; the reading still says the file isn't intact. The group's “current week” is the last one with any passed exercise or product, and pending products are listed up to there.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "el tablero rechaza archivos que no son informes",
+   "titulo_en": "The dashboard rejects files that aren't reports",
+   "referencia": "campo tipo = «pm-tspm-informe», version = 1 || field tipo = “pm-tspm-informe”, version = 1",
+   "es": "Un archivo que no es JSON, un JSON de otra cosa (por ejemplo un proyecto exportado), una versión futura o un informe sin sus campos se rechazan con un motivo, en vez de mostrar una fila vacía o romper el tablero.",
+   "en": "A file that isn't JSON, a JSON of something else (an exported project, say), a future version or a report missing its fields are rejected with a reason, instead of showing an empty row or breaking the dashboard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "vale el informe más reciente de cada estudiante",
+   "titulo_en": "Each student's latest report counts",
+   "referencia": "Papel del tutor: el tablero se revisa cada semana con lo último entregado || Tutor role: the dashboard is reviewed weekly with the latest submission",
+   "es": "Si «Ana Pérez» entrega el informe de la semana 2 y el de la semana 5, el tablero muestra solo el de la semana 5, aunque el nombre llegue con otras mayúsculas o espacios. Así la tabla tiene una fila por estudiante, ordenada por nombre.",
+   "en": "If “Ana Pérez” hands in her week 2 report and her week 5 report, the dashboard shows only week 5's, even if the name comes with other capitals or spaces. So the table has one row per student, sorted by name.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "ejercicios más fallados: los intentaron y no los aprueban",
+   "titulo_en": "Hardest exercises: tried and not passed",
+   "referencia": "Papel del tutor: decidir el encuentro «a partir del tablero (ejercicios más fallados)» || Tutor role: plan the session “from the dashboard (most-failed exercises)”",
+   "es": "Tres estudiantes: todos intentaron el ejercicio A y solo uno lo aprobó (tras 4 intentos); el B lo aprobaron todos a la primera; el C lo intentó uno sin aprobar. La lista pone primero A (2 sin aprobar), después C (1), y deja fuera B, que no cuesta. Un ejercicio que nadie intentó tampoco aparece: no se puede saber si cuesta.",
+   "en": "Three students: all tried exercise A and only one passed it (after 4 attempts); everyone passed B first time; one tried C without passing. The list puts A first (2 not passed), then C (1), and leaves out B, which isn't hard. An exercise nobody tried doesn't appear either: we can't tell whether it's hard.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "CSV del grupo listo para Excel en español y en inglés",
+   "titulo_en": "Group CSV ready for Excel in Spanish and English",
+   "referencia": "RFC 4180 (comillas dobles); Excel con configuración regional de Colombia: separador «;» y coma decimal || RFC 4180 (double quotes); Excel with Colombian regional settings: “;” separator and decimal comma",
+   "es": "El CSV empieza con BOM (para que Excel lea las tildes), tiene una cabecera y una fila por estudiante. En español separa con «;» y escribe la nota con coma (2,5); en inglés separa con «,» y usa punto. Un nombre con comillas o separadores va entre comillas dobles, así no corre las columnas. Un informe retocado queda marcado MODIFICADO.",
+   "en": "The CSV starts with a BOM (so Excel reads accents), has a header and one row per student. In Spanish it separates with “;” and writes the grade with a comma (2,5); in English it separates with “,” and uses a point. A name with quotes or separators goes in double quotes, so it doesn't shift the columns. A tampered report is flagged MODIFIED.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/informe.test.ts",
+   "titulo_es": "nombre de archivo sin tildes ni espacios",
+   "titulo_en": "File name without accents or spaces",
+   "referencia": "regla del disco exFAT del proyecto (NFD/NFC) y nombres que Moodle conserva || the project's exFAT disk rule (NFD/NFC) and names Moodle keeps",
+   "es": "«María José Núñez» descarga informe_PM_Maria_Jose_Nunez_2026-12-01.json: sin tildes ni espacios, con la fecha. Así el archivo no cambia de nombre al pasar por Moodle o por un disco exFAT, y el tutor los ordena por estudiante.",
+   "en": "“María José Núñez” downloads informe_PM_Maria_Jose_Nunez_2026-12-01.json: no accents or spaces, with the date. So the file keeps its name through Moodle or an exFAT disk, and the tutor can sort them by student.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "las 5 herramientas tienen nombre, lema, controles y plugin en los dos idiomas",
+   "titulo_en": "The 5 tools have name, tagline, controls and plugin in both languages",
+   "referencia": "HERRAMIENTAS_LAB, NOMBRE_HERRAMIENTA, LEMA_HERRAMIENTA, PARAMS y PLUGIN_LAB de src/herramientas/parametros.ts || HERRAMIENTAS_LAB, NOMBRE_HERRAMIENTA, LEMA_HERRAMIENTA, PARAMS and PLUGIN_LAB in src/herramientas/parametros.ts",
+   "es": "Secuenciador por pasos, ritmos euclidianos, transformar, LFO y monitor MIDI deben tener nombre y lema en español e inglés, cada control con nombre en los dos idiomas, un rango válido (mínimo < máximo y el valor inicial dentro) y el nombre del plugin VST3/AU que hace lo mismo en el DAW.",
+   "en": "Step sequencer, Euclidean rhythms, transform, LFO and MIDI monitor must have a name and tagline in Spanish and English, every control named in both languages, a valid range (minimum < maximum with the initial value inside) and the name of the VST3/AU plugin that does the same in the DAW.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "el WebAssembly da lo mismo que el núcleo nativo en las funciones del laboratorio",
+   "titulo_en": "WebAssembly gives the same as the native core for the lab functions",
+   "referencia": "`pm gen <función> <json>` (C++ nativo) frente a public/nucleo.wasm, carácter por carácter || `pm gen <function> <json>` (native C++) versus public/nucleo.wasm, character by character",
+   "es": "Ritmo euclidiano, clip euclidiano, secuencia por pasos con probabilidad y dirección aleatoria, forma melódica, puntos del LFO cuadrado y de azar, ornamentos, recombinar barajando, articulación con variación, conectar, cortar, armonizar, azar, repetir y el monitor MIDI se calculan en el navegador y en la terminal. El JSON debe ser idéntico: así lo que se arma en la web suena igual en el plugin con la misma semilla.",
+   "en": "Euclidean rhythm, Euclidean clip, step sequence with chance and random direction, melodic shape, square and random LFO points, ornaments, shuffle-recombine, articulation with variation, connect, chop, harmonize, random, repeat and the MIDI monitor are computed in the browser and in the terminal. The JSON must be identical: what is built on the web sounds the same in the plugin with the same seed.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "el secuenciador por pasos: los controles llegan al núcleo y las notas quedan en la escala",
+   "titulo_en": "Step sequencer: the controls reach the core and the notes stay in key",
+   "referencia": "opcionesPasos y notasPasos (proyecto.ts) frente a pm::pasosAClip; escala de La menor natural || opcionesPasos and notasPasos (proyecto.ts) versus pm::pasosAClip; A natural minor scale",
+   "es": "Con el patrón inicial (acid en La menor) y 2 compases: todas las notas están en La menor; el largo 8 hace que el compás se repita cada 8 pasos (2 pulsos); apagar todos los pasos deja el clip vacío; y la etiqueta de cada fila de la rejilla (notaDeGrado, en la web) es la misma nota que calcula el núcleo para ese grado.",
+   "en": "With the initial pattern (acid in A minor) and 2 bars: every note is in A minor; length 8 makes the bar repeat every 8 steps (2 beats); turning every step off leaves the clip empty; and each grid row's label (notaDeGrado, on the web) is the same note the core computes for that degree.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "los ritmos euclidianos de la web son los de Toussaint y suenan con la caja de ritmos",
+   "titulo_en": "The web's Euclidean rhythms are Toussaint's and play on the drum machine",
+   "referencia": "Toussaint (2005): E(3,8) = x..x..x., E(5,8) = x.xx.xx.; notasRitmos (proyecto.ts) y proyectoDesdeEstado: la pista es de batería || Toussaint (2005): E(3,8) = x..x..x., E(5,8) = x.xx.xx.; notasRitmos (proyecto.ts) and proyectoDesdeEstado: the track is a drum track",
+   "es": "El tresillo y el cinquillo salen del WebAssembly con su forma conocida. Con los valores iniciales (bombo 4 de 16, caja 2 de 16 rotada 4, hi-hat 7 de 16) en 2 compases hay 8 bombos en los tiempos, 4 cajas en el 2 y el 4, y 14 hi-hats; y el proyecto usa el instrumento de batería (las notas son notas GM: 36 bombo, 38 caja, 42 hi-hat).",
+   "en": "The tresillo and cinquillo come out of WebAssembly with their known shape. With the initial values (kick 4 of 16, snare 2 of 16 rotated 4, hi-hat 7 of 16) over 2 bars there are 8 kicks on the beats, 4 snares on 2 and 4, and 14 hi-hats; and the project uses the drum instrument (the notes are GM notes: 36 kick, 38 snare, 42 hi-hat).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "transformar: cada una de las 9 transformaciones cambia la frase como dice",
+   "titulo_en": "Transform: each of the 9 transformations changes the phrase as it says",
+   "referencia": "aplicarTransformacion (proyecto.ts) con los valores iniciales de cada transformación sobre FRASE_TRANSFORMAR (12 notas en La menor) || aplicarTransformacion (proyecto.ts) with each transformation's initial values on FRASE_TRANSFORMAR (12 notes in A minor)",
+   "es": "Ornamentos agrega 11 flams (la primera nota, en el pulso 0, no tiene lugar antes); recombinar (espejo) deja el mismo ritmo con los tonos al revés; staccato acorta todas las notas; la rampa de fuerza hace que la última nota de cada compás sea más fuerte que la primera; conectar agrega notas de paso, todas en La menor; cortar en 4 con «x.» da el doble de notas; armonizar en terceras da el doble de notas en la escala; repetir a 1/32 multiplica las notas; azar con la misma semilla repite el resultado.",
+   "en": "Ornaments adds 11 flams (the first note, on beat 0, has no room before it); recombine (mirror) keeps the same rhythm with the pitches reversed; staccato shortens every note; the velocity ramp makes the last note of each bar louder than the first; connect adds passing notes, all in A minor; chopping in 4 with “x.” doubles the notes; harmonizing in thirds doubles the notes, in key; repeating at 1/32 multiplies the notes; random with the same seed repeats the result.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "el LFO del modulador se convierte en automatización dentro del rango del parámetro",
+   "titulo_en": "The modulator's LFO becomes automation within the parameter's range",
+   "referencia": "automatizacionModulador y valorDestino (proyecto.ts): corte del filtro en escala logarítmica de 150 a 8000 Hz; pm::lfoAPuntos || automatizacionModulador and valorDestino (proyecto.ts): filter cutoff on a log scale from 150 to 8000 Hz; pm::lfoAPuntos",
+   "es": "Con el destino «filtro», profundidad 1 y centro 0,5, la automatización cubre de 150 Hz a 8000 Hz (el valor 0,5 del LFO es la media geométrica, ≈ 1095 Hz, porque el oído escucha el filtro en octavas); con el destino «paneo» los valores quedan entre −1 y 1; y el proyecto lleva esa automatización a la pista.",
+   "en": "With target “filter”, depth 1 and center 0.5, the automation spans 150 Hz to 8000 Hz (the LFO's 0.5 value is the geometric mean, ≈ 1095 Hz, because the ear hears the filter in octaves); with target “pan” the values stay between −1 and 1; and the project carries that automation to the track.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/laboratorio.test.ts",
+   "titulo_es": "el monitor MIDI describe los mensajes en los dos idiomas",
+   "titulo_en": "The MIDI monitor describes messages in both languages",
+   "referencia": "pm::describirMidi en WebAssembly; MIDI 1.0 Detailed Specification (MMA) || pm::describirMidi in WebAssembly; MIDI 1.0 Detailed Specification (MMA)",
+   "es": "Lo que muestra la herramienta: 90 3C 64 es una nota encendida en el canal 1 (Do4, fuerza 100); en inglés, «Note on · channel 1 · C4 (60) · velocity 100»; 99 24 6E es el bombo en el canal 10; B0 40 7F es el pedal de sustain encendido; F8 es el reloj MIDI, un mensaje de sistema de 1 byte sin canal.",
+   "en": "What the tool shows: 90 3C 64 is a note on on channel 1 (C4, velocity 100); in English, “Note on · channel 1 · C4 (60) · velocity 100”; 99 24 6E is the kick on channel 10; B0 40 7F is the sustain pedal on; F8 is MIDI clock, a 1-byte system message without channel.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/mapa_params.test.ts",
+   "titulo_es": "cada clave que usan las unidades tiene su destino en el núcleo",
+   "titulo_en": "Every key the units use has its destination in the core",
+   "referencia": "MAPA_PARAMS de motor.hpp (función pm_mapa del WebAssembly) frente a los estados iniciales, escenas «perillas» y criterios de las 16 unidades || MAPA_PARAMS in motor.hpp (pm_mapa WebAssembly function) versus the initial states, «knobs» scenes and criteria of the 16 units",
+   "es": "Recorre las 16 unidades (prácticas, ejercicios con sus proyectos de varias pistas, escenas de perillas y criterios param_rango, param_cambiado y automatización) y exige que cada clave usada tenga una fila en la tabla de traducción de C++ para su herramienta. Resultado: 816 usos de 96 claves distintas; 42 van a parámetros del núcleo (instrumento, canal, efectos del maestro), 7 a opciones del motor (paso alto, swing y probabilidad de la caja, transporte…), 42 a opciones de generadores o efectos de C++ y 5 a funciones de la interfaz que llaman al núcleo.",
+   "en": "Walks the 16 units (practices, exercises with their multi-track projects, knob scenes and param_rango, param_cambiado and automation criteria) and requires every key used to have a row in the C++ translation table for its tool. Result: 816 uses of 96 distinct keys; 42 go to core parameters (instrument, channel, master effects), 7 to engine options (high-pass, drum swing and probability, transport…), 42 to C++ generator or effect options and 5 to interface functions that call the core.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/mapa_params.test.ts",
+   "titulo_es": "cada control de las 14 herramientas y del Laboratorio MIDI está en la tabla",
+   "titulo_en": "Every control of the 14 tools and the MIDI Lab is in the table",
+   "referencia": "PARAMS de src/herramientas/parametros.ts (14 herramientas y 5 del Laboratorio MIDI) frente a MAPA_PARAMS || PARAMS in src/herramientas/parametros.ts (14 tools and 5 MIDI Lab tools) versus MAPA_PARAMS",
+   "es": "No solo lo que usan hoy las unidades: cada perilla, menú e interruptor de las 14 herramientas y de las 5 del Laboratorio MIDI (secuenciador por pasos, ritmos euclidianos, transformar, LFO y monitor; incluidos los del canal y del maestro) tiene su fila en la tabla de C++, con su destino y cómo se convierte (ms → s, dB + 3, índice → enumeración…). Así un ejercicio nuevo que use cualquier control ya sabe a qué parte del núcleo llega.",
+   "en": "Not only what the units use today: every knob, menu and switch of the 14 tools and of the 5 MIDI Lab tools (step sequencer, Euclidean rhythms, transform, LFO and monitor; including the channel and master ones) has its row in the C++ table, with its destination and how it converts (ms → s, dB + 3, index → enum…). So a new exercise using any control already knows which part of the core it reaches.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/mapa_params.test.ts",
+   "titulo_es": "los valores iniciales de C++ son los de la web",
+   "titulo_en": "C++ initial values are the web's",
+   "referencia": "CLAVES_SINTE, CLAVES_BATERIA, CLAVES_SAMPLER y CLAVES_CANAL de motor.hpp frente a PARAMS_SINTE, PARAMS.bateria, PARAMS.sampler y PARAMS_CANAL de parametros.ts || CLAVES_SINTE, CLAVES_BATERIA, CLAVES_SAMPLER and CLAVES_CANAL in motor.hpp versus PARAMS_SINTE, PARAMS.bateria, PARAMS.sampler and PARAMS_CANAL in parametros.ts",
+   "es": "Cuando una pista llega sin alguna perilla (por ejemplo, un proyecto escrito a mano para `pm render`), el motor usa su valor inicial. Esos valores deben ser exactamente los que muestra la interfaz al abrir la herramienta; si no, lo que suena en la web y lo que calcula `pm render` no coincidirían.",
+   "en": "When a track arrives without some knob (for example, a hand-written project for `pm render`), the engine uses its initial value. Those values must be exactly the ones the interface shows when opening the tool; otherwise what plays on the web and what `pm render` computes would not match.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "u15-e6: la sonoridad del master se mide con BS.1770 de C++ y se puede llevar a −14 LUFS con pico ≤ −1 dB",
+   "titulo_en": "u15-e6: master loudness is measured with C++ BS.1770 and can be brought to −14 LUFS with peaks ≤ −1 dB",
+   "referencia": "ejercicio u15-e6 (criterios «sonoridad» −15…−13 LUFS y «pico_max» −1 dBFS); MedidorSonoridad (ITU-R BS.1770-4) y Limitador del núcleo || exercise u15-e6 (“sonoridad” −15…−13 LUFS and “pico_max” −1 dBFS criteria); the core's MedidorSonoridad (ITU-R BS.1770-4) and Limitador",
+   "es": "Con el proyecto de cuatro pistas del ejercicio, la corrección calcula la mezcla con el motor de C++ (render sin tiempo real) y mide su sonoridad integrada con el MedidorSonoridad de C++. Tal como llega, el ejercicio no se cumple (Sonoridad integrada: −23,5 LUFS (pedido: −15 a −13 LUFS). Pico: −5,8 dBFS (límite −1 dBFS).). Haciendo lo que pide la pista —techo del limitador en −1 dB y subir la ganancia del master— se llega al objetivo con el master en 10.5 dB: Sonoridad integrada: −14 LUFS (pedido: −15 a −13 LUFS). Pico: −1 dBFS (límite −1 dBFS).",
+   "en": "With the exercise's four-track project, grading computes the mix with the C++ engine (offline render) and measures its integrated loudness with the C++ MedidorSonoridad. As delivered, the exercise does not pass (Integrated loudness: −23.5 LUFS (required: −15 to −13 LUFS). Peak: −5.8 dBFS (limit −1 dBFS).). Doing what the hint says — limiter ceiling at −1 dB and raising the master gain — reaches the target with the master at 10.5 dB: Integrated loudness: −14 LUFS (required: −15 to −13 LUFS). Peak: −1 dBFS (limit −1 dBFS).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "el limitador del render deja todo bajo el techo",
+   "titulo_en": "The render limiter keeps everything under the ceiling",
+   "referencia": "Limitador del núcleo (mezcla.hpp): anticipación de 5 ms, ganancia = techo / |x| || The core's Limitador (mezcla.hpp): 5 ms lookahead, gain = ceiling / |x|",
+   "es": "El proyecto de mezcla de la semana 15 con el master a +12 dB y el techo del limitador en −1 dBFS no pasa de −1 dBFS en ninguna muestra del render. Así el criterio «pico_max» mide lo que entregaría un limitador de verdad (el mismo que suena en la web).",
+   "en": "Week 15's mix project with the master at +12 dB and the limiter ceiling at −1 dBFS does not exceed −1 dBFS on any sample of the render. So the “pico_max” criterion measures what a real limiter would deliver (the same one heard on the web).",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "cada ejercicio y práctica se calcula sin errores y sin saturar",
+   "titulo_en": "Every exercise and practice renders without errors or clipping",
+   "referencia": "proyectoDesdeEstado (src/herramientas/proyecto.ts) → motor del núcleo → render sin tiempo real || proyectoDesdeEstado (src/herramientas/proyecto.ts) → core engine → offline render",
+   "es": "Los 99 estados iniciales de las prácticas y ejercicios (todas las herramientas: sinte, caja, sampler con las muestras de la plataforma, proyectos de varias pistas…) se convierten en proyecto y se calculan una vuelta con el motor de C++: ninguno da error, ninguna muestra es NaN y ninguna pasa de 0 dBFS (el limitador del master está siempre puesto). 70 suenan (los demás empiezan vacíos a propósito: el estudiante debe escribir el patrón o las notas). Pico más alto: 0.0 dBFS.",
+   "en": "The 99 initial states of practices and exercises (all tools: synth, drums, sampler with the platform's samples, multi-track projects…) are turned into a project and computed for one loop with the C++ engine: none errors, no sample is NaN and none exceeds 0 dBFS (the master limiter is always on). 70 produce sound (the rest start empty on purpose: the student must write the pattern or notes). Highest peak: 0.0 dBFS.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "cortar el loop de batería en los golpes da los golpes del patrón",
+   "titulo_en": "Chopping the drum loop on the hits gives the pattern's hits",
+   "referencia": "loop_bateria_95.wav: golpes (bombo, caja o hi-hat) en cada corchea a 95 bpm (pasos 0, 2, 4 … 14 de 16); detección de ataques del Sampler de C++ || loop_bateria_95.wav: hits (kick, snare or hi-hat) on every eighth at 95 bpm (steps 0, 2, 4 … 14 of 16); C++ Sampler onset detection",
+   "es": "En el sampler (semana 11), «Cortar en los golpes» con 8 trozos sobre el bucle de la plataforma debe poner cada corte en una corchea del compás (fracciones 0, 1/8, 2/8 … 7/8 del bucle, ±1 %): cada pad toca un golpe completo, que es lo que pide el ejercicio u11-e1.",
+   "en": "In the sampler (week 11), “Chop on hits” with 8 slices on the platform's loop must place each cut on an eighth of the bar (fractions 0, 1/8, 2/8 … 7/8 of the loop, ±1 %): each pad plays one complete hit, which is what exercise u11-e1 asks.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/motor.test.ts",
+   "titulo_es": "los presets y kits del curso existen en el núcleo con el mismo nombre",
+   "titulo_en": "The course presets and kits exist in the core with the same name",
+   "referencia": "PRESETS_CURSO de nucleo/include/pm/presets_curso.hpp (función pm_presets) frente a PRESETS y KITS de src/herramientas/sinte/presets.ts || PRESETS_CURSO in nucleo/include/pm/presets_curso.hpp (pm_presets function) versus PRESETS and KITS in src/herramientas/sinte/presets.ts",
+   "es": "Cada preset del sinte y cada kit que la web ofrece en sus menús (y que nombran las unidades) tiene un sonido detrás en C++: un preset del núcleo por alias (pad → pad_calido, campana → campana FM) o datos propios (cuerdas, guitarra, kit pop, kit acústico). Si faltara uno, ese menú sonaría con el sonido por defecto.",
+   "en": "Every synth preset and drum kit the web offers in its menus (and that the units name) has a sound behind it in C++: a core preset by alias (pad → pad_calido, campana → FM bell) or its own data (strings, guitar, pop kit, acoustic kit). If one were missing, that menu would play the default sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/procesador.test.ts",
+   "titulo_es": "arranca, para y cambia de proyecto sin clics",
+   "titulo_en": "Starts, stops and switches project without clicks",
+   "referencia": "fundidos de coseno alzado del AudioWorklet: subida de 5 ms, bajada de 15 ms (los mismos de la plataforma de Audio Digital) || the AudioWorklet's raised-cosine fades: 5 ms rise, 15 ms fall (the same as the Audio Digital platform)",
+   "es": "Un seno fuerte (La4, ataque de 1 ms) suena en el AudioWorklet con el núcleo de verdad. Al tocar, al parar y al cambiar a otro proyecto (otro dueño), la salida nunca salta de una muestra a la siguiente más de lo que salta el propio seno (2π·f/fs·amplitud): sin los fundidos, parar en mitad de la onda daría un salto del tamaño de la amplitud, que se oye como un clic. Al parar, la salida llega a cero en menos de 20 ms. Además, los mensajes que llegan mientras baja el sonido (el proyecto nuevo y su «tocar») se aplican después, en orden.",
+   "en": "A loud sine (A4, 1 ms attack) plays in the AudioWorklet with the real core. On play, on stop and when switching to another project (another owner), the output never jumps from one sample to the next more than the sine itself does (2π·f/fs·amplitude): without the fades, stopping mid-wave would jump by the full amplitude, heard as a click. On stop, the output reaches zero within 20 ms. Also, messages arriving while the sound fades out (the new project and its “play”) are applied afterwards, in order.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/procesador.test.ts",
+   "titulo_es": "informa la posición, los medidores y la forma de onda",
+   "titulo_en": "Reports position, meters and waveform",
+   "referencia": "mensajes del AudioWorklet al hilo principal: «estado» (pulso del transporte), «medidores» (pico por pista y del maestro) y «datos» (2048 muestras de la salida) cada 1024 muestras || AudioWorklet messages to the main thread: “estado” (transport beat), “medidores” (per-track and master peak) and “datos” (2048 output samples) every 1024 samples",
+   "es": "Después de 1 s de reproducción a 120 BPM, el último estado informa el pulso 2 (±0,05), los medidores traen el pico de la pista (> 0) y llegan bloques de 2048 muestras para el osciloscopio y el fondo animado. Es lo que dibujan el cursor del piano roll, los medidores de la mezcla y las ondas del fondo.",
+   "en": "After 1 s of playback at 120 BPM, the last state reports beat 2 (±0.05), the meters carry the track's peak (> 0) and 2048-sample blocks arrive for the scope and animated background. This is what the piano roll cursor, the mix meters and the background waves draw.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "Do4 = 60 y La4 = 69, en español e inglés",
+   "titulo_en": "C4 = 60 and A4 = 69, in Spanish and English",
+   "referencia": "convención MIDI más usada en las DAW (Do central = Do4 = 60) || most common DAW MIDI convention (middle C = C4 = 60)",
+   "es": "La nota 60 se llama Do4 / C4 y la 69 La4 / A4 (la del diapasón de 440 Hz); la 61 es Do♯4. Si los nombres estuvieran corridos una octava, el estudiante vería en pantalla una nota distinta de la que dice el ejercicio.",
+   "en": "Note 60 is called Do4 / C4 and 69 La4 / A4 (the 440 Hz tuning fork note); 61 is C♯4. If the names were shifted by an octave, the student would see on screen a different note from the one the exercise mentions.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "modo escala: cada tecla cae en la nota de la escala más cercana",
+   "titulo_en": "Scale mode: every key lands on the nearest scale note",
+   "referencia": "Do mayor = Do Re Mi Fa Sol La Si; en empate se baja || C major = C D E F G A B; ties go down",
+   "es": "En Do mayor, las teclas negras se corrigen: Do♯ (61) baja a Do (60), Fa♯ (66) baja a Fa (65); las blancas quedan igual. En La menor pentatónica, Si (59) está a un semitono de Do y a dos de La: sube a Do (60). Así «nunca hay una nota equivocada».",
+   "en": "In C major, black keys are corrected: C♯ (61) goes down to C (60), F♯ (66) down to F (65); white keys stay. In A minor pentatonic, B (59) is one semitone from C and two from A: it goes up to C (60). So “there's never a wrong note”.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "lee el cifrado en inglés y en español",
+   "titulo_en": "Reads chord symbols in English and Spanish",
+   "referencia": "cifrado americano y nombres latinos (Do, Re, Mi…) || American chord symbols and Latin names (Do, Re, Mi…)",
+   "es": "«Am» es La-Do-Mi (raíz 9, intervalos 0, 3, 7), «Lam» es el mismo acorde, «F#m7» tiene raíz 6 y séptima menor, «Bb» es Si bemol, «C/E» es Do con Mi en el bajo y «Fadd9» no se confunde con «Fa» + «dd9». Un texto que no es acorde devuelve null.",
+   "en": "“Am” is A-C-E (root 9, intervals 0, 3, 7), “Lam” is the same chord, “F#m7” has root 6 and a minor seventh, “Bb” is B flat, “C/E” is C with E in the bass and “Fadd9” isn't mistaken for “Fa” + “dd9”. Text that isn't a chord returns null.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "nombra grupos de notas e inversiones",
+   "titulo_en": "Names groups of notes and inversions",
+   "referencia": "identificación por clases de altura || identification by pitch classes",
+   "es": "La-Do-Mi es Am; Do-Mi-La (primera inversión) también es Am, escrito Am/C porque el bajo es Do; Sol-Si-Re-Fa es G7. Con esto la corrección entiende los acordes que el estudiante toca o dibuja.",
+   "en": "A-C-E is Am; C-E-A (first inversion) is Am too, written Am/C because the bass is C; G-B-D-F is G7. With this, grading understands the chords the student plays or draws.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "inversiones y transporte",
+   "titulo_en": "Inversions and transposition",
+   "referencia": "inversión = la nota más grave sube una octava; transportar = sumar semitonos a la raíz || inversion = lowest note goes up an octave; transpose = add semitones to the root",
+   "es": "Do mayor en la octava 4 es 60-64-67; en primera inversión 64-67-72; en segunda 67-72-76. Am transportado 2 semitonos es Bm. La progresión «sensible» (vi–IV–I–V) en Sol mayor da Em–C–G–D.",
+   "en": "C major in octave 4 is 60-64-67; first inversion 64-67-72; second 67-72-76. Am transposed 2 semitones is Bm. The “sensitive” progression (vi–IV–I–V) in G major gives Em–C–G–D.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/teoria.test.ts",
+   "titulo_es": "acordes diatónicos de Do mayor y La menor",
+   "titulo_en": "Diatonic chords of C major and A minor",
+   "referencia": "tríadas por grados: I ii iii IV V vi vii° (mayor); i ii° III iv v VI VII (menor natural) || triads by degree: I ii iii IV V vi vii° (major); i ii° III iv v VI VII (natural minor)",
+   "es": "Los botones de grados del generador de acordes salen de aquí: en Do mayor, C Dm Em F G Am Bdim; en La menor, Am Bdim C Dm Em F G. Son los acordes «sin saber teoría» de la semana 5.",
+   "en": "The chord generator's degree buttons come from here: in C major, C Dm Em F G Am Bdim; in A minor, Am Bdim C Dm Em F G. They are week 5's chords “without knowing theory”.",
+   "ok": true
+  }
+ ]
+}

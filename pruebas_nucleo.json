@@ -1,0 +1,2608 @@
+{
+ "fecha": "2026-12-01T10:52:31.740Z",
+ "total": 289,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "grupo": "laboratorio",
+   "nombre": "euclidiano_toussaint",
+   "que": "Los ritmos euclidianos dan los patrones tradicionales: E(3,8) = x..x..x. (tresillo), E(5,8) = x.xx.xx. (cinquillo), E(7,16) = x..x.x.x..x.x.x. (samba)…",
+   "referencia": "Toussaint (2005), «The Euclidean algorithm generates traditional musical rhythms», tabla de ritmos E(k,n) calculados con el algoritmo de Bjorklund",
+   "porque": "Con dos perillas (golpes y pasos) el estudiante consigue ritmos del reggaetón, la salsa o la bossa sin dibujarlos paso a paso",
+   "ok": true,
+   "comprobaciones": 9
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "euclidiano_lo_mas_parejo",
+   "que": "Para todo E(k,n) con n hasta 32: hay exactamente k golpes, las distancias entre golpes difieren a lo más en 1 paso, y la rotación corre el patrón",
+   "referencia": "Definición de ritmo de «máxima regularidad» (Clough y Douthett, 1991; Toussaint, 2005): los intervalos entre golpes toman solo dos valores consecutivos",
+   "porque": "Asegura que cualquier combinación de perillas da un ritmo parejo, no solo los casos famosos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "euclidiano_polirritmo",
+   "que": "Dos voces con patrones de distinto largo (1 golpe en 4 pasos contra 1 golpe en 3) forman un 4 contra 3: coinciden solo cada 12 pasos",
+   "referencia": "Polirritmo 4:3: el mínimo común múltiplo de 4 y 3 es 12; en 48 pasos hay 12 + 16 golpes y coinciden 4 veces (pasos 0, 12, 24, 36)",
+   "porque": "Los largos distintos por voz hacen que un patrón corto «gire» sobre otro: así se construyen grooves que cambian sin repetirse enseguida",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "euclidiano_vivo_igual_clip",
+   "que": "El plugin PM Euclidiano, con el transporte corriendo desde el pulso 0, toca exactamente las mismas notas (tiempo, nota y fuerza) que el clip de la web",
+   "referencia": "clipEuclidiano frente a EuclidianoVivo bloque a bloque (bloques de 512 muestras, 120 BPM, 48 kHz: un paso de 1/16 = 6000 muestras)",
+   "porque": "Lo que el estudiante arma en la plataforma suena igual dentro de Ableton Live o REAPER",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_direcciones",
+   "que": "Con 4 pasos: adelante 0123 0123, atrás 3210 3210, péndulo 0123 21 0123 21 (sin repetir los extremos), aleatoria siempre entre 0 y 3 y repetible con la semilla",
+   "referencia": "Direcciones de los secuenciadores clásicos (Forward, Backward, Pendulum/Ping-Pong, Random), como en Logic Step Sequencer o en los sintes analógicos",
+   "porque": "Cambiar la dirección es la forma más rápida de sacar variaciones de una misma secuencia",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_grados_en_escala",
+   "que": "Con raíz La2 (45) en La menor: grado 0 = La2, 2 = Do3, 4 = Mi3, 7 = La3, −1 = Sol2; octava +1 suma 12; una raíz fuera de la escala se lleva a la escala",
+   "referencia": "La menor natural: La Si Do Re Mi Fa Sol; contar grados de la escala desde la raíz",
+   "porque": "Los pasos se escriben en grados, así una secuencia nunca desafina y se transpone con una sola tecla",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_acento_ligado_repeticiones",
+   "que": "En el clip de la secuencia: el paso con acento suena con fuerza 1; el paso apagado no suena; el ligado dura hasta el paso siguiente; el paso con 2 repeticiones da 2 golpes iguales",
+   "referencia": "Construcción: 8 pasos de 1/16 (0,25 pulsos), gate 0,5; ligado = paso × 1,1; repeticiones = el paso dividido en partes iguales",
+   "porque": "Acento, ligado y repeticiones son lo que convierte una escala que sube y baja en un riff con carácter",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_ligado_misma_nota",
+   "que": "Dos pasos ligados con la misma nota no se vuelven a tocar: salen como una sola nota larga (el «tie» de los secuenciadores)",
+   "referencia": "Construcción: pasos 1 y 2 con grado 0, el 1 ligado: una nota de 0 a 0,25 + 0,25 × 0,5 = 0,375 pulsos",
+   "porque": "Así se escriben notas largas en un secuenciador por pasos sin volver a atacarlas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_vivo_igual_clip",
+   "que": "El plugin PM Pasos con el transporte corriendo toca las mismas notas que el clip de la web, incluidas las que dependen de la probabilidad, y vuelve a la rejilla al saltar el transporte",
+   "referencia": "pasosAClip frente a SecuenciadorPasos (soloConTecla = false) en bloques de 512 muestras; el sorteo depende de la semilla y del número de paso, no del orden de cálculo",
+   "porque": "La probabilidad hace que la secuencia varíe, pero de forma repetible: el mismo proyecto suena igual en la web y en el DAW",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "pasos_vivo_tecla_transpone",
+   "que": "Con el transporte parado, al pulsar Do3 (48) la secuencia arranca en esa misma muestra con raíz Do3 (llevada a La menor), avanza cada 6000 muestras y al soltar se detiene sin notas colgadas",
+   "referencia": "Semicorchea a 120 BPM = 0,25 × 24 000 = 6000 muestras; la tecla pulsada reemplaza la raíz (como el modo «transponer» de los secuenciadores)",
+   "porque": "El estudiante toca una nota y el secuenciador la convierte en un riff que sigue esa nota: se puede «tocar» una línea de bajo acid con una mano",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "repetidor_vivo",
+   "que": "Mantener Do4 medio segundo a 1/16 da golpes en 0, 6000, 12000, 18000 y 24000 muestras; con +12 cada golpe y ciclo 2 alterna Do4–Do5; la fuerza baja 0,1 por golpe",
+   "referencia": "Semicorchea a 120 BPM = 6000 muestras; nota r = tecla + 12 × (r mod 2); fuerza r = fuerza − 0,1 × r (en 0–127, redondeado)",
+   "porque": "El repetidor hace los redobles de hi-hat del trap y los «rolls» de las MPC con solo mantener una tecla",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "repetidor_maximo_y_clip",
+   "que": "Con máximo 3 repeticiones, mantener la tecla mucho tiempo da solo 3 golpes; en un clip, una nota de 1 pulso repetida a 1/16 da 4 golpes",
+   "referencia": "Construcción: 1 pulso / 0,25 = 4 golpes; el máximo corta la ráfaga (ratchet de 3)",
+   "porque": "Una ráfaga corta de golpes es un adorno muy usado en batería electrónica",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "armonizar_terceras_en_escala",
+   "que": "En Do mayor, una tercera arriba en la escala da Do→Mi, Re→Fa, Mi→Sol, Fa→La, Sol→Si, La→Do, Si→Re: terceras mayores y menores según el grado",
+   "referencia": "Terceras diatónicas de Do mayor: 4, 3, 3, 4, 4, 3, 3 semitonos (I–ii–iii–IV–V–vi–vii)",
+   "porque": "Una segunda voz en terceras es el truco más usado para engordar una melodía, y en la escala nunca choca",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "armonizador_vivo",
+   "que": "El plugin PM Armonizador: la tecla Do4 enciende Do4 y Mi4; si se cambia a quintas mientras se mantiene, al soltar se apagan Do4 y Mi4 (lo que de verdad sonó)",
+   "referencia": "Construcción: el armonizador guarda qué notas salieron de cada tecla; ContadorNotas apaga una nota compartida solo con su último note off",
+   "porque": "Cambiar el ajuste en medio de una nota no deja notas pegadas, que es el error más molesto de los efectos MIDI",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "azar_repetible_y_en_escala",
+   "que": "Azar con la misma semilla da siempre el mismo clip; con probabilidad 0 no queda nada; con 50 % suena cerca de la mitad; los tonos cambiados quedan en la escala a 1 grado del original",
+   "referencia": "Distribución binomial: con 1000 notas y p = 0,5 se espera 500 ± 16 (desviación típica √(1000·0,5·0,5) ≈ 15,8); se acepta 450–550 (más de 3 desviaciones)",
+   "porque": "El azar sirve para sacar variaciones, pero un buen resultado tiene que poder repetirse escribiendo la misma semilla",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "azar_vivo_sin_colgadas",
+   "que": "El plugin PM Azar con probabilidad 50 % y cambios de tono: cada nota que suena se apaga con la misma nota que se encendió, y las que no suenan no dejan note off sueltos",
+   "referencia": "Construcción: el efecto recuerda la nota de salida de cada tecla (MapaDeNotas) y descarta el note off de las notas que no sonaron",
+   "porque": "Un efecto aleatorio en vivo no puede dejar notas pegadas en el sinte",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "lfo_formas",
+   "que": "El LFO seno empieza en el centro (0,5), llega a 1 a un cuarto de vuelta y a 0 a tres cuartos; el triángulo hace lo mismo en rectas; la cuadrada vale 1 la primera mitad y 0 la segunda; la sierra sube de 0 a 1; «azar» se mantiene igual durante toda la vuelta",
+   "referencia": "Formas de onda de un LFO (como en los sintes analógicos), con centro 0,5 y profundidad 1: valor = 0,5 + 0,5 · forma(fase)",
+   "porque": "El LFO es lo que hace «respirar» un pad o «wobblear» un bajo: hay que saber qué forma hace qué movimiento",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "lfo_puntos_automatizacion",
+   "que": "Un LFO cuadrado de 1 pulso durante 2 pulsos da puntos con saltos instantáneos en 0,5, 1 y 1,5; un seno de 1 pulso con 8 puntos por vuelta da 17 puntos",
+   "referencia": "Construcción: en cada salto hay dos puntos separados 0,001 pulsos; el seno se muestrea cada 1/8 de vuelta (de 0 a 2 pulsos inclusive)",
+   "porque": "La web convierte el LFO en automatización del sinte: el estudiante ve la curva y la oye",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "lfo_midi_control",
+   "que": "El plugin PM LFO MIDI con el CC 74 y un ciclo de 1 pulso: el control vale 127 en la muestra 6000 y 0 en la 18000 (a 120 BPM), solo envía cuando el valor cambia y deja pasar las notas",
+   "referencia": "Un pulso a 120 BPM = 24 000 muestras; seno: máximo a 1/4 de vuelta (6000) y mínimo a 3/4 (18 000); valor CC = redondear(127 × valor)",
+   "porque": "Así se mueve el filtro de cualquier sinte del DAW al ritmo de la canción, aunque el sinte no tenga LFO sincronizado",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "lfo_reinicia_con_nota",
+   "que": "Con «reiniciar con nota», una nota que llega después de la última lectura del bloque (muestra 450 de un bloque de 512, lecturas cada 128) vuelve a empezar la vuelta: la lectura siguiente vale el centro (64), no el valor que seguía",
+   "referencia": "Seno con centro 0,5: al empezar la vuelta vale 0,5 → 64; 62 muestras después (a 120 BPM, 62/24 000 de vuelta) sigue en 64 ± 1. Sin reinicio valdría ≈ 126 (la vuelta iba por 0,28)",
+   "porque": "El «wobble» de un bajo tiene que empezar igual en cada nota; si una nota cae al final de un bloque de audio no puede saltarse el reinicio (lo encontró el agente de los plugins con bloques de 128 muestras)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "ornamentos",
+   "que": "Flam: un golpe de la misma nota 0,0625 pulsos antes, con 60 % de la fuerza. Adorno de 2 notas desde arriba hacia Mi4 en Do mayor: Sol4 y Fa4 justo antes",
+   "referencia": "Definición de flam (rudimento de caja) y de apoyatura/notas de adorno; en Do mayor, Mi + 2 grados = Sol, Mi + 1 grado = Fa",
+   "porque": "Los ornamentos dan la sensación de baterista o de guitarrista real a un patrón demasiado limpio",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "recombinar",
+   "que": "Con la melodía Do Re Mi Sol: espejo de tonos = Sol Mi Re Do sobre el mismo ritmo; rotar 1 = Sol Do Re Mi; invertir = Do La# Sol# Fa (lo que subía baja); barajar = las mismas notas en otro orden; retrógrado de posiciones = el ritmo al revés",
+   "referencia": "Operaciones clásicas de variación melódica (retrogradación, inversión, rotación) y Recombine de Ableton Live 12",
+   "porque": "Son formas de sacar una segunda parte o un puente a partir del mismo motivo",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "articulacion",
+   "que": "Notas en 0, 1 y 2 (clip de 4 pulsos): legato = duraciones 1, 1, 2; tenuto = 0,85, 0,85, 1,7; staccato = 0,4, 0,4, 0,8",
+   "referencia": "Fracción del espacio hasta la nota siguiente: legato 100 %, tenuto 85 %, staccato 40 % (la última, hasta el final del clip)",
+   "porque": "La duración de las notas cambia el groove tanto como el ritmo: un bajo staccato empuja, uno legato flota",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "moldear_fuerza",
+   "que": "Rampa que sube en 4 pulsos de 0,2 a 1: notas en 0, 1, 2 y 3 quedan con 0,2, 0,4, 0,6 y 0,8. Acentos cada pulso: notas en 0, 0,5 y 1 quedan fuerte, suave, fuerte",
+   "referencia": "Interpolación lineal: fuerza = mínimo + (máximo − mínimo) · (inicio mod período) / período",
+   "porque": "Un crescendo de fuerza antes del drop, o acentos en los tiempos, se hace en un segundo en vez de nota por nota",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "conectar_notas_de_paso",
+   "que": "Entre Do4 (en 0) y Sol4 (en 2) con rejilla de corchea, en Do mayor, aparecen Re4, Mi4 y Fa4 en 0,5, 1 y 1,5: caminan por la escala hacia la nota siguiente",
+   "referencia": "Notas de paso: grados intermedios de la escala entre dos notas (Do–Re–Mi–Fa–Sol)",
+   "porque": "Convierte un bajo o una melodía de notas sueltas en una línea que camina, como en el bajo caminante",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "cortar",
+   "que": "Una nota de 1 pulso cortada en 4 con el patrón «x.» queda en dos golpes, en 0 y 0,5, de 0,225 pulsos",
+   "referencia": "Construcción: partes de 1/4 = 0,25 pulsos; el patrón se repite (suena, calla, suena, calla); cada parte suena el 90 %",
+   "porque": "Cortar notas largas en golpes rítmicos es la base del «chop» y de los stutters de la música electrónica",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "forma_melodica",
+   "que": "La forma «subir» de Do4 a Do5 en Do mayor con 8 corcheas sube sin bajar nunca, empieza en Do4 y termina en Do5; «arco» tiene su nota más aguda en el medio; densidad 0 no da notas",
+   "referencia": "Construcción: nota = la de la escala más cercana a mínimo + forma(x) · (máximo − mínimo), x de 0 a 1 en el ciclo",
+   "porque": "Dibujar el contorno es más intuitivo que escribir nota por nota y da melodías con dirección",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "monitor_midi",
+   "que": "90 3C 64 = «Nota encendida · canal 1 · Do4 (60) · fuerza 100»; 90 3C 00 es una nota apagada; B0 40 7F = pedal de sostenido encendido; E0 00 40 = pitch bend 8192 (centro); C9 00 = programa 1 en el canal 10",
+   "referencia": "MIDI 1.0 Detailed Specification (MMA): bytes de estado 8n–En, note on con fuerza 0 = note off, CC 64 ≥ 64 = encendido, pitch bend de 14 bits con centro 8192, programas numerados desde 1",
+   "porque": "Ver los mensajes en palabras es la mejor forma de entender qué manda un teclado o un controlador",
+   "ok": true,
+   "comprobaciones": 7
+  },
+  {
+   "grupo": "laboratorio",
+   "nombre": "api_json_laboratorio",
+   "que": "Las funciones del laboratorio responden por nombre en JSON (lo que llama la web por WebAssembly): ritmo_euclidiano, pasos_a_clip, lfo_puntos, describir_midi, ornamentar, recombinar, articular, moldear_fuerza, conectar, cortar, armonizar, azar, repetir, generar_forma y clip_euclidiano",
+   "referencia": "api::llamar de api_json.hpp, la misma función que exporta nucleo/web/api_wasm.cpp (pm_llamar) y que usa `pm gen`",
+   "porque": "Si una función no estuviera en la tabla, la herramienta de la web quedaría muda aunque el C++ funcione",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "contratiempo_house",
+   "que": "Bajo «contratiempo» sobre Am: la raíz (La) en el «y» de cada tiempo (pulsos 0,5 1,5 2,5 3,5) y nada sonando en los tiempos 1 y 3",
+   "referencia": "Bajo de house: la corchea de contratiempo entre los bombos del four on the floor («tum-PA tum-PA»)",
+   "porque": "Es el estilo 6 de la herramienta «bajos» (CONVENCIONES_UNIDADES.md); antes solo existía en la web provisional",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "cumbia_llamador",
+   "que": "El patrón de cumbia tiene el llamador (percusión) en los contratiempos 2 6 10 14, además de la guacharaca y el bombo",
+   "referencia": "Rasgos de la cumbia en CONVENCIONES_UNIDADES.md: percusión (llamador) en los contratiempos 2, 6, 10, 14",
+   "porque": "El botón «cumbia» de la caja de ritmos debe pasar el criterio «genero_bateria» de su propio género (ejercicio u03-e6)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "pasos_dibujados",
+   "que": "En modo «tocado» con los pasos dibujados 0, silencio, 2, 1 sobre Do-Mi-Sol, suenan Do, (nada), Sol, Mi",
+   "referencia": "Secuenciador de pasos del arpegiador: cada paso dice qué nota del acorde (en el orden tocado) suena; −1 = silencio",
+   "porque": "Es el modo «como se tocó» con dibujo de la herramienta «arpegiador» de la web y del plugin",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "cambio_de_division_sin_rafaga",
+   "que": "Con la DAW en el pulso 100 y un acorde sostenido, pasar la división de 1/4 a 1/32 da una nota por cada 1/32 (8 por pulso) y nunca dos en la misma muestra; igual con el transporte parado",
+   "referencia": "Un arpegiador sincronizado da un paso en cada punto de la rejilla de su división (1/32 = 0,125 pulsos); el caso lo encontró el agente de los plugins: antes salían 730 notas en una sola muestra",
+   "porque": "Mover la perilla de división en vivo (en Ableton o en la web) no puede soltar una ráfaga de notas",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "efectos_clip",
+   "nombre": "arpegiar_igual_que_en_vivo",
+   "que": "arpegiarClip (Do-Mi-Sol, arriba, 2 octavas, 1/16, gate 50 %) da las mismas notas que el arpegiador de tiempo real tocado a mano con bloques de 100 muestras",
+   "referencia": "La clase Arpegiador de efectos_midi.hpp, corrida con otro tamaño de bloque: el resultado no puede depender del bloque",
+   "porque": "La web arpegia clips con esta función; lo que se oye en la web debe ser idéntico a lo que hace el plugin en vivo",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "efectos_clip",
+   "nombre": "eco_de_notas",
+   "que": "Eco de 3 repeticiones cada 0,75 pulsos sobre dos notas: 8 notas, cada eco 0,75 pulsos después y con el 60 % de la fuerza del anterior; las originales quedan intactas",
+   "referencia": "Clase EcoNotas (efectos_midi.hpp): eco k en inicio + k·tiempo con fuerza v·0,6^k (redondeada a 7 bits, como en MIDI)",
+   "porque": "El eco de notas de la herramienta «efectos» de la web es el mismo del plugin",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "efectos_clip",
+   "nombre": "rasgueo",
+   "que": "Rasgueo de Do-Mi-Sol con 0,05 pulsos entre cuerdas: inicios 0, 0,05 y 0,1 de grave a agudo («abajo»), al revés «arriba»; cada cuerda conserva su duración",
+   "referencia": "Clase RasgueoMidi (efectos_midi.hpp): retraso k·tiempo en milisegundos (0,05 pulsos = 25 ms a 120 BPM)",
+   "porque": "El rasgueo de la herramienta «efectos» y del generador de acordes suena como el del plugin",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "efectos_clip",
+   "nombre": "redobles",
+   "que": "Redobles con probabilidad 1 y 3 golpes: dos notas se vuelven 6, repartidas en la primera semicorchea, con la fuerza subiendo del 85 % al 100 %; con probabilidad 0 nada cambia; la misma semilla repite",
+   "referencia": "Redoble (ratchet) de la caja de ritmos (patronAClip): golpes iguales dentro del paso y la misma curva de fuerza",
+   "porque": "Los «redobles glitch» de la herramienta «efectos» usan la misma regla que los redobles de la batería",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "cortes_a_mano",
+   "que": "Cortes elegidos a mano en 0, 12000 y 30000 de una muestra de 48000: tres trozos con esos inicios y el último hasta el final; con inicio en 0,3 solo queda el corte de 30000",
+   "referencia": "Sampler::fijarCortesManuales: cortes dentro de [inicio, fin), el último trozo termina en «fin» (como cortesSampler de la web)",
+   "porque": "El estudiante corta la muestra donde quiere (o en los golpes) y cada pad toca ese trozo, en la web y en el plugin",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "presets_curso",
+   "nombre": "nombres_del_curso",
+   "que": "Los 13 sonidos y los 5 kits que nombran las unidades existen y se aplican sin errores a su instrumento; los alias (rhodes, 808, campana_fm) llevan al mismo preset",
+   "referencia": "Nombres de CONVENCIONES_UNIDADES.md (pianoroll.instrumento, preset del sinte y de la caja de ritmos) y presets de instrumentos.hpp",
+   "porque": "Si un nombre no existiera, ese ejercicio sonaría con otro sonido o en silencio",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "notas_a_la_muestra",
+   "que": "Un clip de un compás a 120 BPM y 48 kHz: las notas de los pulsos 0, 1 y 2,5 empiezan en las muestras 0, 24000 y 60000, y la de 0,5 pulsos de largo se apaga en la muestra 12000",
+   "referencia": "muestra = pulso · fs · 60 / tempo (24000 muestras por pulso a 120 BPM y 48 kHz)",
+   "porque": "Un beat que se corre aunque sea una muestra suena «flameado»; el secuenciador debe ser exacto a la muestra",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "bucle_identico",
+   "que": "En bucle, la segunda vuelta repite la primera: los eventos caen exactamente 96000 muestras después y el audio (sampler sin efectos) es idéntico muestra a muestra",
+   "referencia": "Un compás de 4/4 a 120 BPM dura 2 s = 96000 muestras a 48 kHz; la Pista repite el clip desde su origen",
+   "porque": "Producir es trabajar sobre un bucle: cada vuelta tiene que sonar igual, sin que se corra ni cambie",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "mute_y_solo",
+   "que": "Con dos pistas, «solo» en la A suena exactamente como el proyecto con solo la pista A, y «mute» en la A como el proyecto con solo la B",
+   "referencia": "Regla de solo y mute de las mesas de mezcla (Canal::audible): solo calla a las demás, mute calla a esa",
+   "porque": "Escuchar una pista sola o silenciarla es la herramienta básica para mezclar y para exportar stems",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "sidechain_agacha",
+   "que": "Un bajo sostenido con sidechain desde el bombo (umbral −30 dB, razón 8:1) baja al menos 6 dB justo después de cada bombo y vuelve antes del siguiente; sin sidechain no cambia",
+   "referencia": "Compresor con cadena lateral externa (Canal: detector en el bombo, curva de Giannoulis et al. 2012)",
+   "porque": "El sidechain es lo que deja espacio al bombo y da el «bombeo» del house (ejercicio u15-e4)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "techo_del_limitador",
+   "que": "Un proyecto muy fuerte (4 pistas y +12 dB en el maestro) con el techo del limitador en −1 dBFS nunca pasa de −1 dBFS en ninguna muestra",
+   "referencia": "Limitador con anticipación de 5 ms (mezcla.hpp): la ganancia baja antes del pico; techo = 10^(−1/20)",
+   "porque": "Es lo que pide el criterio «pico_max» (u15-e6): entregar sin recortes para streaming",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "sonoridad_de_un_seno",
+   "que": "Una nota La4 sostenida con el sinte en seno (volumen −6 dB, fuerza 0,8) mide la misma sonoridad que un seno puro de 440 Hz con la amplitud que da la cadena del motor: 0,25 · 10^(−3/20) · (0,3 + 0,7·0,8) = 0,153 en cada canal (±0,2 LU)",
+   "referencia": "Cadena de ganancia: voz del Sinte 0,25 · volumen (−6 + 3 dB) · sensibilidad a la fuerza; canal centrado con la ley de −3 dB compensada; sonoridad con MedidorSonoridad (ITU-R BS.1770-4)",
+   "porque": "Si la cadena de ganancia está bien, lo que mide el criterio «sonoridad» corresponde a lo que el estudiante ajusta con los faders",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "motor",
+   "nombre": "render_determinista",
+   "que": "El mismo proyecto (con batería con probabilidad, sinte, sampler, reverb y delay) calculado dos veces, y con bloques de 128 y de 4096 muestras, da exactamente las mismas muestras",
+   "referencia": "Determinismo del contrato (PLAN.md): todo lo aleatorio con semilla; el motor procesa en trozos de 64 muestras alineados",
+   "porque": "Así el criterio de sonoridad da siempre la misma nota y el render de la web es igual al de `pm render`",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "cuenta_previa_y_metronomo",
+   "que": "Con un compás de cuenta previa a 120 BPM, la primera nota del clip suena en la muestra 96000 (después de 4 clics) y durante la cuenta solo se oye el metrónomo",
+   "referencia": "Cuenta previa = 4 pulsos de metrónomo antes del pulso de inicio; clic de 1760 Hz en el tiempo 1 y de 1175 Hz en los demás",
+   "porque": "Grabar con cuenta previa da tiempo de prepararse y entrar a tiempo (estudio, «cuenta_previa»)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "patron_con_swing_y_probabilidad",
+   "que": "Un patrón de hi-hat en semicorcheas con swing 66,7 pone el paso 1 en el pulso 1/3; con probabilidad 50 % suenan entre el 30 % y el 70 % de los golpes en 8 vueltas, siempre los mismos con la misma semilla",
+   "referencia": "tiempoDePaso (generadores.hpp): par de pasos dividido 2/3 + 1/3; probabilidad por paso sorteada con pm::Aleatorio (PCG32) y la semilla del proyecto",
+   "porque": "El swing y la probabilidad por paso son los controles de la caja de ritmos de la semana 3 y 4",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "automatizacion",
+   "que": "Una automatización del corte de 200 a 8200 Hz a lo largo del compás vale 4200 Hz en el pulso 2 (la mitad) mientras suena",
+   "referencia": "Interpolación lineal entre puntos (pulso, valor), evaluada al comienzo de cada trozo de 64 muestras",
+   "porque": "Automatizar un filtro o un fade es parte del arreglo (semana 12): debe moverse justo como se dibujó",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "motor",
+   "nombre": "presets_del_curso_suenan",
+   "que": "Cada sonido del curso (13 del sinte, 5 kits) tocado con un acorde de Do mayor (o un beat) suena: pico entre −40 y 0 dBFS y sonoridad entre −40 y −6 LUFS",
+   "referencia": "Medición BS.1770 de un render de 2 s por preset, sin limitador",
+   "porque": "Ningún preset del curso puede quedar mudo ni saturar el canal: el estudiante los cambia sin tocar el volumen",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "cambio_de_tempo",
+   "que": "Si el tempo cambia de 120 a 90 BPM en el pulso 2, la canción sigue desde el pulso 2: la nota del pulso 3 suena 1 pulso a 90 BPM después (32000 muestras), no antes",
+   "referencia": "Transporte por pulsos: al cambiar el tempo se conserva el pulso actual (ancla pulso/muestra)",
+   "porque": "Mover el tempo con el proyecto sonando no puede hacer saltar la canción",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "pista_sin_lanzar_y_notas_en_vivo",
+   "que": "Una pista con «activa: false» no toca su clip con el transporte, pero sí suena una nota tocada en vivo en ella",
+   "referencia": "Lanzador de clips: un clip sin lanzar no suena; el teclado siempre toca el instrumento de la pista",
+   "porque": "En el lanzador de clips (semana 16) solo suenan las escenas lanzadas, y el teclado sirve para tocar encima",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "sampler_en_pads",
+   "que": "En modo pads con 4 trozos, la nota 36 toca el trozo 1 y la 40 vuelve al trozo 1 (las notas dan la vuelta sobre los trozos, como en la web)",
+   "referencia": "Trozo k = (nota − 36) mód n (cortesSampler y el sampler de la web)",
+   "porque": "Cualquier pad del controlador toca algún trozo de la muestra cortada",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "motor",
+   "nombre": "tabla_de_parametros",
+   "que": "Cada perilla del contenido (sinte, caja, sampler, canal, maestro) está en MAPA_PARAMS; cada destino que nombra existe en el núcleo; y al moverla cambian solo los parámetros que dice la tabla (y al menos uno)",
+   "referencia": "MAPA_PARAMS de motor.hpp frente a los descriptores de cada instrumento y efecto (instrumentos.hpp, mezcla.hpp) y a CLAVES_* (las de web/src/herramientas/parametros.ts)",
+   "porque": "Una sola tabla explica a qué control del núcleo va cada perilla que ve el estudiante; esta prueba impide que la tabla y el código digan cosas distintas",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "motor",
+   "nombre": "interfaz_json",
+   "que": "La función generar_melodia de la interfaz JSON da las mismas notas que generarMelodia en C++ con las mismas opciones, y patron_genero de «house» da bombo 0 4 8 12",
+   "referencia": "api_json.hpp: traducción entre las opciones de la web (OpcionesMelodia, PatronBateria de motor.ts) y el núcleo",
+   "porque": "La web y `pm gen` llaman al núcleo por esta interfaz: lo que devuelve tiene que ser exactamente lo que calcula el núcleo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "golpe_al_comienzo",
+   "que": "Un bucle que empieza con un bombo en la muestra 0 da un golpe de bombo (36) en el instante 0 al pasarlo a MIDI",
+   "referencia": "Detección de ataques por flujo espectral (Dixon 2006): la trama 0 también puede ser un máximo",
+   "porque": "Los bucles de batería casi siempre empiezan con el bombo en el tiempo 1; sin esto, «batería a MIDI» lo perdía (u13-e4)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "corte_tras_un_bombo",
+   "que": "Un hi-hat suave 0,3 s después de un bombo largo: el corte por transitorios cae en el hi-hat (±2 ms), no antes, en la cola del bombo",
+   "referencia": "Posición fina del ataque por la derivada (la cola grave del bombo casi no tiene derivada; el ataque del hi-hat sí)",
+   "porque": "Al cortar un loop de batería, cada pad debe empezar en su golpe, no con un pedazo del golpe anterior (u11-e1)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "do_mayor",
+   "que": "La escala de Do mayor desde Do4 tiene las notas Do Re Mi Fa Sol La Si (60 62 64 65 67 69 71)",
+   "referencia": "Definición de la escala mayor: tono, tono, semitono, tono, tono, tono, semitono",
+   "porque": "Es la escala de referencia del modo escala, de los acordes de la tonalidad y del generador de melodías",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "la_menor_natural",
+   "que": "La menor natural tiene La Si Do Re Mi Fa Sol: las mismas teclas blancas que Do mayor (escala relativa)",
+   "referencia": "Definición de la menor natural: tono, semitono, tono, tono, semitono, tono, tono; La menor es la relativa de Do mayor",
+   "porque": "Casi todo el reggaetón, el trap y el pop triste está en menor; saber que comparte notas con su relativa mayor ayuda a cambiar de ánimo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "menor_armonica",
+   "que": "La menor armónica sube la séptima: tiene Sol# en vez de Sol, y entre Fa y Sol# hay 3 semitonos",
+   "referencia": "Definición de la menor armónica: menor natural con el 7.º grado elevado un semitono (segunda aumentada entre 6.º y 7.º)",
+   "porque": "Es el sonido «árabe» o «flamenco» que piden muchos productores, y explica por qué el acorde de Mi es mayor en La menor",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "pentatonicas",
+   "que": "Do pentatónica mayor = Do Re Mi Sol La; La pentatónica menor = La Do Re Mi Sol: las mismas 5 notas",
+   "referencia": "Definición de las pentatónicas (5 notas: mayor sin 4.º ni 7.º grado; menor sin 2.º ni 6.º) y relación relativa",
+   "porque": "La pentatónica es la escala «segura» para improvisar y para el generador de melodías: no tiene semitonos que choquen",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "blues",
+   "que": "La escala de blues de La tiene La Do Re Re# Mi Sol: la pentatónica menor más la «nota de blues»",
+   "referencia": "Escala de blues hexatónica: 1, ♭3, 4, ♭5, 5, ♭7",
+   "porque": "La nota de blues (quinta disminuida) es la que da el color del blues, del rock y de muchos riffs de hip hop",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "modos_griegos",
+   "que": "Re dórica, Mi frigia, Fa lidia y Sol mixolidia usan solo teclas blancas; desde Do, cada modo tiene su nota característica",
+   "referencia": "Modos de la escala mayor: dórico (menor con 6.ª mayor), frigio (♭2), lidio (♯4), mixolidio (♭7)",
+   "porque": "Los modos dan colores muy usados: dórico en el funk y el lo-fi, frigio en el flamenco y el metal, lidio en el cine, mixolidio en el rock",
+   "ok": true,
+   "comprobaciones": 8
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "ids_de_la_web",
+   "que": "Los 11 ids de escala coinciden con los de la web y se pueden buscar; la cromática tiene las 12 notas",
+   "referencia": "Tipo EscalaId de web/src/contenido/tipos.ts",
+   "porque": "La web, los ejercicios y los plugins se comunican con estos ids: si uno no coincide, una tonalidad se cargaría mal",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "modo_escala_empates",
+   "que": "Modo escala: en Do mayor Do#→Re, Re#→Mi, Fa#→Sol, Sol#→La, La#→Si; en La pentatónica menor Si→Do y Fa→Mi",
+   "referencia": "Nota de la escala más cercana; en empate (a un semitono de dos notas) se elige la de arriba (regla documentada en escalas.hpp)",
+   "porque": "El modo escala hace que ninguna tecla suene «equivocada»; la regla de empate tiene que ser fija para que la web y los plugins coincidan",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "modo_escala_todas_las_teclas",
+   "que": "Para las 11 escalas, las 12 tónicas y las 128 notas MIDI, el modo escala da una nota de la escala a un semitono o menos (a dos en las notas 0 y 127, si el vecino cercano cae fuera del rango MIDI)",
+   "referencia": "En todas estas escalas el mayor hueco entre notas vecinas es de 3 semitonos (segunda aumentada), así que nunca hay que moverse más de 1; el rango MIDI es 0–127",
+   "porque": "Garantiza que cualquier tecla del controlador cae en una nota válida y cercana, sin saltos raros",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "grados_y_transponer_en_escala",
+   "que": "En Do mayor: grado 1 = Do4, 5 = Sol4, 8 = Do5; Do + 2 grados = Mi, Si + 1 = Do, Do − 1 = Si; en La pentatónica menor 5 grados = una octava",
+   "referencia": "Grados de la escala contados desde la tónica (Do4 = 60); una octava = tantos grados como notas tenga la escala",
+   "porque": "Transponer por grados mueve una melodía sin salirse de la tonalidad: es lo que hace la armonización automática",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "nombres_es_en",
+   "que": "60 = Do4 / C4, 61 = Do#4 / C#4, 70 con bemoles = Sib4 / Bb4, 21 = La0 / A0, 108 = Do8 / C8",
+   "referencia": "Convención de octavas con Do4 = nota MIDI 60 (do central); La0 y Do8 son la primera y la última tecla del piano de 88",
+   "porque": "La plataforma es bilingüe: el teclado y el piano roll deben nombrar igual las notas en español y en inglés",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "leer_nombres",
+   "que": "Se leen nombres de nota en los dos idiomas: «C4» = 60, «La0» = 21, «Do#4» = 61, «Bb3» = 58, «sol4» = 67, «F♯4» = 66",
+   "referencia": "Misma convención de octavas (Do4 = 60); sostenido sube y bemol baja un semitono",
+   "porque": "Los ejercicios y la línea de órdenes escriben notas por su nombre; un nombre mal leído cambiaría la respuesta correcta",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "escalas",
+   "nombre": "armadura_con_bemoles",
+   "que": "Fa mayor, Sib mayor y Re menor se escriben con bemoles; Do mayor, Sol mayor y La menor con sostenidos (o sin alteraciones)",
+   "referencia": "Círculo de quintas: Fa (1♭), Sib (2♭), Re menor relativa de Fa (1♭); Sol (1♯)",
+   "porque": "Así el generador escribe «Bb» y no «A#» en Fa mayor, como en cualquier partitura o cancionero",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "triadas",
+   "que": "C = Do Mi Sol, Am = La Do Mi, F = Fa La Do, Bdim = Si Re Fa, Caug = Do Mi Sol#",
+   "referencia": "Tríadas: mayor (3.ª mayor + 5.ª justa = 4 y 7 semitonos), menor (3 y 7), disminuida (3 y 6), aumentada (4 y 8)",
+   "porque": "El generador de acordes y los ejercicios de progresiones dependen de leer bien el cifrado",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "septimas",
+   "que": "C7 = Do Mi Sol Sib, Gmaj7 = Sol Si Re Fa#, Dm7b5 = Re Fa Lab Do, Bdim7 = Si Re Fa Lab, Am7 = La Do Mi Sol",
+   "referencia": "Acordes de séptima: dominante (4 7 10), mayor (4 7 11), menor (3 7 10), semidisminuido (3 6 10), disminuido (3 6 9)",
+   "porque": "Las séptimas dan el color del jazz, el R&B, el lo-fi y el neo soul",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "formas_de_escribir",
+   "que": "Las formas habituales del mismo acorde se leen igual: Dø = Dm7b5, GM7 = Gmaj7, C-7 = Cm7, B° = Bdim, C+ = Caug, Esus = Esus4, CΔ7 = Cmaj7",
+   "referencia": "Notación de cifrado americano usada en cancioneros, Real Book y DAW",
+   "porque": "Los estudiantes copian acordes de muchas fuentes; la plataforma tiene que entenderlos todos",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "suspendidos_y_quinta",
+   "que": "Esus4 = Mi La Si, Dsus2 = Re Mi La, E5 = Mi Si (power chord)",
+   "referencia": "Acordes suspendidos: la 3.ª se cambia por la 4.ª (5 semitonos) o la 2.ª (2); el power chord es raíz + 5.ª",
+   "porque": "Los sus dan tensión sin ser mayores ni menores (pads, pop); el power chord es la base del rock",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "acordes_con_barra",
+   "que": "C/E pone Mi en el bajo (Mi3 + Do4 Mi4 Sol4); Am/G pone Sol debajo de La; C/C es simplemente C",
+   "referencia": "Cifrado con barra: «acorde/nota del bajo»",
+   "porque": "Las inversiones con barra suavizan las líneas de bajo (C – C/B – Am) y aparecen en casi todas las baladas",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "alteraciones",
+   "que": "F#m = Fa# La Do#, Bb = Sib Re Fa, Ebmaj7 = Mib Sol Sib Re, Db = Reb Fa Lab",
+   "referencia": "Sostenido (#) sube y bemol (b) baja la raíz un semitono",
+   "porque": "Muchas canciones están en tonalidades con alteraciones (Bb en el pop latino, F#m en el reggaetón)",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "cifrado_en_espanol",
+   "que": "Lam = Am, Sol7 = G7, Fa = F, Sim7b5 = Bm7b5, Do/Mi = C/E, Do7 = C7; Faug sigue siendo F aumentado",
+   "referencia": "Cifrado latino (Do Re Mi Fa Sol La Si) usado en los cancioneros de habla hispana",
+   "porque": "Los estudiantes de habla hispana escriben así; la plataforma acepta los dos sistemas",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "rechaza_invalidos",
+   "que": "Cifrados que no existen se rechazan sin fallar: «», «H», «Cxyz», «C/», «C/Z», «m7»",
+   "referencia": "Gramática del cifrado: raíz (A–G o Do–Si) + alteración + calidad conocida + barra opcional con una nota",
+   "porque": "Un error de escritura del estudiante debe dar «no entendí», nunca un acorde inventado",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "cifrado_de_vuelta",
+   "que": "Leer y volver a escribir da el cifrado canónico: C, Am, F#m, Bbmaj7, Dm7b5, G7, Esus4, C/E, Bdim; Am en español = Lam",
+   "referencia": "Cifrado canónico de las DAW (sufijos «m», «maj7», «m7b5», «dim»…)",
+   "porque": "La web muestra el acorde que generó el núcleo; tiene que escribirse igual que lo escribiría el estudiante",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "acordes_de_do_mayor",
+   "que": "Los acordes de Do mayor son C Dm Em F G Am Bdim (I ii iii IV V vi vii°)",
+   "referencia": "Tríadas diatónicas: apilar terceras con notas de la escala; en mayor salen M m m M M m dim",
+   "porque": "Es la tabla que usa el generador de acordes para proponer acordes que «suenan bien juntos»",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "septimas_de_do_mayor",
+   "que": "Con séptima, los acordes de Do mayor son Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bm7b5",
+   "referencia": "Cuatríadas diatónicas de la escala mayor: maj7, m7, m7, maj7, 7, m7, m7b5",
+   "porque": "El botón «añadir séptimas» del generador debe dar exactamente estos acordes",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "quinto_grado_en_menor_armonica",
+   "que": "En La menor natural el V es Em; en La menor armónica es E mayor (E7 con séptima), con Sol# como sensible",
+   "referencia": "La menor armónica eleva el 7.º grado para que el V sea mayor y resuelva con fuerza a la tónica",
+   "porque": "Explica la cadencia E → Am de la bachata, el flamenco y el reggaetón romántico",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "reconocer_acordes",
+   "que": "De las notas al cifrado: C, Am, G7, Fmaj7, Dm7b5, Bdim, Esus4 y Caug se reconocen; Mi Sol Do = C/E; La Do Mi Sol = Am7 y Do Mi Sol La = C6",
+   "referencia": "Mismas recetas de intervalos; la nota más grave decide entre acordes con las mismas notas (Am7 frente a C6)",
+   "porque": "Sirve para mostrar qué acorde tocó el estudiante y para «sacar los acordes» de una canción en la semana 13",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "acorde_en_tonalidad",
+   "que": "C, Dm y G7 pertenecen a Do mayor; D (con Fa#) y Bb no",
+   "referencia": "Un acorde pertenece a la tonalidad si todas sus notas están en la escala",
+   "porque": "Es el criterio «acordes_en_tonalidad» de los ejercicios de la semana 5",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "pop_cuatro_acordes",
+   "que": "I–V–vi–IV en Do = C G Am F; en Sol = G D Em C",
+   "referencia": "La progresión de cuatro acordes del pop (la de «Let It Be», «With or Without You», «No Woman No Cry»…)",
+   "porque": "Es la primera progresión que se usa en la semana 5; un clic debe dar estos acordes en cualquier tonalidad",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "sensible_y_cincuentas",
+   "que": "vi–IV–I–V en Do = Am F C G; I–vi–IV–V (doo-wop) en Do = C Am F G",
+   "referencia": "Progresiones derivadas de la de cuatro acordes: empezar en el vi la vuelve melancólica; I–vi–IV–V es la de los años cincuenta",
+   "porque": "Cambiar el acorde de inicio cambia el ánimo sin cambiar las notas: un recurso básico de composición",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "jazz_ii_v_i",
+   "que": "ii–V–I en Do = Dm7 G7 Cmaj7; en Sib = Cm7 F7 Bbmaj7 (con bemoles)",
+   "referencia": "La cadencia ii7–V7–Imaj7, la más frecuente del jazz",
+   "porque": "Es la base del lo-fi, el neo soul y el jazz; el nombre de los acordes debe usar la alteración de la tonalidad",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "blues_de_12_compases",
+   "que": "Blues en La: A7 A7 A7 A7 D7 D7 A7 A7 E7 D7 A7 E7 (12 compases)",
+   "referencia": "Forma del blues de 12 compases: I I I I / IV IV I I / V IV I V (con séptimas de dominante y vuelta en el V)",
+   "porque": "Es la forma del blues, del rock and roll y de muchas jams; sirve para practicar el bajo caminante",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "reggaeton_despacito",
+   "que": "La progresión de reggaetón en Si menor da Bm G D A",
+   "referencia": "i–VI–III–VII; es la progresión de «Despacito» (Si menor: Bm – G – D – A)",
+   "porque": "Es la progresión más escuchada del reggaetón actual; con ella se arma el producto de la semana 8",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "la_misma_en_menor_y_en_mayor",
+   "que": "Reggaetón en La menor (Am F C G) = vi–IV–I–V en Do mayor (Am F C G) = pop en menor",
+   "referencia": "Tonalidades relativas: i–VI–III–VII en menor son los mismos acordes que vi–IV–I–V en su relativa mayor",
+   "porque": "Muestra que el «sonido reggaetón» no está en los acordes sino en el ritmo (dembow): misma progresión, otro groove",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "cumbia_y_andaluza",
+   "que": "Cumbia en Sol = G C D7 G (I–IV–V7–I); cadencia andaluza en La menor = Am G F E (i–VII–VI–V)",
+   "referencia": "Tónica–subdominante–dominante de la cumbia; cadencia andaluza del flamenco",
+   "porque": "Son las bases armónicas de dos músicas latinas que el curso produce",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "acordes_de_su_tonalidad",
+   "que": "Cada progresión usa acordes de su escala, salvo el blues (I7 y IV7) y la andaluza (V mayor), que toman prestados acordes a propósito",
+   "referencia": "Definición de acorde diatónico (todas sus notas en la escala de la progresión)",
+   "porque": "Garantiza que el generador no propone acordes «fuera de tono» sin querer",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "progresiones",
+   "nombre": "nombres_bilingues",
+   "que": "Las 11 progresiones tienen id, nombre en español e inglés y tantos números romanos como acordes",
+   "referencia": "Contrato bilingüe de la plataforma (texto { es, en })",
+   "porque": "La lista de progresiones famosas se muestra en los dos idiomas y con su fórmula en números romanos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "misma_semilla_misma_melodia",
+   "que": "Con la misma semilla y las mismas opciones, el generador da exactamente la misma melodía",
+   "referencia": "Determinismo de PCG32 (pm::Aleatorio): la misma semilla produce la misma secuencia en nativo, WebAssembly y plugins",
+   "porque": "El estudiante puede guardar «la semilla 42» y recuperar su idea; la corrección automática puede reproducirla",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "semillas_distintas",
+   "que": "20 semillas distintas dan al menos 19 melodías distintas",
+   "referencia": "Un generador aleatorio con semilla debe cambiar el resultado al cambiar la semilla",
+   "porque": "El botón de dados tiene que dar ideas nuevas cada vez",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "todas_las_notas_en_la_escala",
+   "que": "Para las 11 escalas y 10 semillas, todas las notas generadas pertenecen a la escala",
+   "referencia": "Definición de cada escala (escalas.hpp)",
+   "porque": "Es la promesa del generador: «nunca una nota equivocada»; también es el criterio «notas_en_escala»",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "registro",
+   "que": "Con registro Mi4–Mi5 (64–76), ninguna nota de 50 melodías sale de ese rango",
+   "referencia": "Límites notaMin/notaMax de las opciones",
+   "porque": "Cada instrumento tiene su registro (una voz, un bajo, un lead): la melodía tiene que caber; es el criterio «rango»",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "empieza_y_termina_en_la_tonica",
+   "que": "Con esas opciones activas, 50 melodías en La menor empiezan y terminan en La",
+   "referencia": "La tónica es la nota de reposo de la escala: empezar y terminar en ella da sensación de «casa»",
+   "porque": "Un gancho que termina en la tónica suena cerrado; útil para coros y finales",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "densidad",
+   "que": "Más densidad = más notas (promedio de 30 semillas: 0.2 < 0.5 < 0.9); con densidad 1 en corcheas hay 16 notas en 2 compases",
+   "referencia": "La densidad es la probabilidad de que cada lugar del ritmo lleve nota (los demás son silencios)",
+   "porque": "La perilla de densidad pasa de una melodía con aire a una muy ocupada; los silencios son parte del gancho",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "pasos_o_saltos",
+   "que": "Con saltos = 0 cada nota va a la vecina de la escala (o se repite); con saltos = 1 el intervalo medio es mucho mayor",
+   "referencia": "Movimiento por grados conjuntos (1 grado de la escala) frente a saltos (2 a 5 grados)",
+   "porque": "Las melodías por pasos son fáciles de cantar; los saltos dan energía: la perilla deja elegir el carácter",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "monofonica_y_dentro_del_clip",
+   "que": "Las notas no se enciman, salen en orden y caben en los compases pedidos",
+   "referencia": "Una melodía es una sola voz: cada nota termina antes de que empiece la siguiente",
+   "porque": "Un lead o una voz suenan mal con notas encimadas; además el clip debe tener la duración pedida (criterio «duracion»)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "opciones_de_ritmo",
+   "que": "Negras caen en tiempos enteros, corcheas cada 0.5, semicorcheas cada 0.25, tresillos cada 1/3; el sincopado usa contratiempos de semicorchea",
+   "referencia": "Figuras rítmicas en pulsos (negra = 1, corchea = 1/2, semicorchea = 1/4, tresillo de corcheas = 1/3)",
+   "porque": "El ritmo define el estilo de la melodía (balada, pop, trap, reggaetón); cada opción debe dar exactamente esa rejilla",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "variar_un_porcentaje",
+   "que": "«Variar 25 %» en una melodía de 16 notas cambia exactamente 4 alturas; el ritmo queda igual y todo sigue en la escala",
+   "referencia": "Porcentaje de notas elegidas al azar (sin repetir) para moverlas 1 o 2 grados de la escala",
+   "porque": "Permite pedir «parecida, pero distinta»: conservar el gancho y cambiar un poco, como hace un compositor",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "variar_respeta_lo_congelado",
+   "que": "Con las 8 primeras notas congeladas, «variar 100 %» deja esas 8 iguales y cambia las otras 8",
+   "referencia": "Las notas marcadas como congeladas quedan fuera del sorteo",
+   "porque": "«Congelar lo que me gusta» es la función clave del generador: el estudiante decide qué parte conservar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "melodias",
+   "nombre": "congelar_y_regenerar",
+   "que": "Al regenerar con otra semilla, las notas congeladas siguen idénticas y las nuevas no se les enciman",
+   "referencia": "Unión de las notas congeladas con una melodía nueva, quitando las notas nuevas que chocan",
+   "porque": "Permite tirar los dados solo sobre la parte que no convence",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "inversiones_y_voicings",
+   "que": "C cerrado = Do Mi Sol; primera inversión = Mi Sol Do; Cmaj7 drop 2 = Sol Do Mi Si; C abierto = Do Sol Mi'",
+   "referencia": "Inversión: la nota grave sube una octava; drop 2: la segunda voz desde arriba baja una octava; abierto: voces alternas una octava arriba",
+   "porque": "Los voicings cambian el color del mismo acorde (piano, guitarra, pads) sin cambiar la armonía",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "conduccion_de_voces",
+   "que": "C → Am → F → G con conducción mínima mueve las voces mucho menos que en estado fundamental, y C → Am conserva Do y Mi",
+   "referencia": "Conducción de voces: elegir la inversión que mueve menos cada voz (notas comunes quietas), regla de la armonía clásica",
+   "porque": "Los acordes suenan ligados y profesionales en vez de «saltar» por el teclado",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "rasgueo",
+   "que": "Rasgueo hacia abajo de 0.03 pulsos: las notas de C entran de grave a aguda a 0, 0.03 y 0.06; hacia arriba, de aguda a grave",
+   "referencia": "Un rasgueo de guitarra toca las cuerdas una tras otra (abajo = de la 6.ª cuerda, grave, a la 1.ª, aguda)",
+   "porque": "Separar un poco las notas hace que un acorde de piano suene a guitarra y menos mecánico",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "acordes",
+   "nombre": "ritmos_de_acordes",
+   "que": "En 4/4: bloque = 1 golpe, corcheas = 8, contratiempo = golpes en 0.5 1.5 2.5 3.5, tresillo = 0 0.75 1.5 2 2.75 3.5; los acordes con barra llevan su bajo",
+   "referencia": "Figuras de acompañamiento: contratiempo (reggae, cumbia) y tresillo 3+3+2 (reggaetón, dancehall)",
+   "porque": "El mismo acorde cambia de género según su ritmo: es la herramienta para acompañar un beat",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "raiz",
+   "que": "Estilo raíz sobre Am F C G: cada nota es la raíz del acorde que suena, entre Do2 y Si2",
+   "referencia": "La raíz es la nota que da nombre al acorde; registro del bajo eléctrico (Do2 = 36)",
+   "porque": "Es el bajo más básico y el que más sostiene: cada acorde suena claro",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "acorde_con_barra",
+   "que": "Sobre C/E el bajo toca Mi, no Do",
+   "referencia": "En un acorde con barra, la nota después de la barra es la del bajo",
+   "porque": "Respetar la barra es lo que hace funcionar líneas como C – C/B – Am",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "octavas",
+   "que": "Estilo octavas: raíz grave y raíz una octava arriba, alternadas en corcheas",
+   "referencia": "Bajo de octavas (disco, synthwave): 12 semitonos entre nota y nota",
+   "porque": "Da movimiento y energía de pista de baile con una sola nota del acorde",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "raiz_y_quinta",
+   "que": "Estilo raíz–quinta sobre Am: La2 en el tiempo 1 y Mi3 en el tiempo 3",
+   "referencia": "La quinta justa está 7 semitonos sobre la raíz",
+   "porque": "El «bum-bum» de raíz y quinta es el bajo del country, el pop y muchas baladas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "caminante",
+   "que": "Bajo caminante sobre Am F C G: 4 negras por compás, el tiempo 1 es la raíz y el 4 está a un semitono de la raíz del acorde siguiente",
+   "referencia": "Walking bass del jazz: raíz en el 1, notas del acorde en el medio y aproximación cromática al acorde siguiente en el 4",
+   "porque": "Hace que el bajo «lleve» de un acorde al otro; es el sonido del blues y del jazz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "bajo_808_con_glide",
+   "que": "808 sobre Am F C G: una nota larga por acorde; con glide cada nota se encima con la siguiente y la siguiente se marca como deslizada",
+   "referencia": "Glide/portamento legato: un sintetizador monofónico desliza cuando la nota nueva empieza antes de soltar la anterior",
+   "porque": "El «slide» del 808 es la firma del trap; sin encimar, el sinte no puede deslizar",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "tumbao_de_salsa",
+   "que": "Tumbao sobre Am F C G: notas en el «2 y» (quinta) y en el 4 (raíz del acorde siguiente, anticipada); el bajo no ataca en el 1 de los compases 2 a 4",
+   "referencia": "Tumbao del bajo en la salsa: anticipación del acorde en el tiempo 4, ligada sobre la barra; ataque en el «y» del 2",
+   "porque": "Es el bajo que hace bailar la salsa; anticipar el acorde es lo que le da empuje",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "cumbia",
+   "que": "Bajo de cumbia sobre Am: tónica en el tiempo 1 y quinta grave (5 semitonos abajo) en el 3",
+   "referencia": "Bajo tónica–quinta de la cumbia (en 2/2: un golpe por cada tiempo de blanca)",
+   "porque": "Es el «tum… tum» que identifica la cumbia",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "dembow",
+   "que": "Bajo dembow: en cada medio compás, notas en las semicorcheas 0, 3 y 6 (tresillo 3+3+2)",
+   "referencia": "El tresillo 3+3+2 es la célula rítmica del dembow (bombo–caja «boom-ch-boom-chick»)",
+   "porque": "Un bajo de reggaetón que va con el dembow pega con la batería",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "sigue_los_acordes",
+   "que": "En los 8 estilos, el bajo que suena en los tiempos 1 y 3 es la raíz o la quinta del acorde (fracción 1.0); un bajo cromático al azar no lo cumple",
+   "referencia": "Criterio «bajo_sigue_acordes» de la web: raíz o quinta en los tiempos fuertes",
+   "porque": "Comprueba que todos los estilos del generador pasarían la corrección automática de la semana 8",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bajos",
+   "nombre": "ids_de_estilo",
+   "que": "Los ids de estilo («raiz», «octavas», «raiz_quinta», «caminante», «808», «tumbao», «cumbia», «dembow») van y vuelven",
+   "referencia": "Contrato con la web (params de la herramienta «bajos»)",
+   "porque": "La web elige el estilo por su id; uno mal escrito dejaría el botón sin efecto",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "mapa_general_midi",
+   "que": "Bombo 36, caja 38, palmas 39, hi-hat 42, hi-hat abierto 46, tom grave 45, tom agudo 50, platillo 49, percusión 75 (claves), cencerro 56; canal 10",
+   "referencia": "Mapa de percusión de General MIDI Level 1 (MMA): 36 Bass Drum 1, 38 Acoustic Snare, 39 Hand Clap, 42 Closed Hi-Hat, 46 Open Hi-Hat, 45 Low Tom, 50 High Tom, 49 Crash 1, 75 Claves, 56 Cowbell",
+   "porque": "Con este mapa, un beat exportado suena con la batería correcta en Ableton, REAPER, Logic o cualquier sintetizador GM",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "ids_de_la_web",
+   "que": "Los ids de las 10 piezas y de los 9 géneros coinciden con los de la web",
+   "referencia": "Tipos Pieza y Genero de web/src/contenido/tipos.ts",
+   "porque": "Los ejercicios guardan patrones con estos ids («bombo»: [0, 8]…); deben significar lo mismo en C++ y en la web",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "dembow_reggaeton",
+   "que": "El patrón de reggaetón tiene bombo en los pasos 0 4 8 12 y caja en 3 6 11 14",
+   "referencia": "Dembow: bombo en las cuatro negras y caja en las semicorcheas 4, 7, 12 y 15 contando desde 1 (MusicRadar, «Beat Building: how to make a reggaeton beat»); es el tresillo 3+3+2 en cada medio compás",
+   "porque": "Es el ritmo del reggaetón; el ejercicio «patron_pieza» de la semana 3 lo compara paso a paso",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "house_four_on_the_floor",
+   "que": "House: bombo en 0 4 8 12, palmas en 4 y 12, hi-hat abierto en 2 6 10 14",
+   "referencia": "«Four on the floor» (bombo en cada negra) con palmas en 2 y 4 y hi-hat abierto a contratiempo, el patrón base del house",
+   "porque": "Es el beat de la música electrónica de baile",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "backbeat_de_rock_y_pop",
+   "que": "Rock: bombo en 0 y 8 (tiempos 1 y 3), caja en 4 y 12 (tiempos 2 y 4); el pop también tiene la caja en 2 y 4",
+   "referencia": "Backbeat: la caja en los tiempos 2 y 4 del compás, base del rock y del pop",
+   "porque": "Es el primer beat que se programa; casi toda la música popular lo usa",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "trap_medio_tiempo",
+   "que": "Trap: caja y palmas solo en el paso 8 (tiempo 3) y al menos un redoble de hi-hat; tempo sugerido 140",
+   "referencia": "El trap se siente a medio tiempo (caja en el 3) y se reconoce por los redobles (rolls) de hi-hat",
+   "porque": "Los redobles de hi-hat son el rasgo que el criterio «genero_bateria» busca en el trap",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "salsa_clave_3_2",
+   "que": "Salsa: dos compases (32 pasos) con la clave de son 3-2 en los pasos 0 6 12 | 20 24",
+   "referencia": "Clave de son 3-2: «1, 2 y, 4 | 2, 3» (Toussaint, «The Geometry of Musical Rhythm»: x..x..x...x.x... en 16 corcheas)",
+   "porque": "La clave organiza toda la salsa: el bajo, la percusión y los acordes se acomodan a ella",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "cumbia_guacharaca",
+   "que": "Cumbia: guacharaca larga-corta-corta en cada tiempo (pasos 0 2 3 · 4 6 7 · 8 10 11 · 12 14 15) y bombo en 0 y 8",
+   "referencia": "Patrón de la guacharaca de la cumbia: corchea + dos semicorcheas por tiempo («chu-cu-chu»)",
+   "porque": "Es el sonido que identifica la cumbia, más que el bombo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "todos_los_generos",
+   "que": "Los 9 géneros dan un patrón con al menos 3 piezas, velocidades entre 0 y 1 y tempo sugerido entre 80 y 200",
+   "referencia": "Construcción de cada patrón de patronDeGenero",
+   "porque": "Cada botón de género de la caja de ritmos debe cargar un beat completo y usable",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "patron_a_clip",
+   "que": "El beat de rock da 12 notas: bombo (36) en los pulsos 0 y 2, caja (38) en 1 y 3, hi-hat (42) cada 0.5, todas en el canal 10",
+   "referencia": "Paso s de 16 por compás = pulso s/4; notas GM en el canal 10",
+   "porque": "Así el patrón de la caja de ritmos se convierte en un clip que se edita, se cuantiza y se exporta",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "swing_por_pasos",
+   "que": "Con swing 66.7 (tresillo), el paso 1 cae en el pulso 1/3 y el 3 en 5/6; los pasos pares no se mueven; con 50 el paso 1 cae en 0.25",
+   "referencia": "Swing: en cada par de semicorcheas, la segunda se retrasa hasta el porcentaje del par (66.7 % = tresillo, como en las cajas de ritmos MPC)",
+   "porque": "El swing es lo que hace que un beat de hip hop o de house «se mueva»",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "probabilidad_por_paso",
+   "que": "64 pasos de hi-hat con probabilidad 0.5: suenan entre 20 y 44 (media de 50 semillas cerca de 32); misma semilla = mismas notas; probabilidad 1 = todas",
+   "referencia": "Distribución binomial (64, 0.5): media 32 y desviación 4, así que ±3 desviaciones = 20–44",
+   "porque": "La probabilidad por paso da variaciones vivas a un loop; con semilla, la variación se puede repetir",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "redobles",
+   "que": "Un redoble de 3 en el paso 0 da 3 golpes en 0, 1/12 y 1/6 de pulso, cada uno más corto que su espacio",
+   "referencia": "Ratchet: dividir un paso de semicorchea (0.25 pulsos) en 3 golpes iguales",
+   "porque": "Los redobles de hi-hat del trap y los «glitch» se hacen así",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "relleno_de_toms",
+   "que": "Un fill de toms en un compás de rock pone tom agudo en 12–13 y tom grave en 14–15, quita caja y hi-hat del último tiempo y agrega platillo en el 1 siguiente",
+   "referencia": "Fill clásico de batería: el último tiempo del compás baja por los toms y cae con platillo en el 1",
+   "porque": "Los fills marcan el paso de una sección a otra (verso → coro)",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "bateria",
+   "nombre": "clip_a_patron_ida_y_vuelta",
+   "que": "Para los 9 géneros, patrón → clip → patrón devuelve los mismos pasos en cada pieza",
+   "referencia": "Conversión inversa por el paso más cercano y el mapa GM",
+   "porque": "Permite cargar en la caja de ritmos un MIDI de batería grabado o importado",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "exacto_a_la_muestra",
+   "que": "Arpegio en 1/16 a 120 BPM y 48 kHz: las notas caen cada 6000 muestras exactas (0, 6000, 12000…) aunque los bloques sean de 512",
+   "referencia": "Una semicorchea = 0.25 negras; a 120 BPM una negra dura 0.5 s = 24 000 muestras, así que 1/16 = 6000 muestras",
+   "porque": "Si el arpegio se corriera una muestra por bloque, en pocos compases quedaría fuera de tiempo respecto de la batería",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_arriba",
+   "que": "Con Do Mi Sol pulsadas, el modo arriba toca Do Mi Sol Do Mi Sol",
+   "referencia": "Arpegio ascendente: de la nota más grave a la más aguda y vuelta a empezar",
+   "porque": "Es el arpegio más común del pop y del trance",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_abajo",
+   "que": "Con Do Mi Sol, el modo abajo toca Sol Mi Do Sol Mi Do",
+   "referencia": "Arpegio descendente",
+   "porque": "Da una sensación de caída, muy usada en synthwave y en baladas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_arriba_abajo",
+   "que": "Con Do Mi Sol, el modo arriba-abajo toca Do Mi Sol Mi Do Mi Sol Mi (sin repetir los extremos)",
+   "referencia": "Arpegio de ida y vuelta: período 2n − 2 para n notas",
+   "porque": "Repetir los extremos haría que la nota aguda y la grave sonaran el doble; así el arpegio fluye",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "octavas",
+   "que": "Con 2 octavas, Do Mi Sol se arpegia como Do Mi Sol Do' Mi' Sol' y vuelve a Do",
+   "referencia": "El arpegio se repite una octava (12 semitonos) más arriba antes de volver a empezar",
+   "porque": "Las octavas hacen el arpegio más amplio y brillante (el clásico arpegio de trance)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_tocado",
+   "que": "Si se pulsan Sol, Do y Mi en ese orden, el modo tocado respeta ese orden: Sol Do Mi Sol",
+   "referencia": "Modo «as played»: el orden de entrada de las teclas",
+   "porque": "Permite inventar patrones propios con el orden en que se tocan las teclas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_acorde",
+   "que": "En modo acorde, cada paso toca Do Mi Sol a la vez (3 notas en la misma muestra)",
+   "referencia": "Acordes repetidos a la división elegida",
+   "porque": "Sirve para los acordes «stab» del house y los pianos repetidos del pop",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "modo_aleatorio",
+   "que": "El modo aleatorio solo toca notas pulsadas, la misma semilla repite la secuencia y otra semilla la cambia",
+   "referencia": "Elección uniforme con pm::Aleatorio (PCG32) sembrado con la semilla del arpegiador",
+   "porque": "Da ideas inesperadas que se pueden recuperar si gustan",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "gate",
+   "que": "Con gate 0.5 en 1/16 a 120 BPM, cada nota se apaga 3000 muestras después de empezar",
+   "referencia": "Gate = fracción del paso que suena: 0.5 × 6000 muestras = 3000",
+   "porque": "El gate decide si el arpegio suena picado (pluck) o ligado (pad)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "tresillos_y_divisiones",
+   "que": "«1/8T» = 1/3 de pulso y el arpegio cae cada 8000 muestras; «1/4» = 1, «1/16» = 0.25, «1/32» = 0.125, «1/16T» = 1/6, «1/8.» = 0.75",
+   "referencia": "Tresillo: 3 notas en el espacio de 2 (× 2/3); puntillo: × 1.5; 1/3 de negra a 120 BPM = 8000 muestras",
+   "porque": "Los arpegios en tresillo dan el aire de trap y de los temas de los 80",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "swing",
+   "que": "Con swing de tresillo (66.7) en 1/16, las notas caen en 0, 8000, 12000, 20000, 24000…",
+   "referencia": "Swing: la segunda semicorchea de cada par cae a 2/3 del par (12 000 × 2/3 = 8000 muestras)",
+   "porque": "El swing hace que el arpegio «baile» con un beat de house o de hip hop",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "latch",
+   "que": "Con latch, el arpegio sigue al soltar las teclas; una tecla nueva después de soltar todo reemplaza el acorde",
+   "referencia": "Comportamiento de «latch» o «hold» de los arpegiadores de hardware y software",
+   "porque": "Permite dejar el arpegio sonando y tener las manos libres para tocar otra cosa (semana 16, en vivo)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "sincronia_con_el_transporte",
+   "que": "Si la canción arranca en el pulso 0.1, el primer paso cae en el pulso 0.25: la muestra 3600",
+   "referencia": "Rejilla de la canción: (0.25 − 0.1) × 24 000 = 3600 muestras",
+   "porque": "El arpegio queda alineado con la batería y los clips aunque se empiece a tocar a mitad de un tiempo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "reloj_propio_sin_transporte",
+   "que": "Con el transporte parado, el arpegio arranca en la muestra exacta de la tecla (1000) y sigue cada 6000 (7000, 13000…)",
+   "referencia": "Reloj interno del arpegiador al tempo del proyecto",
+   "porque": "Se puede practicar con el arpegiador sin poner a sonar la canción",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "arpegiador",
+   "nombre": "sin_notas_colgadas",
+   "que": "Al soltar las teclas, cada nota del arpegio tiene su note off y no hay notas nuevas; reiniciar() apaga lo que suene",
+   "referencia": "Cada note on debe tener su note off (especificación MIDI 1.0)",
+   "porque": "Una nota colgada suena para siempre: es el error más molesto en vivo",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "eco_tiempos_y_fuerza",
+   "que": "Eco de 3 repeticiones a 1/8 con retroalimentación 0.5: notas en 0, 12000, 24000 y 36000 muestras con velocidad 127, 64, 32 y 16",
+   "referencia": "Corchea a 120 BPM = 12 000 muestras; cada eco = 0.5 × el anterior (127 × 0.5ⁿ, redondeado)",
+   "porque": "El eco de notas crea ritmos y ambientes a partir de una sola nota, siempre a tempo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "eco_que_sube",
+   "que": "Con transposición +12, los ecos de Do4 son Do5, Do6 y Do7",
+   "referencia": "Cada repetición se transpone 12 semitonos (una octava) más que la anterior",
+   "porque": "Los ecos que suben o bajan son un recurso de diseño sonoro muy usado en el pop electrónico",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "eco_sin_notas_colgadas",
+   "que": "Cada eco dura lo mismo que la nota original (6000 muestras) y todos tienen su note off",
+   "referencia": "El note off de cada eco se programa con el mismo retraso que su note on",
+   "porque": "Un eco sin note off dejaría notas sonando para siempre",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "rasgueo_en_vivo",
+   "que": "Un acorde Do Mi Sol que llega junto, con rasgueo de 10 ms hacia abajo, sale como Do@0, Mi@480, Sol@960 y cada nota conserva su duración; hacia arriba empieza Sol",
+   "referencia": "10 ms a 48 kHz = 480 muestras entre cuerdas; abajo = de grave a aguda",
+   "porque": "Convierte acordes de teclado en rasgueos de guitarra en tiempo real",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "transponer_en_vivo",
+   "que": "Transponer +5 convierte Do4 en Fa4; si se cambia a +7 mientras la tecla sigue pulsada, el note off apaga Fa4 (no Sol4)",
+   "referencia": "El efecto recuerda a qué nota fue cada tecla",
+   "porque": "Cambiar la transposición en vivo sin dejar notas colgadas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "modo_escala_en_vivo",
+   "que": "En Do mayor, la tecla Do# suena Re; en modo filtrar no suena; si Do# y Re suenan juntas (las dos dan Re), Re se apaga al soltar la última",
+   "referencia": "Nota de la escala más cercana (empate hacia arriba) y conteo de notas repetidas",
+   "porque": "Tocar en vivo sin notas equivocadas y sin cortes raros cuando dos teclas caen en la misma nota",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "curva_de_velocidad",
+   "que": "Curva 0 no cambia nada; curva +1 sube las notas suaves (0.25 → 0.707); curva −1 las baja (0.25 → 0.0039); los extremos van a mínimo y máximo",
+   "referencia": "Curva potencia: v' = mín + (máx − mín) · v^(4^(−curva))",
+   "porque": "Adapta el teclado a la mano: un controlador duro o blando se siente como uno normal",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "efectos",
+   "nombre": "cadena_de_efectos",
+   "que": "Modo escala (Do mayor) seguido del arpegiador: el racimo Do Do# Re se arpegia como Do Re Do Re",
+   "referencia": "Los efectos se encadenan: la salida de uno es la entrada del siguiente (como en la cadena MIDI de una DAW)",
+   "porque": "En la plataforma, el estudiante arma cadenas (escala → arpegiador → eco) igual que en Ableton Live",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "cuantizar_al_100",
+   "que": "Cuantizar a semicorcheas: notas en 0.1, 0.9, 1.3 y 2.62 pasan a 0, 1, 1.25 y 2.5",
+   "referencia": "Punto más cercano de la rejilla de 0.25 pulsos",
+   "porque": "Cuantizar corrige lo grabado en vivo; es el criterio «cuantizado» de la semana 4",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "cuantizar_con_fuerza",
+   "que": "Con fuerza 50 %, 0.1 pasa a 0.05, 0.9 a 0.95 y 1.3 a 1.275 (a mitad de camino)",
+   "referencia": "Fuerza de cuantización: nuevo = original + fuerza × (rejilla − original)",
+   "porque": "Cuantizar a medias corrige los errores sin quitar del todo la sensación humana",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "cuantizar_con_swing",
+   "que": "Cuantizar a semicorcheas con swing de tresillo: 0.25 pasa a 1/3 y 0.75 a 5/6; 0 y 0.5 quedan igual",
+   "referencia": "Rejilla con swing: la segunda semicorchea de cada par a 2/3 del par",
+   "porque": "Es la forma más rápida de dar swing a un beat recto (hip hop, house, lo-fi)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "cuantizar_finales",
+   "que": "Con cuantizar finales, una nota de 0.1 a 0.4 queda de 0 a 0.5",
+   "referencia": "El final de la nota también va al punto de rejilla más cercano",
+   "porque": "Ordena las duraciones de un piano o un bajo grabado en vivo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "humanizar",
+   "que": "Humanizar ±0.02 pulsos y ±0.1 de fuerza: nada se mueve más que eso, el clip deja de estar cuantizado y la misma semilla repite el resultado",
+   "referencia": "Variación uniforme acotada con pm::Aleatorio",
+   "porque": "El botón «más humano» quita la sensación de robot; es el criterio «no_cuantizado» de la semana 4",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "groove",
+   "nombre": "swing_y_medirlo",
+   "que": "Semicorcheas rectas miden swing 50; con swing 58 aplicado miden 58; cuantizadas con tresillo miden 66.7",
+   "referencia": "Swing = dónde cae la nota de contratiempo dentro del par de semicorcheas, en porcentaje (convención MPC: 50 recto, 66.7 tresillo)",
+   "porque": "Es el criterio «swing» de los ejercicios: la plataforma tiene que medir lo mismo que aplica",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "groove",
+   "nombre": "plantilla_mpc",
+   "que": "La plantilla «swing_58» lleva cada segunda semicorchea de i·0.25 a i·0.25 + 0.04; con fuerza 50 % solo la mitad (0.02)",
+   "referencia": "Swing de la MPC: 58 % del par de semicorcheas = 0.29 pulsos en vez de 0.25",
+   "porque": "Las plantillas de groove reproducen la sensación de cajas de ritmos famosas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "groove",
+   "nombre": "extraer_groove",
+   "que": "Extraer el groove de un loop con swing 58 da un desplazamiento de 0.16 pasos en las semicorcheas pares; aplicado a un loop recto lo reproduce exacto",
+   "referencia": "Groove extraído = desplazamiento medio de cada paso respecto de la rejilla (como «Extract Groove» de Ableton Live)",
+   "porque": "Permite copiar la sensación de un baterista o de un sample a cualquier clip",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "groove",
+   "nombre": "plantillas_validas",
+   "que": "Las plantillas de groove tienen id único, rejilla positiva, 1–16 pasos, desplazamientos menores que medio paso y fuerzas entre 0 y 1",
+   "referencia": "Construcción de PLANTILLAS_GROOVE",
+   "porque": "Una plantilla rota movería notas fuera de su tiempo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "legato",
+   "que": "Legato: notas cortas en 0 y 1 se alargan hasta 1 y 2; el acorde de 2 llega hasta el final del clip (4)",
+   "referencia": "Cada nota dura hasta el inicio de la siguiente (las notas simultáneas se tratan como un acorde)",
+   "porque": "Convierte un patrón picado en una línea ligada (pads, bajos de synthwave)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "groove",
+   "nombre": "transponer_clips",
+   "que": "Transponer por grados en Do mayor (+2) lleva Do Re Mi Fa Sol La Si a Mi Fa Sol La Si Do Re; por semitonos, +12 sube una octava y quita lo que pasa de 127",
+   "referencia": "Transposición diatónica (por grados) frente a cromática (por semitonos)",
+   "porque": "Por grados se arman segundas voces que suenan bien sin saber armonía",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "nota_en_su_muestra",
+   "que": "Una nota en el pulso 1 de un clip suena en la muestra 24000 exacta, con bloques de 512",
+   "referencia": "1 negra a 120 BPM y 48 kHz = 0.5 s = 24 000 muestras",
+   "porque": "Cada nota de cada pista tiene que caer en su lugar, o la mezcla suena desordenada",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "bucle",
+   "que": "Un clip de un compás con una nota en el 1 suena en 0, 96000 y 192000 muestras (cada 4 pulsos)",
+   "referencia": "Bucle: el clip se repite cada 4 negras = 96 000 muestras a 120 BPM",
+   "porque": "El bucle es la base de la producción por patrones (semana 2)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "nota_que_cruza_el_bucle",
+   "que": "Una nota que empieza en el pulso 3.5 y dura 1 se corta en el final del bucle (muestra 96000) y vuelve a sonar en 180000",
+   "referencia": "Regla de las DAW: las notas se cortan al final del clip en bucle",
+   "porque": "Sin el corte, la nota quedaría encimada consigo misma al volver el bucle",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "nota_repetida",
+   "que": "Dos Do seguidos (0–1 y 1–2): en la muestra 24000 el note off del primero va antes que el note on del segundo",
+   "referencia": "Orden de eventos en la misma muestra: primero los note off",
+   "porque": "Si el note on fuera antes, el sintetizador apagaría la nota nueva: la segunda nota no sonaría",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "independiente_del_bloque",
+   "que": "El mismo clip programado con bloques de 64, 500 y 4096 muestras da exactamente los mismos eventos",
+   "referencia": "El tiempo de cada evento depende solo del pulso y del tempo, no de cómo se corta el audio en bloques",
+   "porque": "El navegador, la DAW y la exportación usan bloques distintos: el resultado debe ser el mismo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "cambio_de_tempo",
+   "que": "Si el tempo baja de 120 a 60 en el pulso 1, una nota en el pulso 2 suena en la muestra 72000 (24000 + 48000)",
+   "referencia": "Cada bloque convierte pulsos a muestras con su tempo: 1 negra a 60 BPM = 48 000 muestras",
+   "porque": "La automatización de tempo (ritardando, cambios entre secciones) no debe descolocar las notas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "detener",
+   "que": "Al parar el transporte mientras suena una nota larga, su note off sale en la primera muestra del bloque de parada",
+   "referencia": "Al detener la reproducción se apagan todas las notas (como el «all notes off» de las DAW)",
+   "porque": "Parar no debe dejar notas colgadas",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "salto_de_posicion",
+   "que": "Si la posición salta del pulso 1.5 al 0, la nota que sonaba se apaga y la del pulso 0 vuelve a sonar en ese mismo bloque",
+   "referencia": "Un salto de posición (localizar, bucle de la DAW) suelta las notas y retoma desde la posición nueva",
+   "porque": "Al volver al inicio para escuchar otra vez, no quedan notas viejas sonando",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "origen_sin_bucle",
+   "que": "Un clip sin bucle con origen en el pulso 2 toca su nota del pulso 0 en la muestra 48000 y una sola vez",
+   "referencia": "Posición en el clip = pulso de la canción − origen",
+   "porque": "Es como colocar un clip en la línea de tiempo del arreglo (semana 14)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "compases_de_un_clip",
+   "que": "Una nota que termina en el pulso 4.5 necesita 2 compases de 4/4 (8 pulsos) o 2 de 3/4 (6 pulsos); un clip vacío ocupa 1; 6/8 = 3 pulsos y 7/8 = 3.5",
+   "referencia": "Pulsos por compás = numerador × 4 / denominador; se redondea hacia arriba a compases enteros",
+   "porque": "La longitud del bucle debe ser de compases enteros para que el clip encaje con los demás",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "lanzar_en_el_proximo_compas",
+   "que": "Con el clip A sonando, lanzar el clip B en el pulso 1.25 lo hace empezar en el compás siguiente (pulso 4 = muestra 96000); A no vuelve a sonar",
+   "referencia": "Cuantización de lanzamiento por compás, como la vista de sesión de Ableton Live (4/4 = 4 pulsos)",
+   "porque": "Tocar en vivo por escenas sin perder el tempo (semana 16)",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "lanzar_en_el_proximo_tiempo",
+   "que": "Con cuantización por tiempo, lanzar B en el pulso 1.25 lo hace empezar en el pulso 2 (muestra 48000)",
+   "referencia": "Cuantización de lanzamiento por negra",
+   "porque": "Para cambios más rápidos en vivo (fills, cortes)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "lanzar_escena",
+   "que": "Lanzar la escena 2 cambia las dos pistas a la vez en el compás siguiente; el contador de escenas lanzadas llega a 2",
+   "referencia": "Una escena es una fila del lanzador: todos sus clips arrancan juntos",
+   "porque": "Así se pasa del verso al coro en vivo; el criterio «escenas_lanzadas» cuenta estos lanzamientos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "detener_pista",
+   "que": "Detener una pista con cuantización de compás apaga su nota larga en la muestra 96000 y ya no suena nada más",
+   "referencia": "La parada también se cuantiza al compás",
+   "porque": "Sacar un instrumento en vivo justo en la barra, sin cortar a destiempo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "secuenciador",
+   "nombre": "lanzar_con_el_transporte_parado",
+   "que": "Un clip lanzado con el transporte parado espera y empieza exactamente cuando arranca la reproducción",
+   "referencia": "Con el transporte parado no hay compás que esperar: el clip arranca con la canción",
+   "porque": "Se pueden preparar las escenas antes de darle a reproducir",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "smf",
+   "nombre": "cabecera_mthd",
+   "que": "Un archivo tipo 0 empieza con «MThd», longitud 6, formato 0, 1 pista y 480 pulsos por negra (01 E0)",
+   "referencia": "Standard MIDI File 1.0: bloque de cabecera MThd de 6 bytes (formato, número de pistas, división)",
+   "porque": "Si la cabecera no es exacta, Ableton, REAPER o Logic no abren el archivo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "smf",
+   "nombre": "cantidades_de_longitud_variable",
+   "que": "Los 12 ejemplos de la norma: 0→00, 40→40, 7F→7F, 80→81 00, 2000→C0 00, 3FFF→FF 7F, 4000→81 80 00, 100000→C0 80 00, 1FFFFF→FF FF 7F, 200000→81 80 80 00, 8000000→C0 80 80 00, FFFFFFF→FF FF FF 7F",
+   "referencia": "Tabla de cantidades de longitud variable de la especificación SMF 1.0",
+   "porque": "Todos los tiempos del archivo se escriben así; un error corre todas las notas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "smf",
+   "nombre": "tempo_y_compas",
+   "que": "120 BPM se escribe FF 51 03 07 A1 20 (500 000 µs por negra); 90 BPM → 0A 2C 2B; 4/4 → FF 58 04 04 02 18 08; 6/8 → 06 03",
+   "referencia": "Meta eventos Set Tempo (µs por negra) y Time Signature (numerador, potencia de 2 del denominador, 24 relojes, 8 fusas)",
+   "porque": "Con el tempo y el compás correctos, el MIDI abre en la DAW alineado con su rejilla",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "smf",
+   "nombre": "archivo_minimo_exacto",
+   "que": "Un Do4 de una negra (velocidad 100) a 120 BPM da exactamente los 50 bytes armados a mano según la norma",
+   "referencia": "SMF 1.0: MThd + MTrk de 28 bytes (tempo, compás, 00 90 3C 64, 83 60 80 3C 40, 00 FF 2F 00)",
+   "porque": "Es la prueba más estricta de que el escritor sigue la norma byte a byte",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "smf",
+   "nombre": "ida_y_vuelta_byte_a_byte",
+   "que": "Un proyecto de 3 pistas (batería, bajo, acordes con rasgueo) en tipo 1 y PPQ 960: escribir → leer → escribir da los mismos bytes",
+   "referencia": "Ida y vuelta sin pérdidas del lector y el escritor SMF",
+   "porque": "Importar y volver a exportar un MIDI no debe cambiar nada",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "smf",
+   "nombre": "ida_y_vuelta_de_notas",
+   "que": "Las notas, los canales, los nombres de pista, el tempo (97.5) y el compás se recuperan al leer",
+   "referencia": "Conversión ticks ↔ pulsos (tick = pulso × PPQ) y velocidad ↔ 0–127",
+   "porque": "Lo que se exporta desde la plataforma vuelve a entrar igual",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "smf",
+   "nombre": "estado_continuo_y_velocidad_cero",
+   "que": "El lector entiende estado continuo y note on con velocidad 0 como note off; el escritor con esas opciones produce exactamente esos bytes",
+   "referencia": "SMF 1.0: running status (se omite el byte de estado repetido) y note on de velocidad 0 = note off",
+   "porque": "Muchas DAW y teclados graban así; si no se entendiera, las notas no se apagarían al importar",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "smf",
+   "nombre": "tipo_0_y_tipo_1",
+   "que": "Dos pistas en tipo 0 dan 1 bloque MTrk con todas las notas; en tipo 1 dan 3 bloques (director + 2) y al leer quedan las 2 pistas con nombre",
+   "referencia": "SMF tipo 0 (una pista) y tipo 1 (pistas simultáneas con pista de tempo)",
+   "porque": "Tipo 0 es lo más compatible; tipo 1 conserva los instrumentos separados para la mezcla en la DAW",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "smf",
+   "nombre": "ppq_960",
+   "que": "Con PPQ 960, una nota en el pulso 1.5 está en el tick 1440, que se escribe 8B 20",
+   "referencia": "tick = pulso × PPQ; 1440 en cantidad de longitud variable = 8B 20",
+   "porque": "Las DAW modernas usan 960 pulsos por negra para no perder detalle del groove",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "smf",
+   "nombre": "notas_iguales_seguidas",
+   "que": "Dos Do4 seguidos (0–1 y 1–2) se escriben con el note off antes del note on en el tick 480 y se leen como dos notas de 1 pulso",
+   "referencia": "Orden de eventos en el mismo tick: note off primero",
+   "porque": "Si el note on fuera antes, al importar se perdería una nota o quedaría colgada",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "smf",
+   "nombre": "archivos_invalidos",
+   "que": "Un archivo truncado, uno que no empieza con MThd, uno con división SMPTE, uno con estado continuo sin estado previo y uno al que le falta una pista se rechazan con un mensaje",
+   "referencia": "Validación de la estructura SMF 1.0",
+   "porque": "Un archivo dañado debe dar un aviso claro, nunca colgar ni romper la plataforma",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "instrumento",
+   "nombre": "descriptores_completos",
+   "que": "Todos los instrumentos y efectos describen sus parámetros completos: id único, nombre en español e inglés, rango válido y valor por defecto dentro del rango",
+   "referencia": "Contrato DescriptorParam de dsp.hpp: minimo < maximo, minimo ≤ porDefecto ≤ maximo; las listas de opciones tienen tantas etiquetas como valores",
+   "porque": "La web y los plugins JUCE dibujan las perillas leyendo estos datos; un descriptor mal hecho rompe la interfaz o la traducción",
+   "ok": true,
+   "comprobaciones": 8
+  },
+  {
+   "grupo": "instrumento",
+   "nombre": "fijar_limita_y_redondea",
+   "que": "Un valor fuera de rango se lleva al límite, los parámetros enteros y de opciones se redondean, un NaN vuelve al valor por defecto y un id desconocido se rechaza",
+   "referencia": "Regla de ConParametros::fijar: limitar al rango [minimo, maximo] y redondear lo que no es continuo",
+   "porque": "La automatización, el MIDI learn y los proyectos guardados pueden traer valores extraños: el motor nunca debe quedar en un estado imposible",
+   "ok": true,
+   "comprobaciones": 6
+  },
+  {
+   "grupo": "instrumento",
+   "nombre": "evento_en_la_muestra_exacta",
+   "que": "Una nota que llega en la muestra 100 de un bloque empieza a sonar exactamente ahí, ni antes ni un bloque después",
+   "referencia": "procesarConEventos parte el bloque en la posición del evento (EventoMidi::muestra)",
+   "porque": "Si las notas cayeran al principio del bloque, el ritmo se correría hasta 5 ms según el tamaño del búfer: el groove se notaría desigual",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "instrumento",
+   "nombre": "rueda_de_tono_midi",
+   "que": "El mensaje de rueda de tono a fondo (valor 16383) sube exactamente el rango configurado: La4 con +2 semitonos suena a 493,88 Hz; en el centro (8192) no cambia",
+   "referencia": "MIDI 1.0: pitch bend de 14 bits con centro 8192; 440 · 2^(2/12) = 493,883 Hz",
+   "porque": "La rueda de tono se usa para los bends de guitarra y los slides del 808: tiene que llegar justo a la nota",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "instrumento",
+   "nombre": "tamano_de_bloque_indiferente",
+   "que": "El sinte (con ruido, unísono y LFO) y el sampler dan exactamente las mismas muestras si se procesan en un bloque, en bloques de 7 o de a una muestra",
+   "referencia": "Construcción: el estado avanza muestra a muestra; cada voz tiene su propio generador PCG32, así el orden de las voces no cambia el ruido",
+   "porque": "La web usa bloques de 128, los plugins los que ponga la DAW y la exportación otros: el mismo proyecto debe sonar igual en todos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "la4_440",
+   "que": "La nota MIDI 69 (La4) suena a 440 Hz",
+   "referencia": "Afinación estándar ISO 16: La4 = 440 Hz; medida por cruces por cero interpolados durante 0,9 s",
+   "porque": "Si el sinte no está afinado, no combina con samples, con otros instrumentos ni con una voz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "octava_y_quinta",
+   "que": "Subir una octava el oscilador duplica la frecuencia (880 Hz) y subir 7 semitonos da la quinta justa temperada (659,26 Hz)",
+   "referencia": "Temperamento igual: f = 440 · 2^(n/12); 2^(7/12) · 440 = 659,255 Hz",
+   "porque": "Las perillas de octava y semitono se usan para engordar sonidos con quintas y octavas: deben dar intervalos exactos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "polyblep_sierra_sin_alias",
+   "que": "La sierra con polyBLEP tiene al menos 12 dB menos de alias que la sierra ingenua (a 2489 Hz, Re#7, muestreando a 48 kHz) y su alias queda por debajo de −25 dB",
+   "referencia": "Välimäki y Huovilainen (2007): el residuo polinómico de 2 muestras atenúa el alias; energía fuera de los armónicos k·f medida con FFT de 65 536 puntos y ventana Blackman-Harris",
+   "porque": "El alias suena como notas metálicas que no pertenecen a la nota tocada; en los agudos de un lead se oye muchísimo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "polyblep_cuadrada_y_triangulo",
+   "que": "La cuadrada (polyBLEP) y el triángulo (polyBLAMP) también tienen mucho menos alias que sus versiones ingenuas",
+   "referencia": "Misma medición que la sierra; el triángulo se corrige en sus quiebres con la integral del BLEP (Esqueda, Välimäki y Bilbao, 2016)",
+   "porque": "Todas las formas de onda del sinte deben sonar limpias en cualquier registro",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "adsr_tiempos",
+   "que": "La envolvente llega a 1 al terminar el ataque (10 ms = 480 muestras), baja al sostenido al terminar el decaimiento (50 ms) y llega a 0 al terminar la liberación (100 ms, desde 1)",
+   "referencia": "Envolvente de EarLevel Engineering (N. Redmon): curva exponencial con objetivo más allá de la meta, que alcanza la meta en el tiempo exacto; tolerancia ±1 muestra",
+   "porque": "Los tiempos de la envolvente son lo que convierte un sonido en pluck, pad o bajo: lo que dice la perilla tiene que ser lo que suena",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "voz_se_libera",
+   "que": "Al soltar la tecla, la voz sigue sonando durante la liberación y después queda libre y en silencio absoluto",
+   "referencia": "Liberación de 0,1 s: a los 50 ms aún hay sonido; a los 150 ms vocesActivas() = 0 y las muestras son exactamente 0",
+   "porque": "Las voces que no se liberan gastan CPU y terminan robando notas; una cola que no llega a cero deja ruido de fondo en la mezcla",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "svf_menos_3db_en_el_corte",
+   "que": "El filtro pasa bajos de 12 dB/oct (SVF) con resonancia 0 atenúa 3 dB justo en la frecuencia de corte, deja pasar los graves y baja unos 40 dB una década arriba",
+   "referencia": "Pasa bajos de 2.º orden con Q = 1/√2 (Butterworth): |H(fc)| = −3,01 dB; SVF trapezoidal de A. Simper (Cytomic, 2013) con predistorsión tan(π·fc/fs)",
+   "porque": "El corte de la perilla es el punto donde el estudiante oye que el sonido «se cierra»: debe estar donde dice",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "svf_pasa_altos_y_banda",
+   "que": "El mismo filtro en modo pasa altos también cae 3 dB en el corte, y en modo pasa banda deja el centro en 0 dB y atenúa una octava arriba",
+   "referencia": "SVF: pasa altos = x − k·v1 − v2 (|H(fc)| = −3,01 dB con Q = 1/√2); pasa banda normalizado k·v1 (0 dB en fc; con Q = 5, −17,6 dB en 2·fc)",
+   "porque": "Pasa altos y pasa banda se usan para quitar graves a un pad o para sonidos de teléfono y radio",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "escalera_24db",
+   "que": "El filtro escalera (tipo Moog) sin resonancia cae 12 dB en el corte y sigue exactamente la respuesta de cuatro polos (24 dB por octava)",
+   "referencia": "Cuatro pasa bajos de un polo con transformación bilineal predistorsionada: |H(f)| = (1 + (tan(πf/fs)/tan(πfc/fs))²)^−2; en fc da −12,04 dB",
+   "porque": "El filtro de 24 dB es el sonido clásico de los bajos ácidos y los leads analógicos: cierra mucho más rápido que el de 12 dB",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "robo_de_voz",
+   "que": "Con 8 voces, la novena y décima nota roban las voces más antiguas; si hay una voz ya soltada, se roba esa (la más suave) antes que una nota sostenida",
+   "referencia": "Regla de asignación de Sinte::notaOnPoli: libre → soltada más suave → más antigua",
+   "porque": "Robar la voz equivocada corta notas que el músico sigue tocando; robar las colas pasa casi inadvertido",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "glide_monofonico",
+   "que": "En modo monofónico con glide de 100 ms, al pasar de Do4 a Do5 la altura sube en línea recta: a los 50 ms está en Fa#4 (66) y a los 100 ms llega exacta a 72",
+   "referencia": "Glide de tiempo constante: paso = (destino − origen) / (glide · fs) semitonos por muestra",
+   "porque": "El glide hace los slides del 808 y de los leads; si llegara tarde o pasado de nota, el bajo sonaría desafinado",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "legato_no_reataca",
+   "que": "En legato una nota ligada no vuelve a disparar la envolvente (sigue en sostenido); en monofónico sí; y al soltar la nota de arriba vuelve a la que sigue pulsada",
+   "referencia": "Comportamiento clásico de los sintes monofónicos (prioridad a la última nota con pila de notas pulsadas)",
+   "porque": "El legato permite frases de bajo y lead fluidas sin ataques repetidos; volver a la nota pulsada permite trinos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "velocidad",
+   "que": "Con sensibilidad a la velocidad 1, tocar con velocidad 0,5 da la mitad de amplitud (−6,02 dB); con sensibilidad 0 da lo mismo",
+   "referencia": "Ganancia = 1 − s + s · velocidad (lineal en amplitud); 20·log10(0,5) = −6,02 dB",
+   "porque": "La dinámica de la interpretación (semana 4: «que suene humano») depende de que la velocidad cambie el volumen de forma predecible",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "pedal_de_sostenido",
+   "que": "Con el pedal (CC64) pisado, una nota soltada sigue sonando; al levantar el pedal empieza su liberación",
+   "referencia": "MIDI 1.0: CC64 ≥ 64 = pedal abajo",
+   "porque": "Los pads y las teclas se tocan con pedal; si el pedal no funcionara, los acordes se cortarían al cambiar de posición",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "lfo_vibrato",
+   "que": "Un LFO senoidal de 5 Hz con profundidad de 1 semitono hace oscilar La4 entre 415,3 Hz y 466,2 Hz",
+   "referencia": "Modulación de la altura en semitonos: 440 · 2^(±1/12) = 415,30 / 466,16 Hz; frecuencia de cada ciclo por cruces por cero",
+   "porque": "El vibrato del LFO da vida a leads y cuerdas; la profundidad debe corresponder a lo que se ve en la perilla",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "macro_brillo",
+   "que": "La macro Brillo en el centro no cambia nada; a fondo abre el filtro 3 octavas (×8) y al mínimo lo cierra 3 octavas, y el sonido se oye más brillante cuanto más se gira",
+   "referencia": "Diseño de las macros: corte efectivo = corte · 2^((Brillo − 0,5) · 6); centroide espectral de una sierra filtrada",
+   "porque": "Las cuatro macros son la primera puerta al diseño de sonido (semana 9): tienen que hacer lo que dicen y ser neutras en el centro",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "presets_por_tipo",
+   "que": "Cada preset (bajo, lead, pad, pluck, 808, supersaw, teclas) carga sin ids desconocidos y suena un acorde sin valores inválidos ni recortes, y se apaga al soltarlo",
+   "referencia": "Presets como datos (PresetInstrumento); comprobación de valores finitos, pico entre 0,01 y 1,2 y vocesActivas() = 0 al final",
+   "porque": "Los presets son el punto de partida de la semana 9 y 10; un preset roto o que satura asusta al estudiante",
+   "ok": true,
+   "comprobaciones": 9
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "bajo_808_golpe_y_afinacion",
+   "que": "El preset de 808 empieza más agudo (golpe de afinación de +12 semitonos) y se asienta en la nota tocada: Do2 = 65,41 Hz",
+   "referencia": "Envolvente de altura exponencial (τ = 40 ms); 440 · 2^((36 − 69)/12) = 65,406 Hz",
+   "porque": "El 808 del trap y el reggaetón necesita el «punch» del principio y luego una nota afinada con la tonalidad",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sinte",
+   "nombre": "unisono_estereo",
+   "que": "Con 7 voces de unísono y ancho 1 la izquierda y la derecha son distintas (sonido ancho); con ancho 0 son iguales (mono)",
+   "referencia": "Unísono repartido con ley de paneo de potencia constante y centro a ganancia 1",
+   "porque": "El supersaw y los pads anchos dependen del unísono; con ancho 0 el sonido debe seguir siendo compatible con mono",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fm",
+   "nombre": "portadora_pura",
+   "que": "Con los moduladores en 0, el sinte FM da un seno puro de 440 Hz (sus armónicos 2.º y 3.º quedan 90 dB por debajo)",
+   "referencia": "Un operador sin modulación es un seno; tabla de 4096 puntos con interpolación lineal (error < 3·10⁻⁷)",
+   "porque": "Es la base para entender la FM: sin modulación no hay armónicos; con modulación aparecen las bandas laterales",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fm",
+   "nombre": "bandas_laterales_bessel",
+   "que": "Con índice de modulación 1 y moduladora a 110 Hz, las bandas laterales de La4 tienen las amplitudes de las funciones de Bessel: J1(1)/J0(1) = 0,575 y J2(1)/J0(1) = 0,150",
+   "referencia": "J. Chowning, «The Synthesis of Complex Audio Spectra by Means of Frequency Modulation» (JAES, 1973): la banda n tiene amplitud |Jn(I)|",
+   "porque": "El nivel del modulador es el «brillo» de la FM; entender las bandas laterales es entender por qué suena a campana o a metal",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fm",
+   "nombre": "macro_brillo_es_indice",
+   "que": "La macro Brillo del FM multiplica el índice de modulación: a 0,75 el índice pasa de 1 a 2^0,75 = 1,68 y las bandas siguen a J1(1,68)/J0(1,68)",
+   "referencia": "Índice efectivo = 10 · nivel · 2^((Brillo − 0,5) · 3); funciones de Bessel",
+   "porque": "Una sola perilla para hacer la FM más opaca o más brillante es lo que un principiante necesita",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "fm",
+   "nombre": "retroalimentacion_da_armonicos",
+   "que": "Un operador solo es un seno puro; con retroalimentación sobre sí mismo aparece el 2.º armónico (sonido de sierra)",
+   "referencia": "Retroalimentación del DX7: el operador se modula con el promedio de sus dos últimas salidas",
+   "porque": "La retroalimentación es la forma rápida de pasar de un seno a un sonido de bajo FM con cuerpo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fm",
+   "nombre": "campana_inarmonica",
+   "que": "El preset de campana tiene un parcial inarmónico fuerte (2,5 veces la fundamental, por la razón 3,5) y una cola larga: a los 2 s, la mitad de su decaimiento de 4 s, sigue sonando unos 40 dB abajo",
+   "referencia": "FM con razón 1 : 3,5: bandas en |1 ± 3,5|·f, es decir 2,5·f y 4,5·f (Chowning, 1973); envolvente exponencial que cae 80 dB en el tiempo de decaimiento",
+   "porque": "Las campanas y los mallets de la semana 10 suenan «a metal» justamente por esos parciales que no son armónicos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "fm",
+   "nombre": "presets_fm",
+   "que": "Cada preset FM (piano eléctrico, campana, bajo, órgano, marimba) carga bien, suena sin valores inválidos ni recortes y se apaga",
+   "referencia": "Presets como datos; valores finitos, pico entre 0,01 y 1,2, vocesActivas() = 0 al final",
+   "porque": "La semana 10 construye un banco con campanas FM y piano eléctrico a partir de estos presets",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "mapa_general_midi",
+   "que": "Las notas de General MIDI tocan la pieza correcta (36 bombo, 38 caja, 39 palmas, 42 hi-hat cerrado, 46 abierto, 49 platillo…) y una nota sin pieza no suena",
+   "referencia": "Tabla de percusión de General MIDI nivel 1 (canal 10): 35/36 bombo, 37 aro, 38/40 caja, 39 palmas, 42/44 hi-hat, 46 abierto, 41–50 toms, 49 crash, 51 ride, 54 pandereta, 56 cencerro, 62–64 congas, 70 maracas, 75 claves",
+   "porque": "Así los patrones de batería se pueden llevar a cualquier DAW o módulo GM y suenan con las piezas correctas",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "cada_pieza_suena_y_termina",
+   "que": "Cada una de las 16 piezas suena (sin valores inválidos ni recortes) y se apaga sola antes de 6 s",
+   "referencia": "Envolventes exponenciales con T60 de la pieza × decaimiento; la pieza se desactiva bajo −80 dB",
+   "porque": "Una pieza que no termina gasta CPU para siempre; una que satura arruina la mezcla del beat",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "bombo_barrido_de_afinacion",
+   "que": "El bombo empieza agudo (más de 100 Hz en los primeros ciclos) y cae a su nota de 52 Hz; con +12 semitonos de afinación la nota final se duplica",
+   "referencia": "Bombo de la TR-808: seno con envolvente de altura exponencial (τ = 32 ms) que parte de 3,3 veces la frecuencia final",
+   "porque": "El «golpe» del bombo es ese barrido; afinar el bombo a la tonalidad del tema es una técnica básica de producción",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "caja_tono_y_ruido",
+   "que": "La caja combina un tono (cuerpo cerca de 185 Hz) con ruido brillante (más del 30 % de la energía por encima de 2 kHz)",
+   "referencia": "Caja de la TR-808: dos osciladores (185 y 330 Hz) más ruido filtrado por un pasa altos",
+   "porque": "Ajustar cuánto «cuerpo» y cuánto «chasquido» tiene la caja es parte del diseño del beat",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "palmas_en_rafagas",
+   "que": "Las palmas son varias ráfagas de ruido muy seguidas (al menos 4 picos en los primeros 45 ms, separados unos 10 ms)",
+   "referencia": "Palmas de la TR-808: el mismo ruido filtrado se dispara varias veces (simula varias personas aplaudiendo) y luego queda una cola",
+   "porque": "Esa textura es lo que distingue las palmas de una caja; sin ráfagas suenan a ruido plano",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "hihat_cerrado_ahoga_al_abierto",
+   "que": "Si suena el hi-hat abierto y se toca el cerrado, el abierto se calla enseguida (más de 40 dB menos 200 ms después)",
+   "referencia": "Grupo de exclusión (choke) del hi-hat, como en la TR-808 y en el pedal de una batería real",
+   "porque": "Sin choke, los hi-hats abiertos se amontonan y el groove pierde definición",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "decaimiento_por_pieza",
+   "que": "Con el decaimiento del tom en ×2, el tiempo que tarda en bajar 40 dB se duplica (±10 %)",
+   "referencia": "Envolvente exponencial: el T60 escala linealmente con el parámetro de decaimiento",
+   "porque": "Acortar o alargar la caída de cada pieza es la forma más rápida de adaptar un kit a un género (trap largo, house corto)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "nivel_velocidad_y_paneo",
+   "que": "El nivel de la pieza en −6 dB baja el pico a la mitad (−6,0 dB), la velocidad 0,5 también lo baja a la mitad y el paneo a la izquierda deja la derecha en silencio",
+   "referencia": "Ganancia = 10^(dB/20) · (1 − s + s·velocidad); ley de paneo de potencia constante con el centro a ganancia 1; ruido determinista (mismo PCG32 tras reiniciar)",
+   "porque": "Equilibrar el kit y panear (hi-hat un poco a un lado, toms repartidos) es la primera mezcla que hace el estudiante",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "bateria_sonido",
+   "nombre": "brillo_de_cada_pieza",
+   "que": "El hi-hat y el platillo tienen su energía en los agudos (centroide sobre 6 kHz y 5 kHz) y el bombo en los graves (centroide bajo 200 Hz)",
+   "referencia": "Centroide espectral (media de la frecuencia ponderada por la energía) de los primeros 50–200 ms",
+   "porque": "Cada pieza ocupa su lugar en el espectro: así el beat se oye claro sin pelear con el bajo",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "nota_raiz_reproduce_igual",
+   "que": "Tocando la nota raíz, el sampler devuelve la muestra original sin cambios (ataque 0, sostenido 1)",
+   "referencia": "Con paso 1 la interpolación de Hermite cae en las muestras exactas; ganancia 1 con velocidad 1",
+   "porque": "Cargar un sample y tocarlo en su nota debe sonar exactamente igual que el archivo: nada de colorear el sonido",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "cromatico_y_otra_fs",
+   "que": "La muestra de 440 Hz tocada 12 semitonos arriba suena a 880 Hz y 7 arriba a 659,26 Hz; una muestra grabada a 44,1 kHz suena a su altura en un motor a 48 kHz",
+   "referencia": "Paso de lectura = 2^((nota − raíz)/12) · fsMuestra/fsMotor",
+   "porque": "Tocar un sample en el teclado (semana 11) exige que cada tecla esté afinada, venga de donde venga el archivo",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "hermite_mejor_que_lineal",
+   "que": "Al transponer un seno de 1 kHz una quinta arriba, la interpolación cúbica de Hermite comete al menos 15 dB menos error que la lineal",
+   "referencia": "Error = salida − seno ideal en la posición fraccionaria exacta; Hermite (Catmull-Rom) de 4 puntos frente a lineal de 2",
+   "porque": "La interpolación pobre agrega un siseo y armónicos falsos al transponer samples (sobre todo en agudos)",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "bucle_con_fundido_cruzado",
+   "que": "Con bucle y fundido cruzado, una muestra de 1 s suena 3 s sin saltos en el punto del bucle; sin fundido el salto es evidente",
+   "referencia": "Bucle con fundido lineal de 20 ms antes del fin del bucle; el salto máximo entre muestras de un seno de 437 Hz y amplitud 0,5 es 2π·437/48000·0,5 = 0,029",
+   "porque": "Los bucles de pads y cuerdas sampleadas hacen clic si el punto de bucle no está suavizado",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "una_sola_vez",
+   "que": "En modo «una sola vez» la muestra suena completa aunque se suelte la tecla enseguida; en modo normal, al soltar empieza la liberación",
+   "referencia": "One-shot: se ignora el apagado de nota; normal: liberación de 50 ms",
+   "porque": "Los golpes de batería sampleados se tocan en one-shot; los instrumentos melódicos responden a la duración de la tecla",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "cortes_iguales_en_pads",
+   "que": "Con 4 cortes iguales, la nota 36 toca el primer cuarto de la muestra, la 37 el segundo… y la 40 no toca nada",
+   "referencia": "Modo chop: el corte i suena en la nota 36 + i (como los pads de una MPC); muestra de 4 tramos a 200, 300, 400 y 500 Hz",
+   "porque": "Cortar un loop y tocar cada trozo en un pad (semana 11) es la base del beatmaking con samples",
+   "ok": true,
+   "comprobaciones": 5
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "cortes_por_transitorios",
+   "que": "En modo «por ataques», una muestra con 5 golpes en 0; 0,31; 0,52; 0,90 y 1,37 s se corta en 5 trozos que empiezan a menos de 5 ms de cada golpe",
+   "referencia": "Detección de ataques por subida de energía de la derivada en tramos de 256 muestras, con posición fina al 30 % del pico",
+   "porque": "Así un loop de batería se reparte solo en sus golpes y cada pad toca uno, como en el chop automático de las DAW",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sampler",
+   "nombre": "reversa",
+   "que": "En reversa la muestra suena al revés: la salida es la muestra leída desde el final",
+   "referencia": "Paso de lectura negativo desde la última muestra",
+   "porque": "El sample al revés (platillos, voces) es un recurso clásico de transición en la semana 12 y 14",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "paneo_potencia_constante",
+   "que": "En el centro cada lado queda en −3,01 dB; a fondo a un lado, ese lado queda en 0 dB y el otro en silencio; en cualquier posición L² + R² = 1",
+   "referencia": "Ley de paneo de potencia constante (seno/coseno): L = cos θ, R = sen θ con θ = (p + 1)·π/4",
+   "porque": "Con esta ley, mover el paneo no cambia el volumen percibido del instrumento",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "eq_estante_de_graves",
+   "que": "Un estante de graves de +6 dB en 100 Hz sube los graves, deja los agudos igual y da +3 dB justo en 100 Hz; lo medido coincide con la respuesta calculada",
+   "referencia": "R. Bristow-Johnson, «Audio EQ Cookbook»: estante con pendiente S = 1, ganancia mitad (en dB) en la frecuencia del estante",
+   "porque": "El EQ de graves es la herramienta para dar cuerpo a un bombo o limpiar un pad",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "eq_campana_de_medios",
+   "que": "Una campana de +6 dB en 1 kHz con Q 1 sube exactamente 6 dB en 1 kHz y casi nada una década abajo o arriba",
+   "referencia": "«Audio EQ Cookbook»: filtro de pico con ganancia A² en f0",
+   "porque": "La campana se usa para hacer sitio a la voz o resaltar el ataque de una caja",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "eq_plano_es_transparente",
+   "que": "Con las tres bandas en 0 dB el ecualizador no toca la señal (bit a bit)",
+   "referencia": "Una banda en 0 dB se salta (H = 1 exacto)",
+   "porque": "Un canal «plano» no debe colorear: si lo hiciera, cada pista sumaría un pequeño error",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "compresor_curva_estatica",
+   "que": "Un seno de −6 dBFS con umbral −20 dB y relación 4:1 sale a −16,5 dBFS",
+   "referencia": "Curva estática: salida = T + (entrada − T)/R = −20 + 14/4 = −16,5 dB (Giannoulis, Massberg y Reiss, JAES 2012), con detector de pico",
+   "porque": "Entender umbral y relación es entender cuánto baja el compresor; el número de la perilla tiene que cumplirse",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "compresor_rodilla_suave",
+   "que": "Con rodilla de 10 dB, una señal justo en el umbral ya se comprime un poco: −20 dBFS sale a −20,94 dBFS",
+   "referencia": "Rodilla cuadrática (Giannoulis 2012): y = x + (1/R − 1)·(W/2)²/(2W) en x = T → −20 − 0,9375 dB",
+   "porque": "La rodilla suave hace la compresión menos evidente (voces, buses); la dura es más agresiva (batería)",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "compresor_tiempo_de_ataque",
+   "que": "Ante un escalón de nivel, la reducción de ganancia llega al 63,2 % de su valor final justo al pasar el tiempo de ataque (10 ms)",
+   "referencia": "Suavizado de un polo: 1 − e^(−t/τ); en t = τ vale 0,632 (Giannoulis 2012, detector suave desacoplado)",
+   "porque": "El ataque decide si el golpe de la batería pasa antes de que el compresor actúe (más pegada) o no",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "compresor_bajo_el_umbral_no_actua",
+   "que": "Una señal por debajo del umbral pasa por el compresor sin ningún cambio (bit a bit)",
+   "referencia": "Curva estática: si entrada < T, salida = entrada (reducción 0 dB, ganancia 10⁰ = 1)",
+   "porque": "Un compresor que toca la señal sin necesidad colorea la mezcla",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "compresor_sidechain",
+   "que": "Con sidechain, el compresor baja el canal cuando suena la señal externa (el bombo) y lo deja intacto cuando la externa calla, aunque el canal mismo esté sobre el umbral",
+   "referencia": "Detector alimentado por la cadena lateral (scL/scR); umbral −30 dB, relación 10:1",
+   "porque": "El «bombeo» del sidechain (bajo o pad que respiran con el bombo) es una técnica central de la semana 15",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "mudo_solo_y_envios",
+   "que": "Un canal en mudo da silencio; la regla de solo deja sonar solo los canales en solo; el envío A en 0,5 suma la mitad de la salida al bus A y el envío B en 0 no suma nada",
+   "referencia": "Reglas de una mesa de mezcla: mudo, solo (exclusivo en escucha) y envíos post-fader",
+   "porque": "Mudo y solo son lo que más se usa al mezclar; los envíos llevan las pistas a la reverb y al delay compartidos",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "reverb_cola_y_estereo",
+   "que": "La reverb tiene una cola que dura más con más tamaño (tiempo de reverberación mayor), es estéreo (izquierda y derecha poco correlacionadas) y respeta el pre-retardo",
+   "referencia": "Freeverb (Jezar): 8 peines + 4 pasa todo por canal; RT60 estimado con la integral de Schroeder (T20 × 3); correlación de las colas",
+   "porque": "La reverb da profundidad; su tamaño y su ancho son las dos decisiones que el estudiante toma primero",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "delay_figuras_al_tempo",
+   "que": "A 120 BPM y 48 kHz el eco de corchea llega en la muestra 12 000, el de corchea con puntillo en la 18 000 y el de corchea de tresillo en la 8000; a 90 BPM la negra llega en la 32 000",
+   "referencia": "Tiempo = pulsos · 60/tempo · fs: corchea = 0,5 pulsos → 0,25 s; con puntillo ×1,5; tresillo ×2/3",
+   "porque": "Un delay que no cae en el tempo ensucia el ritmo; el sincronizado hace que las repeticiones sean parte del groove",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "delay_retroalimentacion",
+   "que": "Con realimentación 0,5 cada repetición queda 6,02 dB por debajo de la anterior",
+   "referencia": "Lazo de realimentación lineal: eco n = g^(n−1) · eco 1; 20·log10(0,5) = −6,02 dB (filtros apagados en sus extremos)",
+   "porque": "La perilla de repeticiones decide cuántos ecos se oyen antes de desaparecer",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "delay_ping_pong",
+   "que": "En ping-pong el primer eco sale solo por la izquierda, el segundo solo por la derecha y el tercero otra vez por la izquierda",
+   "referencia": "Dos líneas cruzadas: la entrada (en mono) entra a la izquierda; la izquierda alimenta a la derecha y la derecha a la izquierda",
+   "porque": "El ping-pong abre la mezcla en estéreo sin ocupar el centro, donde están la voz y el bajo",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "limitador_nunca_pasa_el_techo",
+   "que": "El limitador con techo de −1 dBFS nunca deja salir una muestra por encima de −1 dBFS, aunque entren picos de +6 dBFS y golpes sueltos",
+   "referencia": "Limitador con anticipación: mínimo deslizante de la ganancia pedida + media móvil de la misma longitud, así la rampa termina justo en el pico",
+   "porque": "El máster que se exporta no puede recortar: un pico sobre 0 dBFS distorsiona en cualquier reproductor",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "mezcla",
+   "nombre": "limitador_transparente_y_latencia",
+   "que": "Bajo el techo, el limitador solo retrasa la señal 5 ms (240 muestras a 48 kHz) sin cambiarla",
+   "referencia": "Ganancia exactamente 1 cuando ninguna muestra pide reducción; latencia = anticipación",
+   "porque": "La DAW compensa la latencia que el limitador informa; si además coloreara una señal que no necesita limitar, empeoraría la mezcla",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ponderacion_k_48k",
+   "que": "Los filtros de ponderación K calculados por transformación bilineal reproducen los coeficientes publicados para 48 kHz, y su ganancia en 997 Hz es +0,691 dB",
+   "referencia": "ITU-R BS.1770-4, tablas 1 y 2 (coeficientes a 48 kHz) y la constante −0,691 de la fórmula de sonoridad, que compensa esa ganancia",
+   "porque": "La ponderación K imita cómo oímos (menos graves, un poco más de agudos): es la base de todos los medidores LUFS",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ponderacion_k_otras_fs",
+   "que": "A 44,1 kHz y 96 kHz los filtros derivados tienen la misma respuesta que a 48 kHz (±0,05 dB entre 50 Hz y 8 kHz)",
+   "referencia": "Mismo prototipo analógico transformado con predistorsión a cada frecuencia de muestreo",
+   "porque": "Se puede medir la sonoridad de un proyecto a 44,1 kHz (CD, streaming) con el mismo resultado que a 48 kHz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso1",
+   "que": "Un seno de 1 kHz a −23 dBFS en los dos canales mide −23,0 LUFS (momentánea, corto plazo e integrada)",
+   "referencia": "EBU Tech 3341, caso de prueba 1: resultado esperado −23,0 ±0,1 LUFS",
+   "porque": "−23 LUFS es la referencia de EBU R128; si el medidor no da esto con la señal de prueba, ningún número que muestre es confiable",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso2",
+   "que": "El mismo seno a −33 dBFS mide −33,0 LUFS",
+   "referencia": "EBU Tech 3341, caso de prueba 2: −33,0 ±0,1 LUFS",
+   "porque": "Comprueba que la escala es lineal en dB: 10 dB menos de señal son 10 LU menos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso3_puerta_relativa",
+   "que": "10 s a −36 dBFS, 60 s a −23 dBFS y 10 s a −36 dBFS dan −23,0 LUFS integrados: la puerta relativa descarta los tramos suaves",
+   "referencia": "EBU Tech 3341, caso 3; BS.1770-4: puerta relativa 10 LU por debajo de la sonoridad con puerta absoluta",
+   "porque": "Las partes suaves (intros, silencios) no deben bajar la sonoridad del tema completo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso4_puerta_absoluta",
+   "que": "−72, −36, −23, −36 y −72 dBFS (10, 10, 60, 10 y 10 s) dan −23,0 LUFS: la puerta absoluta de −70 LUFS ignora lo casi inaudible",
+   "referencia": "EBU Tech 3341, caso 4; BS.1770-4: puerta absoluta en −70 LUFS",
+   "porque": "Los silencios y el ruido de fondo no cuentan para la sonoridad de un tema",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ebu3341_caso5",
+   "que": "20 s a −26 dBFS, 20,1 s a −20 dBFS y 20 s a −26 dBFS dan −23,0 LUFS (aquí la puerta relativa no descarta nada)",
+   "referencia": "EBU Tech 3341, caso 5: la integrada es el promedio de energía, no de dB",
+   "porque": "Muestra que la sonoridad integrada promedia la energía: un tramo fuerte pesa más que uno suave de la misma duración",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "un_canal_a_0dbfs",
+   "que": "Un seno de 997 Hz a 0 dBFS solo en el canal izquierdo mide −3,01 LUFS",
+   "referencia": "ITU-R BS.1770-4: un seno de 1 kHz a 0 dBFS en el canal izquierdo, central o derecho da −3,01 LKFS",
+   "porque": "Confirma la suma de canales: una pista panoramizada a un lado pesa la mitad de energía que la misma en los dos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "caso1_a_44100",
+   "que": "El caso 1 de EBU (seno de 1 kHz a −23 dBFS) también da −23,0 LUFS a 44,1 kHz",
+   "referencia": "EBU Tech 3341, caso 1, con los filtros derivados para 44,1 kHz",
+   "porque": "Muchos proyectos y casi todo el streaming están a 44,1 kHz",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "pico_real",
+   "que": "Un seno de fs/4 con fase de 45° tiene picos de muestra de −3,01 dBFS pero su pico real (entre muestras) es 0 dBTP; el medidor lo detecta",
+   "referencia": "ITU-R BS.1770-4, anexo 2: pico real por sobremuestreo ×4; la señal pasa por 0,7071 en las muestras y por 1 en los puntos intermedios",
+   "porque": "Un máster puede no recortar en las muestras y aun así distorsionar al convertirse a analógico o a MP3: por eso se mide el pico real",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "ventanas_momentanea_y_corto_plazo",
+   "que": "Tras un silencio, un seno de −23 dBFS hace que la momentánea llegue a −23 LUFS a los 400 ms (a los 200 ms marca −26, la mitad de energía) y el corto plazo a los 400 ms marca −31,8 (400 ms de 3 s)",
+   "referencia": "EBU R128: ventana momentánea de 400 ms y de corto plazo de 3 s, rectangulares; 10·log10(0,5) = −3,01 y 10·log10(0,4/3) = −8,75",
+   "porque": "Saber cuánto tarda cada lectura en reaccionar evita interpretar mal el medidor durante una mezcla",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "sonoridad",
+   "nombre": "silencio",
+   "que": "Con silencio absoluto el medidor informa «sin señal» (−∞) en lugar de un número",
+   "referencia": "Puerta absoluta de −70 LUFS: ningún bloque la supera",
+   "porque": "Evita mostrar valores absurdos o dividir por cero cuando la pista está muda",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "fft_igual_a_dft",
+   "que": "La FFT da los mismos valores que la transformada discreta calculada a mano, y la inversa devuelve la señal original",
+   "referencia": "Definición de la DFT: X[k] = Σ x[n]·e^(−2πikn/N); algoritmo de Cooley y Tukey de base 2",
+   "porque": "Todo el análisis (acordes, ataques, batería) se apoya en esta FFT",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "yin_voz_sintetica",
+   "que": "YIN encuentra la altura de una voz sintetizada (6 armónicos, vibrato de ±40 cents a 5,5 Hz y ruido) en La2, La3, Mi4, La4, Mi5 y La5 con error menor de 20 cents",
+   "referencia": "A. de Cheveigné y H. Kawahara, «YIN, a fundamental frequency estimator for speech and music» (JASA, 2002); mediana de las tramas sonoras",
+   "porque": "Tararear a MIDI (semana 13) solo sirve si la nota que se canta es la nota que aparece",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "yin_fundamental_debil",
+   "que": "Aunque el segundo armónico suene el doble que la fundamental, YIN no se equivoca de octava",
+   "referencia": "YIN busca el primer mínimo de la diferencia normalizada bajo el umbral: el período verdadero, no el del armónico más fuerte",
+   "porque": "Muchas voces y silbidos tienen la fundamental débil; un error de octava arruina la melodía transcrita",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "ruido_sin_altura",
+   "que": "El ruido blanco no tiene altura: casi ninguna trama se considera sonora y no aparece ninguna nota",
+   "referencia": "Confianza = 1 − d'(τ): en el ruido la diferencia normalizada nunca baja del umbral",
+   "porque": "Si el ruido del ambiente o la respiración generaran notas, la transcripción se llenaría de basura",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "melodia_con_silencios",
+   "que": "Una melodía de 4 notas (Do4, Mi4, Sol4, Do5) de 400 ms separadas por silencios se transcribe en exactamente 4 notas con la altura exacta, inicios a menos de 30 ms y duraciones a menos de 50 ms",
+   "referencia": "Segmentación por tramas sonoras (confianza ≥ 0,6 y energía ≥ −40 dB del máximo) y mediana de 5 tramas",
+   "porque": "Es el caso típico de tararear con pausas entre notas",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "melodia_ligada",
+   "que": "Una melodía ligada sin silencios (La3, Do4, Re4, Mi4 con glissandos de 25 ms) se separa en 4 notas por los cambios de altura",
+   "referencia": "Cambio sostenido de más de 0,6 semitonos durante 20 ms respecto de la mediana de la nota en curso",
+   "porque": "Al cantar casi siempre se ligan las notas; sin esta regla todo saldría como una sola nota larga",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "ajuste_a_la_escala",
+   "que": "Con la escala de Do mayor, una nota cantada en Do#4 + 30 cents se ajusta a Re4 (la nota de la escala más cercana); en un empate se elige la de abajo",
+   "referencia": "Distancia en semitonos desde la altura medida (nota fraccionaria) a las notas permitidas por la máscara de 12 casillas",
+   "porque": "Corrige las desafinaciones al tararear sin salirse de la tonalidad del tema",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "notas_a_clip",
+   "que": "Una nota que empieza a los 0,5 s y dura 0,24 s, a 120 BPM, queda en el pulso 1 con duración 0,48; cuantizada a semicorcheas, dura 0,5 pulsos",
+   "referencia": "pulsos = segundos · tempo / 60; cuantizar = redondear inicio y fin a la rejilla",
+   "porque": "Lo tarareado tiene que caer en la rejilla del piano roll para poder producirlo",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "bateria_a_midi",
+   "que": "Un beat de la caja de ritmos (bombo y caja alternados en las negras, hi-hat en las corcheas de en medio) se transcribe golpe por golpe: 16 de 16 con la pieza correcta y a menos de 10 ms",
+   "referencia": "Ataques por flujo espectral (Dixon, DAFx 2006) y clasificación por la energía que sube en graves, medios y agudos",
+   "porque": "Pasar un loop de batería a MIDI (semana 13) permite cambiarle el sonido o el groove sin perder el ritmo",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "bombo_y_hihat_juntos",
+   "que": "Cuando bombo y hi-hat suenan a la vez, se detectan los dos golpes en el mismo instante",
+   "referencia": "Segunda pasada: un golpe clasificado como bombo que además sube tanta energía aguda como un hi-hat típico del loop (≥ 35 %) suma un hi-hat",
+   "porque": "En casi todos los géneros el hi-hat coincide con el bombo en el pulso; perderlo dejaría el patrón incompleto",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "acordes_triadas",
+   "que": "Diez tríadas mayores y menores tocadas con sonidos ricos en armónicos (con bajo y en posición abierta) se reconocen todas: C, Am, F, G, Dm, E, Bb, F#m, Ebm, B",
+   "referencia": "Cromagrama de picos espectrales y plantillas de tríadas con 6 armónicos (pesos 0,6^(h−1)); similitud del coseno (Fujishima, ICMC 1999)",
+   "porque": "Sacar los acordes de una canción (semana 13) es el primer paso para versionarla o samplearla",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "audio_a_midi",
+   "nombre": "acordes_en_el_tiempo",
+   "que": "La progresión C – G – Am – F (1,5 s cada acorde) seguida de silencio se reconoce como 4 acordes con sus cambios en el lugar correcto y el silencio como «N»",
+   "referencia": "Un cromagrama por tramo de 0,5 s; tramos seguidos con el mismo acorde se unen; tramos casi en silencio no tienen acorde",
+   "porque": "Una línea de tiempo de acordes permite reconstruir la armonía de un tema y llevarla al generador de acordes",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "wav",
+   "nombre": "pcm16_exacto_y_cabecera",
+   "que": "Un WAV estéreo de 16 bits tiene la cabecera correcta (RIFF, fmt PCM, 2 canales, 48 kHz, 4 bytes por muestra) y los valores k/32 768 vuelven exactos; lo que pasa de ±1 se recorta",
+   "referencia": "Especificación RIFF/WAVE de Microsoft (1991): tamaño RIFF = 36 + datos; PCM con signo en complemento a 2, little-endian",
+   "porque": "Exportar la mezcla (semana 15) y que cualquier DAW la abra igual",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "wav",
+   "nombre": "pcm24_media_unidad",
+   "que": "En 24 bits, cualquier valor vuelve con un error de como mucho media unidad del último bit (1/16 777 216), y los valores k/8 388 608 vuelven exactos; un archivo mono se lee como mono",
+   "referencia": "Cuantización por redondeo: |error| ≤ 0,5 LSB = 0,5/2²³",
+   "porque": "24 bits es el formato de intercambio entre estudios: la ida y vuelta no debe degradar el audio",
+   "ok": true,
+   "comprobaciones": 3
+  },
+  {
+   "grupo": "wav",
+   "nombre": "flotante32_bit_a_bit",
+   "que": "En coma flotante de 32 bits la ida y vuelta es exacta bit a bit (incluidos valores mayores que 1) y el archivo lleva formato 3 y trozo «fact»",
+   "referencia": "WAVE_FORMAT_IEEE_FLOAT (3); los formatos no PCM llevan fmt de 18 bytes y trozo fact",
+   "porque": "El formato flotante guarda stems sin recortar aunque pasen de 0 dBFS",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "wav",
+   "nombre": "lectura_pcm32_y_8_bits",
+   "que": "Se leen bien archivos PCM de 32 bits (con signo) y de 8 bits (sin signo, centrado en 128)",
+   "referencia": "Especificación WAVE: 8 bits es sin signo con el cero en 128; 16, 24 y 32 bits con signo",
+   "porque": "Los samples que llegan de internet o de equipos viejos vienen en muchos formatos",
+   "ok": true,
+   "comprobaciones": 2
+  },
+  {
+   "grupo": "wav",
+   "nombre": "extensible_y_trozos_extra",
+   "que": "Se lee un WAV con WAVE_FORMAT_EXTENSIBLE (como los que exportan las DAW) y con un trozo LIST de tamaño impar antes de los datos",
+   "referencia": "Especificación WAVEFORMATEXTENSIBLE (formato 0xFFFE, subformato en el GUID) y regla RIFF de relleno a tamaño par",
+   "porque": "Los archivos de Ableton, REAPER o Logic traen estos trozos; si el lector fallara, el sampler no podría cargarlos",
+   "ok": true,
+   "comprobaciones": 1
+  },
+  {
+   "grupo": "wav",
+   "nombre": "archivos_rotos",
+   "que": "Archivos dañados (demasiado cortos, que no son RIFF, sin trozo de datos) se rechazan con un mensaje, sin colgarse; un archivo cortado a la mitad devuelve lo que se pudo leer",
+   "referencia": "Lectura defensiva: cada tamaño se compara con lo que queda del archivo",
+   "porque": "Un archivo arrastrado por error no debe tumbar la plataforma ni el plugin",
+   "ok": true,
+   "comprobaciones": 4
+  },
+  {
+   "grupo": "wav",
+   "nombre": "tramado_tpdf",
+   "que": "Con tramado TPDF, el error de cuantizar a 16 bits queda dentro de ±1,5 LSB con media cero, y un seno de −100 dBFS (más chico que 1 LSB) sobrevive en lugar de desaparecer",
+   "referencia": "Tramado de densidad triangular de ±1 LSB (Vanderkooy y Lipshitz, JAES 1984; Wannamaker): el error queda independiente de la señal",
+   "porque": "Al exportar a 16 bits (CD) sin tramado, los finales de las reverbs y los fundidos se convierten en distorsión o silencio",
+   "ok": true,
+   "comprobaciones": 3
+  }
+ ]
+}
