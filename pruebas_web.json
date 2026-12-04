@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-01T10:53:04.329Z",
- "total": 108,
+ "fecha": "2026-12-04T05:38:52.411Z",
+ "total": 109,
  "fallos": 0,
  "pruebas": [
   {
@@ -901,6 +901,15 @@
    "referencia": "PRESETS_CURSO de nucleo/include/pm/presets_curso.hpp (función pm_presets) frente a PRESETS y KITS de src/herramientas/sinte/presets.ts || PRESETS_CURSO in nucleo/include/pm/presets_curso.hpp (pm_presets function) versus PRESETS and KITS in src/herramientas/sinte/presets.ts",
    "es": "Cada preset del sinte y cada kit que la web ofrece en sus menús (y que nombran las unidades) tiene un sonido detrás en C++: un preset del núcleo por alias (pad → pad_calido, campana → campana FM) o datos propios (cuerdas, guitarra, kit pop, kit acústico). Si faltara uno, ese menú sonaría con el sonido por defecto.",
    "en": "Every synth preset and drum kit the web offers in its menus (and that the units name) has a sound behind it in C++: a core preset by alias (pad → pad_calido, campana → FM bell) or its own data (strings, guitar, pop kit, acoustic kit). If one were missing, that menu would play the default sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/narracion.test.ts",
+   "titulo_es": "cada explicación en inglés tiene su clip de voz y dura lo que se tarda en leerla",
+   "titulo_en": "Every English explanation has its voice clip, as long as it takes to read it",
+   "referencia": "plataformas.py (TSPM_Narracion_voz_profesor_EN): un clip por texto, clave FNV-1a; ritmo de lectura en voz alta, 8 a 24 caracteres por segundo || plataformas.py (TSPM_Narracion_voz_profesor_EN): one clip per text, FNV-1a key; reading-aloud pace, 8 to 24 characters per second",
+   "es": "La explicación busca la voz por la huella de su texto. Si alguien cambia una frase y no genera el clip nuevo, ese paso queda mudo; esta prueba lo avisa. También revisa que la duración corresponda al largo del texto: un clip cortado o con un silencio largo se sale de 5 a 28 caracteres por segundo (margen amplio porque números y fórmulas se leen con más palabras de las que se escriben).",
+   "en": "The explanation finds its voice by the fingerprint of its text. If someone edits a sentence without generating the new clip, that step goes silent; this test reports it. It also checks that the length matches the text: a truncated clip or one with a long silence falls outside 5 to 28 characters per second (a wide margin, because numbers and formulas are read with more words than they are written with).",
    "ok": true
   },
   {
