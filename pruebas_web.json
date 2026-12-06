@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-05T19:57:15.142Z",
- "total": 109,
+ "fecha": "2026-12-06T17:13:03.357Z",
+ "total": 120,
  "fallos": 0,
  "pruebas": [
   {
@@ -901,6 +901,105 @@
    "referencia": "PRESETS_CURSO de nucleo/include/pm/presets_curso.hpp (función pm_presets) frente a PRESETS y KITS de src/herramientas/sinte/presets.ts || PRESETS_CURSO in nucleo/include/pm/presets_curso.hpp (pm_presets function) versus PRESETS and KITS in src/herramientas/sinte/presets.ts",
    "es": "Cada preset del sinte y cada kit que la web ofrece en sus menús (y que nombran las unidades) tiene un sonido detrás en C++: un preset del núcleo por alias (pad → pad_calido, campana → campana FM) o datos propios (cuerdas, guitarra, kit pop, kit acústico). Si faltara uno, ese menú sonaría con el sonido por defecto.",
    "en": "Every synth preset and drum kit the web offers in its menus (and that the units name) has a sound behind it in C++: a core preset by alias (pad → pad_calido, campana → FM bell) or its own data (strings, guitar, pop kit, acoustic kit). If one were missing, that menu would play the default sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "una tecla soltada antes de que arranque el audio no queda sonando",
+   "titulo_en": "A key released before audio starts does not keep sounding",
+   "referencia": "Turno (src/herramientas/comun/turno.ts) frente a un motor cuyo iniciar() tarda: orden esperado «on 60», y «off 60» a los 160 ms || Turno (src/herramientas/comun/turno.ts) against an engine whose iniciar() is slow: expected order “on 60”, then “off 60” after 160 ms",
+   "es": "El primer toque en el teclado de la pantalla crea el contexto de audio y carga el AudioWorklet; en un teléfono eso tarda más que el toque. Antes, «soltar» llegaba cuando el motor todavía no existía y se perdía, y luego llegaba «tocar»: la nota quedaba pegada para siempre (con un pad o un bucle del sampler, sin fin). Ahora la nota suena corta y se apaga sola. Con el motor ya arrancado, soltar apaga al instante.",
+   "en": "The first tap on the on-screen keyboard creates the audio context and loads the AudioWorklet; on a phone that takes longer than the tap. Before, “release” arrived when the engine did not exist yet and was lost, and then “play” arrived: the note hung forever (endlessly with a pad or a sampler loop). Now the note sounds briefly and turns itself off. Once the engine is running, releasing turns the note off at once.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "dos toques en «Reproducir» arrancan una vez; «Parar» o salir de la página mientras carga no dejan música sonando",
+   "titulo_en": "Two taps on Play start once; Stop or leaving the page while loading leaves no music playing",
+   "referencia": "Turno.tocar/parar/cerrar con iniciar() pendiente: una sola orden «tocar» por arranque, ninguna tras parar() o cerrar() || Turno.tocar/parar/cerrar with iniciar() pending: a single “tocar” per start, none after parar() or cerrar()",
+   "es": "Mientras el motor carga, el botón todavía dice «Reproducir» y es natural tocarlo otra vez: antes cada toque dejaba un arranque en cola. Peor: si el estudiante tocaba «Parar» o cambiaba de página antes de que terminara de cargar, la música empezaba después, en una página donde la herramienta ya no estaba, encima de lo siguiente que hiciera sonar. Los ecos programados de «Efectos MIDI» seguían igual. Ahora cada arranque lleva un número de orden y la herramienta cerrada no hace sonar nada.",
+   "en": "While the engine loads the button still says “Play” and tapping it again is natural: before, every tap queued a start. Worse: if the student tapped “Stop” or changed page before loading finished, the music started afterwards, on a page where the tool was gone, on top of whatever played next. The scheduled echoes of “MIDI effects” did the same. Now every start carries an order number and a closed tool makes no sound.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "con varios dedos, cada dedo apaga su nota (también si el sistema cancela el toque)",
+   "titulo_en": "With several fingers, each finger turns off its own note (also when the system cancels the touch)",
+   "referencia": "VocesPorPuntero (turno.ts): una nota por pointerId, con cuenta por nota; secuencia dedo 1 baja en Do, dedo 2 baja en Mi, dedo 1 sube || VocesPorPuntero (turno.ts): one note per pointerId, counted per note; sequence finger 1 down on C, finger 2 down on E, finger 1 up",
+   "es": "El teclado de la pantalla recordaba una sola «tecla pulsada». Con dos dedos, el segundo reemplazaba al primero y, al levantar el primero, su nota ya no se apagaba: quedaba sonando debajo de todo lo demás. Tampoco se apagaba si iOS cancelaba el toque (pointercancel: un gesto del sistema, una llamada). Ahora cada dedo lleva su nota, deslizar pasa de una tecla a la otra sin dejar la anterior, dos dedos en la misma tecla la apagan cuando sube el último, y al ocultarse el teclado se apaga todo.",
+   "en": "The on-screen keyboard remembered a single “pressed key”. With two fingers, the second replaced the first and, when the first lifted, its note was never turned off: it kept sounding underneath everything else. It was not turned off either when iOS cancelled the touch (pointercancel: a system gesture, a call). Now each finger carries its note, sliding moves from one key to the next without leaving the previous one on, two fingers on the same key turn it off when the last one lifts, and when the keyboard goes away everything is turned off.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el AudioWorklet calla una nota en vivo con «parar» (lo que se manda al ocultar la página)",
+   "titulo_en": "The AudioWorklet silences a live note on “stop” (what is sent when the page is hidden)",
+   "referencia": "public/procesador.js con nucleo.wasm en Node: nota encendida sin apagar, mensaje {tipo:\"parar\"}; después de 0,2 s la salida es exactamente 0 || public/procesador.js with nucleo.wasm in Node: a note turned on and never off, message {tipo:\"parar\"}; after 0.2 s the output is exactly 0",
+   "es": "Al bloquear el teléfono, cambiar de aplicación o de pestaña, el motor manda «parar» (y luego suspende el contexto): Chrome en Android deja sonar WebAudio en segundo plano. Esta prueba mantiene una nota del sinte sin soltarla, manda «parar» y comprueba que la salida baja a cero: ni el transporte ni una nota sostenida sobreviven.",
+   "en": "When the phone is locked or the student switches app or tab, the engine sends “stop” (and then suspends the context): Chrome on Android keeps WebAudio playing in the background. This test holds a synth note without releasing it, sends “stop” and checks the output drops to zero: neither the transport nor a held note survives.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "la escena sonora de la explicación espera a la voz aunque el clip cargue despacio",
+   "titulo_en": "The explanation's sound scene waits for the voice even when the clip loads slowly",
+   "referencia": "relojDeVoz (src/ui/narracion.ts): «cargando» detiene el reloj en el segundo donde iba; «sonando» sigue al clip; «fin», «fallo» y «no» lo dejan correr solo || relojDeVoz (src/ui/narracion.ts): “loading” holds the clock where it was; “playing” follows the clip; “ended”, “failed” and “none” let it run free",
+   "es": "En inglés, el profesor habla y la escena suena medio segundo después de que termina. El reloj contaba desde el toque en «Reproducir», no desde que la voz empezaba de verdad: con la red de un teléfono el clip arrancaba dos o tres segundos tarde y la escena sonaba encima de la voz. Ahora, mientras el clip carga, el reloj espera; mientras suena, el reloj es el del clip; y si el clip falla, la explicación sigue sin voz en vez de quedarse detenida.",
+   "en": "In English the professor speaks and the scene plays half a second after he finishes. The clock counted from the tap on “Play”, not from when the voice actually started: on a phone's network the clip started two or three seconds late and the scene played on top of the voice. Now, while the clip loads the clock waits; while it plays the clock is the clip's; and if the clip fails the explanation goes on without voice instead of freezing.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "en una pantalla angosta el teclado muestra menos teclas, anchas, desde la octava elegida",
+   "titulo_en": "On a narrow screen the keyboard shows fewer, wider keys from the chosen octave",
+   "referencia": "ventanaTeclado (turno.ts): teclas blancas de al menos 26 px; Do3–Do6 (22 blancas) en 340 px y en 1000 px || ventanaTeclado (turno.ts): white keys at least 26 px wide; C3–C6 (22 white keys) in 340 px and in 1000 px",
+   "es": "El teclado de las herramientas va de Do3 a Do6: 22 teclas blancas. En un teléfono de 375 px cada una medía 15 px, menos que la yema de un dedo, y se tocaban dos a la vez o la vecina. Ahora caben las que caben con un ancho tocable, empezando en el Do de la octava elegida, y ◀ ▶ mueven el tramo; en una pantalla ancha se ve todo como antes. El tramo nunca se sale del teclado ni termina en media tecla negra.",
+   "en": "The tools' keyboard goes from C3 to C6: 22 white keys. On a 375 px phone each one was 15 px wide, less than a fingertip, so two keys or the neighbor got hit. Now as many keys as fit at a tappable width are shown, starting at the C of the chosen octave, and ◀ ▶ move the range; on a wide screen everything shows as before. The range never leaves the keyboard or ends on half a black key.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "un archivo MIDI dañado, cortado o que no es MIDI da un mensaje y nunca cuelga la página",
+   "titulo_en": "A damaged, truncated or non-MIDI file gives a message and never hangs the page",
+   "referencia": "leerSmf (src/musica/smf.ts) con un .mid escrito por escribirSmf, el mismo cortado en cada byte, con el largo de pista puesto en 0xFFFFFFFF, con división SMPTE, y con bytes al azar || leerSmf (src/musica/smf.ts) with a .mid written by escribirSmf, the same file cut at every byte, with the track length set to 0xFFFFFFFF, with SMPTE division, and with random bytes",
+   "es": "«Importar MIDI» leía el archivo sin protección: si no era un MIDI no decía nada, y si el largo de una pista venía dañado el lector recorría hasta 4 mil millones de posiciones con la página congelada. En un teléfono es fácil elegir el archivo equivocado (la aplicación Archivos muestra todo). Ahora cada largo se limita al tamaño real, el tempo queda entre 40 y 220, y cada caso tiene su mensaje en los dos idiomas.",
+   "en": "“Import MIDI” read the file unprotected: if it was not MIDI it said nothing, and if a track length was damaged the reader walked up to 4 billion positions with the page frozen. On a phone it is easy to pick the wrong file (the Files app shows everything). Now every length is limited to the real size, the tempo stays between 40 and 220, and each case has its message in both languages.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "los archivos se eligen por extensión y por tipo, y cada fallo tiene su mensaje en los dos idiomas",
+   "titulo_en": "Files are chosen by extension and by type, and every failure has its message in both languages",
+   "referencia": "archivos.ts: accept con tipos MIME y extensiones; leerArchivo rechaza por tamaño (25 MB), nunca por file.type; el motor rechaza más de 120 s || archivos.ts: accept with MIME types and extensions; leerArchivo rejects by size (25 MB), never by file.type; the engine rejects more than 120 s",
+   "es": "«Cargar audio» pedía solo audio/*: en la aplicación Archivos de iOS muchos .wav y .m4a salían en gris. Un archivo que no se podía decodificar no daba ningún mensaje (parecía que el botón no hacía nada), elegir el mismo archivo otra vez no hacía nada, y una canción entera podía agotar la memoria del teléfono al decodificarla. Ahora la lista lleva extensiones y tipos, un archivo sin tipo (lo normal en iOS) se acepta y se decide al decodificar, hay límite de tamaño y de duración, y cada caso se explica.",
+   "en": "“Load audio” asked only for audio/*: in the iOS Files app many .wav and .m4a files were greyed out. A file that could not be decoded gave no message (the button seemed to do nothing), choosing the same file again did nothing, and a whole song could exhaust the phone's memory when decoded. Now the list carries extensions and types, a file with no type (normal on iOS) is accepted and decided on decoding, there are size and duration limits, and every case is explained.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "sin Web MIDI (iPhone, iPad, Safari) se explica y se ofrece la pantalla; el piano roll se puede desplazar y borrar con el dedo",
+   "titulo_en": "Without Web MIDI (iPhone, iPad, Safari) it is explained and the screen is offered; the piano roll can be scrolled and notes deleted by finger",
+   "referencia": "HTML que producen EstadoEntrada, Teclado y PianoRoll (react-dom/server) con y sin navigator.requestMIDIAccess || HTML produced by EstadoEntrada, Teclado and PianoRoll (react-dom/server) with and without navigator.requestMIDIAccess",
+   "es": "En iPhone y iPad ningún navegador tiene Web MIDI. Antes aparecía el botón «Conectar teclado MIDI» y, al tocarlo, un mensaje que mandaba a usar «Chrome o Edge, o el teclado del computador»: nada de eso existe en un teléfono. Ahora, donde no hay Web MIDI no hay botón y se dice qué usar: el teclado y los pads de la pantalla o el piano roll. El piano roll editable tenía todo el dibujo con touch-action: none: con el dedo no se podía desplazar para llegar a los compases que no caben en la pantalla, ni borrar una nota (doble clic, clic derecho o Supr). Ahora tiene «Mover la vista» y «Borrar la nota elegida», y el de solo lectura deja pasar el desplazamiento.",
+   "en": "On iPhone and iPad no browser has Web MIDI. Before, the “Connect MIDI keyboard” button showed up and tapping it gave a message telling you to use “Chrome or Edge, or the computer keyboard”: none of which exists on a phone. Now, where there is no Web MIDI there is no button and it says what to use: the on-screen keyboard and pads, or the piano roll. The editable piano roll had touch-action: none over the whole drawing: a finger could not scroll it to reach the bars that do not fit on screen, nor delete a note (double click, right click or Del). Now it has “Move the view” and “Delete the selected note”, and the read-only one lets scrolling through.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "las 19 herramientas se dibujan con el teclado, los pads y los botones de archivo para pantalla táctil",
+   "titulo_en": "All 19 tools render with the keyboard, pads and file buttons for touch screens",
+   "referencia": "HTML de cada herramienta con su estado de demostración (ESTADO_DEMO, react-dom/server), con matchMedia diciendo «pantalla táctil» || HTML of each tool with its demo state (ESTADO_DEMO, react-dom/server), with matchMedia answering “touch screen”",
+   "es": "Dibuja cada herramienta como la vería un teléfono y revisa lo que un estudiante necesita allí: el estudio y el lanzador de clips traen el teclado de la pantalla (antes solo se podía grabar con teclado MIDI o de computador, que un teléfono no tiene); el sampler y «Tararear» tienen un botón visible para elegir el audio con extensiones en su lista; y el estudio importa MIDI por extensión y por tipo. También sirve de alarma: si un cambio rompe el dibujo de una herramienta, falla aquí.",
+   "en": "Renders each tool as a phone would see it and checks what a student needs there: the studio and the clip launcher include the on-screen keyboard (before, recording was only possible with a MIDI or computer keyboard, which a phone lacks); the sampler and “Hum to MIDI” have a visible button to choose audio with extensions in its list; and the studio imports MIDI by extension and by type. It also works as an alarm: if a change breaks a tool's rendering, it fails here.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/movil.test.ts",
+   "titulo_es": "el código fuente cumple las reglas para teléfonos: un solo contexto de audio, archivos con extensiones, toques que se cancelan",
+   "titulo_en": "The source code follows the phone rules: a single audio context, file inputs with extensions, touches that get cancelled",
+   "referencia": "Lectura de web/src (.ts y .tsx): new AudioContext / webkitAudioContext solo en motor_wasm.ts; cada <input type=\"file\"> usa ACEPTA_… y vacía su valor; quien enciende algo en onPointerDown atiende onPointerCancel; sin lookbehind en expresiones regulares || Reading web/src (.ts and .tsx): new AudioContext / webkitAudioContext only in motor_wasm.ts; every <input type=\"file\"> uses ACEPTA_… and clears its value; whoever starts something on onPointerDown handles onPointerCancel; no regex lookbehind",
+   "es": "Reglas que se rompen sin que nadie lo note en un computador: iOS permite muy pocos contextos de audio a la vez (antes «Tararear» creaba el suyo en cada grabación); un selector de archivos sin extensiones deja archivos en gris en iOS y, si no se vacía, no deja elegir el mismo archivo dos veces; un control que empieza algo al bajar el dedo y no atiende pointercancel se queda a medias cuando el sistema interrumpe el toque; y un lookbehind en una expresión regular impide que la página cargue en Safari anterior a 16.4.",
+   "en": "Rules that break unnoticed on a computer: iOS allows very few audio contexts at once (“Hum to MIDI” used to create its own on every recording); a file picker without extensions greys files out on iOS and, if not cleared, will not let you choose the same file twice; a control that starts something on finger-down and ignores pointercancel is left halfway when the system interrupts the touch; and a regex lookbehind keeps the page from loading on Safari before 16.4.",
    "ok": true
   },
   {
