@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-04T05:38:52.411Z",
+ "fecha": "2026-12-05T19:57:15.142Z",
  "total": 109,
  "fallos": 0,
  "pruebas": [
@@ -72,7 +72,7 @@
    "titulo_en": "Drums to MIDI: week 13's 95 bpm loop",
    "referencia": "el bucle de ejemplo de la unidad 13: bombo en los pasos 0, 8 y 10; caja en 4 y 12; hi-hat en corcheas || the unit 13 example loop: kick on steps 0, 8 and 10; snare on 4 and 12; hi-hat on eighths",
    "es": "El archivo loop_bateria_95.wav (sintetizado por la plataforma con ese patrón exacto) pasado por «batería a MIDI» (bateriaAMidi de C++) a 95 bpm debe dar el bombo en 0, 8 y 10, la caja en 4 y 12, y hi-hat en los contratiempos 2, 6 y 14. Es lo que corrige el ejercicio u13-e4 (caja en 4 y 12 y al menos 3 piezas).",
-   "en": "The loop_bateria_95.wav file (synthesised by the platform with that exact pattern) run through “drums to MIDI” (C++ bateriaAMidi) at 95 bpm must give the kick on 0, 8 and 10, the snare on 4 and 12, and hi-hat on the off-beats 2, 6 and 14. This is what exercise u13-e4 grades (snare on 4 and 12 and at least 3 pieces).",
+   "en": "The loop_bateria_95.wav file (synthesized by the platform with that exact pattern) run through “drums to MIDI” (C++ bateriaAMidi) at 95 bpm must give the kick on 0, 8 and 10, the snare on 4 and 12, and hi-hat on the off-beats 2, 6 and 14. This is what exercise u13-e4 grades (snare on 4 and 12 and at least 3 pieces).",
    "ok": true
   },
   {
@@ -81,7 +81,7 @@
    "titulo_en": "Chords from audio: week 13's piano progression",
    "referencia": "cromagrama de picos de la FFT comparado con plantillas de tríadas mayores y menores con armónicos (acordeDeAudio de C++) || chromagram of FFT peaks matched against major and minor triad templates with harmonics (C++ acordeDeAudio)",
    "es": "El archivo progresion_piano.wav (Am, F, C, G, un acorde por compás a 90 bpm, sintetizado con armónicos de piano) analizado cada 4 pulsos debe dar exactamente Am, F, C, G. Es el ejercicio u13-e5: sacar los acordes de una canción.",
-   "en": "The progresion_piano.wav file (Am, F, C, G, one chord per bar at 90 bpm, synthesised with piano harmonics) analysed every 4 beats must give exactly Am, F, C, G. It is exercise u13-e5: getting the chords of a song.",
+   "en": "The progresion_piano.wav file (Am, F, C, G, one chord per bar at 90 bpm, synthesized with piano harmonics) analyzed every 4 beats must give exactly Am, F, C, G. It is exercise u13-e5: getting the chords of a song.",
    "ok": true
   },
   {
@@ -204,10 +204,10 @@
   {
    "archivo": "pruebas/criterios_armonia.test.ts",
    "titulo_es": "progresion: reconoce los acordes tocados como notas (también invertidos)",
-   "titulo_en": "progresion: recognises chords played as notes (also inverted)",
+   "titulo_en": "progresion: recognizes chords played as notes (also inverted)",
    "referencia": "identificación de tríadas por sus clases de altura: La-Do-Mi = Am en cualquier inversión || triad identification by pitch classes: A-C-E = Am in any inversion",
    "es": "En el estudio los acordes pueden quedar como notas del piano roll. Los bloques La-Do-Mi, Fa-La-Do (en primera inversión: La-Do-Fa), Do-Mi-Sol y Sol-Si-Re se reconocen como Am–F–C–G aunque una inversión cambie la nota más grave. Un rasgueo (notas separadas unos milisegundos) cuenta como un solo acorde.",
-   "en": "In the studio, chords may end up as piano-roll notes. The blocks A-C-E, F-A-C (first inversion: A-C-F), C-E-G and G-B-D are recognised as Am–F–C–G even if an inversion changes the lowest note. A strum (notes a few milliseconds apart) counts as one chord.",
+   "en": "In the studio, chords may end up as piano-roll notes. The blocks A-C-E, F-A-C (first inversion: A-C-F), C-E-G and G-B-D are recognized as Am–F–C–G even if an inversion changes the lowest note. A strum (notes a few milliseconds apart) counts as one chord.",
    "ok": true
   },
   {
@@ -225,7 +225,7 @@
    "titulo_en": "arpegio: mode, octaves and rate measured on the notes",
    "referencia": "definición de los modos de un arpegiador (arriba, abajo, arriba y abajo, aleatorio) y división = tiempo entre notas || definition of arpeggiator modes (up, down, up & down, random) and rate = time between notes",
    "es": "Un Am arpegiado hacia arriba en 2 octavas (La3 a Mi5) con semicorcheas (0,25 pulsos) cumple «arriba, 2 octavas, 1/16», no cumple «abajo» ni «1/8», y no cumple «1 octava». El mismo arpegio al revés se reconoce como «abajo». Se usa cuando el arpegio quedó como notas (por ejemplo, grabado en el estudio).",
-   "en": "An Am arpeggiated upward over 2 octaves (A3 to E5) in sixteenths (0.25 beats) passes “up, 2 octaves, 1/16”, fails “down” and “1/8”, and fails “1 octave”. The same arpeggio reversed is recognised as “down”. It is used when the arpeggio ended up as notes (for example, recorded in the studio).",
+   "en": "An Am arpeggiated upward over 2 octaves (A3 to E5) in sixteenths (0.25 beats) passes “up, 2 octaves, 1/16”, fails “down” and “1/8”, and fails “1 octave”. The same arpeggio reversed is recognized as “down”. It is used when the arpeggio ended up as notes (for example, recorded in the studio).",
    "ok": true
   },
   {
@@ -351,7 +351,7 @@
    "titulo_en": "genero_bateria: the student's own variations still belong to the genre",
    "referencia": "rasgos del género, no un patrón único || genre features, not a single pattern",
    "es": "Un reggaetón con un bombo extra en el paso 15, palmas en lugar de caja y hi-hat en semicorcheas sigue teniendo bombo en las negras y dembow: debe aceptarse. Un trap con hi-hats escasos pero con redobles (rolls) también es trap. La clave de salsa escrita en dos compases (0, 6, 12 | 20, 24) también se reconoce.",
-   "en": "A reggaeton with an extra kick on step 15, clap instead of snare and sixteenth hi-hats still has kick on the beats and dembow: it must pass. A trap with sparse hi-hats but with rolls is still trap. A salsa clave written over two bars (0, 6, 12 | 20, 24) is recognised too.",
+   "en": "A reggaeton with an extra kick on step 15, clap instead of snare and sixteenth hi-hats still has kick on the beats and dembow: it must pass. A trap with sparse hi-hats but with rolls is still trap. A salsa clave written over two bars (0, 6, 12 | 20, 24) is recognized too.",
    "ok": true
   },
   {
@@ -360,7 +360,7 @@
    "titulo_en": "genero_bateria: no pattern, no genre",
    "referencia": "estado vacío || empty state",
    "es": "Si el estudiante no programó nada, la corrección no puede reconocer ningún género y lo dice con un mensaje claro en vez de fallar en silencio.",
-   "en": "If the student programmed nothing, grading cannot recognise any genre and says so with a clear message instead of failing silently.",
+   "en": "If the student programmed nothing, grading cannot recognize any genre and says so with a clear message instead of failing silently.",
    "ok": true
   },
   {
@@ -441,7 +441,7 @@
    "titulo_en": "no_cuantizado: a humanised clip moves off the grid",
    "referencia": "desvío medio absoluto respecto de la semicorchea más cercana || mean absolute offset from the nearest sixteenth",
    "es": "Un clip perfectamente cuantizado tiene desvío medio 0 y no cumple «suena humano» con un mínimo de 0,01 pulsos. El mismo clip con desvíos de ±0,02 pulsos (como un baterista real, unos 10 ms a 120 bpm) sí cumple. Comprueba la semana 4: la diferencia entre «robot» y «con groove».",
-   "en": "A perfectly quantised clip has a mean offset of 0 and fails “sounds human” with a 0.01-beat minimum. The same clip with ±0.02-beat offsets (like a real drummer, about 10 ms at 120 bpm) passes. It checks week 4: the difference between “robot” and “with groove”.",
+   "en": "A perfectly quantized clip has a mean offset of 0 and fails “sounds human” with a 0.01-beat minimum. The same clip with ±0.02-beat offsets (like a real drummer, about 10 ms at 120 bpm) passes. It checks week 4: the difference between “robot” and “with groove”.",
    "ok": true
   },
   {
@@ -474,10 +474,10 @@
   {
    "archivo": "pruebas/criterios_notas.test.ts",
    "titulo_es": "motivo_repetido: el gancho se reconoce aunque esté transportado",
-   "titulo_en": "motivo_repetido: the hook is recognised even when transposed",
+   "titulo_en": "motivo_repetido: the hook is recognized even when transposed",
    "referencia": "motivo = 3 notas con los mismos intervalos y el mismo ritmo (secuencia melódica) || motif = 3 notes with the same intervals and rhythm (melodic sequence)",
    "es": "El motivo Mi–Sol–La (+3, +2 semitonos, en corcheas) repetido en cada compás aparece 4 veces en 4 compases, también si en un compás se transporta (Re–Fa–Sol tiene los mismos intervalos). Una melodía sin repetición (escala que sube) no tiene ningún motivo repetido 2 veces. Es el «gancho reconocible» de la semana 7.",
-   "en": "The motif E–G–A (+3, +2 semitones, in eighths) repeated each bar appears 4 times in 4 bars, also when one bar is transposed (D–F–G has the same intervals). A melody without repetition (a rising scale) has no motif repeated twice. This is week 7's “recognisable hook”.",
+   "en": "The motif E–G–A (+3, +2 semitones, in eighths) repeated each bar appears 4 times in 4 bars, also when one bar is transposed (D–F–G has the same intervals). A melody without repetition (a rising scale) has no motif repeated twice. This is week 7's “recognizable hook”.",
    "ok": true
   },
   {
@@ -558,7 +558,7 @@
    "titulo_en": "secciones: in order, in Spanish or English, with number or accent",
    "referencia": "estructura de canción: intro, verso, precoro, coro, puente, drop, break, outro || song structure: intro, verse, pre-chorus, chorus, bridge, drop, break, outro",
    "es": "Una canción con «Intro, Verso 1, Coro, Verso 2, Coro, Drop» tiene intro, verso, coro y drop en ese orden (las otras secciones en medio no molestan). «Chorus» y «coro», «Introducción» e «intro» se reconocen como la misma sección. Si falta el drop, no cumple y dice cuál falta; si se piden coro e intro en ese orden y la canción empieza por la intro, no cumple; si se piden dos coros, hacen falta dos.",
-   "en": "A song with “Intro, Verse 1, Chorus, Verse 2, Chorus, Drop” has intro, verse, chorus and drop in that order (other sections in between don't matter). “Chorus” and “coro”, “Introducción” and “intro” are recognised as the same section. If the drop is missing, it fails and says which one; if chorus then intro is required and the song starts with the intro, it fails; if two choruses are required, two are needed.",
+   "en": "A song with “Intro, Verse 1, Chorus, Verse 2, Chorus, Drop” has intro, verse, chorus and drop in that order (other sections in between don't matter). “Chorus” and “coro”, “Introducción” and “intro” are recognized as the same section. If the drop is missing, it fails and says which one; if chorus then intro is required and the song starts with the intro, it fails; if two choruses are required, two are needed.",
    "ok": true
   },
   {
@@ -618,7 +618,7 @@
   {
    "archivo": "pruebas/generadores.test.ts",
    "titulo_es": "los acordes generados se reconocen como la progresión pedida",
-   "titulo_en": "Generated chords are recognised as the requested progression",
+   "titulo_en": "Generated chords are recognized as the requested progression",
    "referencia": "criterio «progresion» sobre las notas || “progresion” criterion on the notes",
    "es": "El generador de acordes convierte Am–F–C–G en notas con cualquier inversión, voicing (cerrado, abierto, enlace suave), ritmo (bloque, negras, corcheas, síncopa pop, guitarra) o rasgueo. Al leer esas notas, la corrección debe volver a encontrar Am–F–C–G: lo que suena y lo que se corrige son lo mismo.",
    "en": "The chord generator turns Am–F–C–G into notes with any inversion, voicing (closed, open, smooth), rhythm (block, quarters, eighths, pop syncopation, guitar) or strum. Reading those notes, grading must find Am–F–C–G again: what is heard and what is graded are the same.",
@@ -639,7 +639,7 @@
    "titulo_en": "The arpeggiator produces the requested mode, octaves and rate",
    "referencia": "criterio «arpegio» medido en las notas (sin leer los controles); modos de pm::ModoArpegio || “arpegio” criterion measured on the notes (without reading the controls); modes of pm::ModoArpegio",
    "es": "Con Am–F–C–G, el arpegio arriba en 2 octavas a semicorcheas se reconoce como «arriba, 2 octavas, 1/16» solo con mirar las notas; «abajo» y «arriba y abajo» en 3 octavas también, y el gate del 40 % deja notas de 0,1 pulsos. En modo «tocado» con pasos dibujados (1, silencio, 3, 2…), suena exactamente ese dibujo.",
-   "en": "With Am–F–C–G, the upward 2-octave sixteenth arpeggio is recognised as “up, 2 octaves, 1/16” just by looking at the notes; “down” and “up & down” over 3 octaves too, and a 40 % gate leaves 0.1-beat notes. In “as played” mode with drawn steps (1, rest, 3, 2…), exactly that drawing plays.",
+   "en": "With Am–F–C–G, the upward 2-octave sixteenth arpeggio is recognized as “up, 2 octaves, 1/16” just by looking at the notes; “down” and “up & down” over 3 octaves too, and a 40 % gate leaves 0.1-beat notes. In “as played” mode with drawn steps (1, rest, 3, 2…), exactly that drawing plays.",
    "ok": true
   },
   {
@@ -675,7 +675,7 @@
    "titulo_en": "Quantize, swing and humanize do what week 4 grades",
    "referencia": "pm::cuantizar (fuerza 0–100), pm::aplicarSwing, pm::humanizar; criterios «cuantizado», «swing», «no_cuantizado» y «velocidades_variadas» || pm::cuantizar (strength 0–100), pm::aplicarSwing, pm::humanizar; “cuantizado”, “swing”, “no_cuantizado” and “velocidades_variadas” criteria",
    "es": "Un clip tocado algo fuera de tiempo, cuantizado al 100 % a semicorcheas, pasa «cuantizado». Cuantizar al 50 % deja la mitad del desvío. Con swing 66 % sus semicorcheas de contratiempo van al tresillo y pasa «swing 60–70 %». Humanizado (0,04 pulsos y 0,3 de fuerza) pasa «no cuantizado» (0,01) y «velocidades variadas» (0,05), como en u04-e3.",
-   "en": "A clip played a bit out of time, quantised 100 % to sixteenths, passes “cuantizado”. Quantising at 50 % leaves half the offset. With 66 % swing its off-beat sixteenths go to the triplet and it passes “swing 60–70 %”. Humanised (0.04 beats and 0.3 velocity) it passes “no_cuantizado” (0.01) and “velocidades_variadas” (0.05), as in u04-e3.",
+   "en": "A clip played a bit out of time, quantized 100 % to sixteenths, passes “cuantizado”. Quantizing at 50 % leaves half the offset. With 66 % swing its off-beat sixteenths go to the triplet and it passes “swing 60–70 %”. Humanised (0.04 beats and 0.3 velocity) it passes “no_cuantizado” (0.01) and “velocidades_variadas” (0.05), as in u04-e3.",
    "ok": true
   },
   {
