@@ -1,6 +1,6 @@
 {
- "fecha": "2026-12-06T17:13:03.357Z",
- "total": 120,
+ "fecha": "2026-12-09T00:17:30.755Z",
+ "total": 123,
  "fallos": 0,
  "pruebas": [
   {
@@ -1027,6 +1027,33 @@
    "referencia": "mensajes del AudioWorklet al hilo principal: «estado» (pulso del transporte), «medidores» (pico por pista y del maestro) y «datos» (2048 muestras de la salida) cada 1024 muestras || AudioWorklet messages to the main thread: “estado” (transport beat), “medidores” (per-track and master peak) and “datos” (2048 output samples) every 1024 samples",
    "es": "Después de 1 s de reproducción a 120 BPM, el último estado informa el pulso 2 (±0,05), los medidores traen el pico de la pista (> 0) y llegan bloques de 2048 muestras para el osciloscopio y el fondo animado. Es lo que dibujan el cursor del piano roll, los medidores de la mezcla y las ondas del fondo.",
    "en": "After 1 s of playback at 120 BPM, the last state reports beat 2 (±0.05), the meters carry the track's peak (> 0) and 2048-sample blocks arrive for the scope and animated background. This is what the piano roll cursor, the mix meters and the background waves draw.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la copia en JavaScript corresponde a este nucleo.wasm y da el mismo JSON en los generadores",
+   "titulo_en": "The JavaScript copy matches this nucleo.wasm and returns the same JSON from the generators",
+   "referencia": "public/nucleo_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) frente a public/nucleo.wasm; huella = tamaño + FNV-1a de los bytes || public/nucleo_js.js (herramientas/sin_wasm/wasm_a_js.mjs, binaryen wasm2js) versus public/nucleo.wasm; fingerprint = size + FNV-1a of the bytes",
+   "es": "En un iPhone con Modo de aislamiento la página decía «Can't find variable: WebAssembly» y no abría. Ahora, en un ámbito sin WebAssembly, sin_wasm.js reconoce los bytes de nucleo.wasm por su huella y usa la copia en JavaScript del mismo C++. Si alguien recompila el núcleo y no regenera la copia, la huella no coincide y esta prueba falla. Melodías con semilla, acordes, bajos, patrones de género, arpegios y cuantizar deben devolver el mismo JSON carácter por carácter que el WebAssembly.",
+   "en": "On an iPhone in Lockdown Mode the page said “Can't find variable: WebAssembly” and would not open. Now, in a scope without WebAssembly, sin_wasm.js recognises the bytes of nucleo.wasm by their fingerprint and uses the JavaScript copy of the same C++. If someone recompiles the core and does not regenerate the copy, the fingerprint does not match and this test fails. Seeded melodies, chords, basslines, genre patterns, arpeggios and quantize must return the same JSON character by character as the WebAssembly.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "el AudioWorklet suena igual con la copia en JavaScript, y dos instancias no comparten memoria",
+   "titulo_en": "The AudioWorklet sounds the same with the JavaScript copy, and two instances do not share memory",
+   "referencia": "public/procesador.js en Node: en un ámbito sin WebAssembly con sin_wasm.js y nucleo_js.js (como addModule en el worklet) frente al mismo procesador con WebAssembly; 120 bloques de 128 muestras de un pad con reverb || public/procesador.js in Node: in a scope without WebAssembly with sin_wasm.js and nucleo_js.js (as addModule in the worklet) versus the same processor with WebAssembly; 120 blocks of 128 samples of a pad with reverb",
+   "es": "El worklet carga sin_wasm.js y nucleo_js.js antes que procesador.js, así que este instancia el núcleo sin enterarse de que no es WebAssembly. Un pad de tres voces con reverb debe dar las mismas muestras, bit a bit. Además se usan a la vez la instancia de la página y la del worklet: la traducción de wasm2js guardaba fuera de la instancia la memoria que usan memcpy y memset, y con dos instancias una escribía en la memoria de la otra (los generadores devolvían textos vacíos). Ahora cada instancia tiene todo lo suyo.",
+   "en": "The worklet loads sin_wasm.js and nucleo_js.js before procesador.js, so the processor instantiates the core without knowing it is not WebAssembly. A three-voice pad with reverb must give the same samples, bit for bit. The page instance and the worklet instance are also used at the same time: the wasm2js translation kept the memory used by memcpy and memset outside the instance, and with two instances one wrote into the other's memory (the generators returned empty text). Now each instance has everything of its own.",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/sin_wasm.test.ts",
+   "titulo_es": "la interfaz descarga el respaldo solo si falta WebAssembly, antes del núcleo y antes del procesador",
+   "titulo_en": "The interface downloads the fallback only if WebAssembly is missing, before the core and before the processor",
+   "referencia": "Lectura de src/main.tsx, src/motor/wasm/motor_wasm.ts, src/motor/wasm/sin_wasm.ts y public/sin_wasm.js; sin_wasm.js ejecutado en un ámbito que sí tiene WebAssembly || Reading src/main.tsx, src/motor/wasm/motor_wasm.ts, src/motor/wasm/sin_wasm.ts and public/sin_wasm.js; sin_wasm.js run in a scope that has WebAssembly",
+   "es": "La copia en JavaScript pesa unos 5 MB y sin JIT es lenta: solo debe bajar en los navegadores que no tienen WebAssembly. main.tsx prepara el respaldo antes de cargar el núcleo; el motor lo mete al worklet antes que procesador.js; y en un navegador normal sin_wasm.js no toca nada. La franja de aviso explica cómo excluir el sitio del Modo de aislamiento, que es lo que devuelve la velocidad normal.",
+   "en": "The JavaScript copy weighs about 5 MB and is slow without a JIT: it should only download in browsers that lack WebAssembly. main.tsx prepares the fallback before loading the core; the engine puts it into the worklet before procesador.js; and in a normal browser sin_wasm.js touches nothing. The warning bar explains how to exclude the site from Lockdown Mode, which is what brings back normal speed.",
    "ok": true
   },
   {
